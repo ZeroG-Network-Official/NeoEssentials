@@ -381,7 +381,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
           GH_API: https://api.github.com
-          GH_REPO: ZeroG-Network-PTY-LTD/NeoEssentials
+          GH_REPO: ZeroG-Network-Official/NeoEssentials
           TAG: ${{ env.TAG }}
           TITLE: ${{ env.TITLE }}
           BRANCH: ${{ github.ref_name }}
@@ -503,7 +503,7 @@ jobs:
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
           GH_API: https://api.github.com
-          GH_REPO: ZeroG-Network-PTY-LTD/NeoEssentials
+          GH_REPO: ZeroG-Network-Official/NeoEssentials
           WINDOW_MIN: ${{ vars.BUILD_WAVE_WINDOW_MIN }}
           TAG: ${{ env.TAG }}
           WAVE_CREATED: ${{ env.WAVE_CREATED }}

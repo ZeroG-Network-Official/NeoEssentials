@@ -32,12 +32,12 @@ dependencies {
     // Compile-time only — you almost certainly want compileOnly, not implementation, since
     // this only matters if NeoEssentials (or another mod using this same registry) is
     // actually present at runtime.
-    compileOnly 'com.github.ZeroG-Network-PTY-LTD:NeoEssentials:vault-api-1.0.3'
+    compileOnly 'com.github.ZeroG-Network-Official:NeoEssentials:vault-api-1.0.3'
 }
 ```
 
 Replace `vault-api-1.0.3` with the latest tagged release — check
-[the repo's tags](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tags) for the current
+[the repo's tags](https://github.com/ZeroG-Network-Official/NeoEssentials/tags) for the current
 version. The artifact contains exactly four classes and nothing else — no risk of pulling in
 unrelated NeoEssentials code or a Minecraft/NeoForge version mismatch.
 
