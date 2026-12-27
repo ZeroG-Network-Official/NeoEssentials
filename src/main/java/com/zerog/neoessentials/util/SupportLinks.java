@@ -20,7 +20,7 @@ public final class SupportLinks {
 
     public static final String SUPPORT_URL = "https://support.zerognetwork.co.za";
     public static final String DISCORD_URL = "https://discord.gg/dUGAQF2Mga";
-    public static final String GITHUB_URL = "https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials";
+    public static final String GITHUB_URL = "https://github.com/ZeroG-Network-Official/NeoEssentials";
 
     // Session-scoped (not persisted) — reset naturally on every server restart. Guards against
     // queuing a duplicate AdminNotices entry if multiple managers each report a problem.
