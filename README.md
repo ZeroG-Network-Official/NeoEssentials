@@ -1,9 +1,9 @@
 # NeoEssentials
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen.svg)](https://www.minecraft.net/) [![NeoForge](https://img.shields.io/badge/NeoForge-orange.svg)](https://neoforged.net/) [![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey.svg)](https://www.gnu.org/licenses/gpl-3.0.html) [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases) [![Discord](https://img.shields.io/discord/709351422088708196?color=7289da&label=Discord&logo=discord&logoColor=white)](https://discord.gg/dUGAQF2Mga)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen.svg)](https://www.minecraft.net/) [![NeoForge](https://img.shields.io/badge/NeoForge-orange.svg)](https://neoforged.net/) [![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey.svg)](https://www.gnu.org/licenses/gpl-3.0.html) [![Version](https://img.shields.io/github/v/release/ZeroG-Network-Official/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-Official/NeoEssentials/releases) [![Discord](https://img.shields.io/discord/709351422088708196?color=7289da&label=Discord&logo=discord&logoColor=white)](https://discord.gg/dUGAQF2Mga)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-F16061?logo=ko-fi&logoColor=white)](https://ko-fi.com/mrwhiteflamesyt)
 
-> NeoEssentials is a comprehensive, config-driven essentials mod for Minecraft NeoForge 26.3 servers (this is the pinned 26.3.x port branch, see [`1.21.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/1.21.x) for the 1.21.1 primary build, [`26.1.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.1.x) for the pinned 26.1-26.1.2 build, or [`26.2.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.2.x) for the pinned 26.2.x build). It provides 100+ commands, GUI tools, advanced administration, a real-time web dashboard, animated tablist, full localization support, and a PlaceholderAPI system, all managed by modular JSON config files.
+> NeoEssentials is a comprehensive, config-driven essentials mod for Minecraft NeoForge 26.3 servers (this is the pinned 26.3.x port branch, see [`1.21.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/1.21.x) for the 1.21.1 primary build, [`26.1.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/26.1.x) for the pinned 26.1-26.1.2 build, or [`26.2.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/26.2.x) for the pinned 26.2.x build). It provides 100+ commands, GUI tools, advanced administration, a real-time web dashboard, animated tablist, full localization support, and a PlaceholderAPI system, all managed by modular JSON config files.
 
 ## 🌟 Overview
 
@@ -32,31 +32,31 @@ NeoEssentials brings essential server management, player utilities, and advanced
 
 ## 📖 Documentation
 
-Start at [Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home) for the full documentation hub.
+Start at [Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home) for the full documentation hub.
 
 | Wiki Page | Description |
 |---|---|
-| [EconomySystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/EconomySystem) | Balances, pay, baltop, Vault API |
-| [ChatSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ChatSystem) | Formatting, channels, rich text |
-| [ModerationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ModerationSystem) | Ban, mute, jail, freeze, vanish |
-| [TeleportationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/TeleportationSystem) | Homes, warps, TPA, RTP, spawn |
-| [KitManagement](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/KitManagement) | Kits, cooldowns, preview |
-| [WebDashboard](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/WebDashboard) | Setup, login, REST API |
-| [PermissionSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/PermissionSystem) | Nodes, groups, wildcards, LuckPerms |
-| [ItemManagement](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ItemManagement) | Repair, enchant, powertool |
-| [UtilitySystems](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/UtilitySystems) | Ptime, effects, spawnmob, MOTD |
-| [APISystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/APISystem) | PlaceholderAPI, stat tokens, REST API |
-| [AFKSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/AFKSystem) | Auto-AFK, broadcasts, kick timeout |
-| [TablistSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/TablistSystem) | Animated tablist, hex/gradient colors, PlaceholderAPI |
-| [ScoreboardSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ScoreboardSystem) | Config-driven sidebar boards, conditions, per-viewer rendering |
-| [LeaderboardSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/LeaderboardSystem) | Ranked boards, vanilla stats, custom boards, LeaderboardAPI |
-| [LocalizationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/LocalizationSystem) | Server language, custom translations, overrides |
-| [SplitConfigs](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/SplitConfigs) | Split config files, repair, migration |
+| [EconomySystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/EconomySystem) | Balances, pay, baltop, Vault API |
+| [ChatSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ChatSystem) | Formatting, channels, rich text |
+| [ModerationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ModerationSystem) | Ban, mute, jail, freeze, vanish |
+| [TeleportationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/TeleportationSystem) | Homes, warps, TPA, RTP, spawn |
+| [KitManagement](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/KitManagement) | Kits, cooldowns, preview |
+| [WebDashboard](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/WebDashboard) | Setup, login, REST API |
+| [PermissionSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/PermissionSystem) | Nodes, groups, wildcards, LuckPerms |
+| [ItemManagement](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ItemManagement) | Repair, enchant, powertool |
+| [UtilitySystems](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/UtilitySystems) | Ptime, effects, spawnmob, MOTD |
+| [APISystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/APISystem) | PlaceholderAPI, stat tokens, REST API |
+| [AFKSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/AFKSystem) | Auto-AFK, broadcasts, kick timeout |
+| [TablistSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/TablistSystem) | Animated tablist, hex/gradient colors, PlaceholderAPI |
+| [ScoreboardSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ScoreboardSystem) | Config-driven sidebar boards, conditions, per-viewer rendering |
+| [LeaderboardSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/LeaderboardSystem) | Ranked boards, vanilla stats, custom boards, LeaderboardAPI |
+| [LocalizationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/LocalizationSystem) | Server language, custom translations, overrides |
+| [SplitConfigs](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/SplitConfigs) | Split config files, repair, migration |
 
 ## 🚀 Quick Start
 
 ### Installation
-1. Download the latest release [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases), or grab the newest dev build directly from [git.zerognetwork.co.za](https://git.zerognetwork.co.za/ZeroG-Network-PTY-LTD/NeoEssentials/releases)
+1. Download the latest release [![Version](https://img.shields.io/github/v/release/ZeroG-Network-Official/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-Official/NeoEssentials/releases), or grab the newest dev build directly from [git.zerognetwork.co.za](https://git.zerognetwork.co.za/ZeroG-Network-Official/NeoEssentials/releases)
 2. Place the JAR file in your server's `mods` folder
 3. Start your server, config files are auto-generated
 4. Configure permissions and features as needed
@@ -105,15 +105,15 @@ In `config/neoessentials/main.json` (or `config.json`):
   "language": "fr_fr"
 }
 ```
-Then run `/neoessentials reload`. See [LocalizationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/LocalizationSystem) for available language codes.
+Then run `/neoessentials reload`. See [LocalizationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/LocalizationSystem) for available language codes.
 
 ## 🎮 Command Reference
 
-See [CommandsReference](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/CommandsReference) for the full list of 100+ commands with syntax, permissions, and aliases.
+See [CommandsReference](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/CommandsReference) for the full list of 100+ commands with syntax, permissions, and aliases.
 
 ## 🔗 API Integration for Modders
 
-See [APISystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/APISystem) for full API and PlaceholderAPI documentation, including:
+See [APISystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/APISystem) for full API and PlaceholderAPI documentation, including:
 - Registering custom `{prefix_identifier}` placeholders and expansion groups
 - Stat placeholders: `{neoessentials_deaths}`, `{neoessentials_player_kills}`, `{neoessentials_mob_kills}`, `{neoessentials_play_time}`
 - Using REST API endpoints for server status, player info, logs, config, and statistics
@@ -161,7 +161,7 @@ Output JAR: `build/libs/neoessentials-VERSION+build.XXX.jar`
 - **Discord**: [Join our Discord server](https://discord.gg/dUGAQF2Mga) for support and community discussion
 - **Bug Reports**: Report issues and bugs through GitHub or Discord
 - **Feature Requests**: Suggest new features and improvements
-- **Documentation**: See [Wiki Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home)
+- **Documentation**: See [Wiki Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home)
 
 ## 📄 License
 
