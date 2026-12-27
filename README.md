@@ -1,6 +1,6 @@
 # NeoEssentials
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-brightgreen.svg)](https://www.minecraft.net/) [![NeoForge](https://img.shields.io/badge/NeoForge-orange.svg)](https://neoforged.net/) [![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey.svg)](https://www.gnu.org/licenses/gpl-3.0.html) [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases) [![Discord](https://img.shields.io/discord/709351422088708196?color=7289da&label=Discord&logo=discord&logoColor=white)](https://discord.gg/dUGAQF2Mga)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-brightgreen.svg)](https://www.minecraft.net/) [![NeoForge](https://img.shields.io/badge/NeoForge-orange.svg)](https://neoforged.net/) [![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey.svg)](https://www.gnu.org/licenses/gpl-3.0.html) [![Version](https://img.shields.io/github/v/release/ZeroG-Network-Official/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-Official/NeoEssentials/releases) [![Discord](https://img.shields.io/discord/709351422088708196?color=7289da&label=Discord&logo=discord&logoColor=white)](https://discord.gg/dUGAQF2Mga)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-F16061?logo=ko-fi&logoColor=white)](https://ko-fi.com/mrwhiteflamesyt)
 
 > NeoEssentials is a comprehensive, config-driven essentials mod for Minecraft NeoForge servers, spanning Minecraft 1.21.1 through 26.3. It provides 100+ commands, GUI tools, advanced administration, and a real-time web dashboard, all managed by modular JSON config files and standardized documentation.
@@ -13,18 +13,18 @@ split by target Minecraft version:
 
 | Branch | Target | Purpose |
 |---|---|---|
-| [`1.21.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/1.21.x) | Minecraft 1.21.1 to 1.21.11 · NeoForge 21.1.179+ | Primary development branch |
-| [`26.1.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.1.x) | Minecraft 26.1 to 26.1.2 · NeoForge 26.1.2.76+ | Pinned 26.1.x port branch |
-| [`26.2.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.2.x) | Minecraft 26.2 · NeoForge 26.2.0.63+ | Pinned 26.2.x port branch |
-| [`26.3.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.3.x) | Minecraft 26.3 · NeoForge 26.3.0.101+ | Pinned 26.3.x port branch |
+| [`1.21.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/1.21.x) | Minecraft 1.21.1 to 1.21.11 · NeoForge 21.1.179+ | Primary development branch |
+| [`26.1.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/26.1.x) | Minecraft 26.1 to 26.1.2 · NeoForge 26.1.2.76+ | Pinned 26.1.x port branch |
+| [`26.2.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/26.2.x) | Minecraft 26.2 · NeoForge 26.2.0.63+ | Pinned 26.2.x port branch |
+| [`26.3.x`](https://github.com/ZeroG-Network-Official/NeoEssentials/tree/26.3.x) | Minecraft 26.3 · NeoForge 26.3.0.101+ | Pinned 26.3.x port branch |
 
 ### Download
 
 Grab the built jar for your Minecraft version from:
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neoessentials)
 - [Modrinth](https://modrinth.com/mod/neoessentials)
-- [GitHub Releases](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases)
-- [git.zerognetwork.co.za](https://git.zerognetwork.co.za/ZeroG-Network-PTY-LTD/NeoEssentials/releases) for the newest dev builds (mirrored to GitHub Releases too, see above)
+- [GitHub Releases](https://github.com/ZeroG-Network-Official/NeoEssentials/releases)
+- [git.zerognetwork.co.za](https://git.zerognetwork.co.za/ZeroG-Network-Official/NeoEssentials/releases) for the newest dev builds (mirrored to GitHub Releases too, see above)
 
 ## 🌟 Overview
 
@@ -49,20 +49,20 @@ NeoEssentials brings essential server management, player utilities, and advanced
 
 ## 📖 Documentation
 
-Start at [Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home) for a complete, config-driven documentation hub. All major systems are documented and standardized to match the codebase and config files:
-  - [EconomySystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/EconomySystem)
-  - [ChatSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ChatSystem)
-  - [ModerationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ModerationSystem)
-  - [TeleportationSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/TeleportationSystem)
-  - [KitManagement](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/KitManagement)
-  - [WebDashboard](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/WebDashboard)
-  - [PermissionSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/PermissionSystem)
-  - [ItemManagement](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/ItemManagement)
-  - [UtilitySystems](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/UtilitySystems)
-  - [APISystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/APISystem)
-  - [AFKSystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/AFKSystem)
+Start at [Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home) for a complete, config-driven documentation hub. All major systems are documented and standardized to match the codebase and config files:
+  - [EconomySystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/EconomySystem)
+  - [ChatSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ChatSystem)
+  - [ModerationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ModerationSystem)
+  - [TeleportationSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/TeleportationSystem)
+  - [KitManagement](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/KitManagement)
+  - [WebDashboard](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/WebDashboard)
+  - [PermissionSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/PermissionSystem)
+  - [ItemManagement](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/ItemManagement)
+  - [UtilitySystems](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/UtilitySystems)
+  - [APISystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/APISystem)
+  - [AFKSystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/AFKSystem)
 
-See [APISystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/APISystem) for API & Placeholder System details, including:
+See [APISystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/APISystem) for API & Placeholder System details, including:
   - PlaceholderAPI integration for dynamic text
   - Custom and expansion placeholders
   - Web Dashboard REST API endpoints for server status, player info, logs, config, events, and statistics
@@ -97,15 +97,15 @@ For LuckPerms users:
 
 ## 🎮 Command Reference
 
-See [Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home) and individual system docs above for full command lists and config options.
+See [Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home) and individual system docs above for full command lists and config options.
 
 ## 🔧 Configuration Examples
 
-All features are managed by modular JSON config files. See [Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home) and system docs above for details.
+All features are managed by modular JSON config files. See [Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home) and system docs above for details.
 
 ## 🔗 API Integration for Modders
 
-See [APISystem](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/APISystem) for full API and PlaceholderAPI documentation, including:
+See [APISystem](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/APISystem) for full API and PlaceholderAPI documentation, including:
 - Registering custom placeholders
 - Using REST API endpoints for server data
 - Economy API for mod integration
@@ -128,7 +128,7 @@ own IDE/Gradle setup and build instructions.
 - **Discord**: [Join our Discord server](https://discord.gg/dUGAQF2Mga) for support and community discussion
 - **Bug Reports**: Report issues and bugs through GitHub or Discord
 - **Feature Requests**: Suggest new features and improvements
-- **Documentation**: See [Home](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/wiki/Home) and system docs above
+- **Documentation**: See [Home](https://github.com/ZeroG-Network-Official/NeoEssentials/wiki/Home) and system docs above
 
 ## 📄 License
 
