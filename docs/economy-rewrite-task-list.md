@@ -489,10 +489,14 @@ in its own `run/` folder.
       `-$1.00 payment · Balance $...` above the hotbar for a moment. Then
       `python testing/bots/say.py TestBuyer "/pay MrWhiteFlamesYT 1"`: a green `+$1.00` line. Easy to read?
       > Your hand test: works.
-- [ ] **Old crate key item.** You need a key item made by the old 1.21.x build (an old player who
+- [x] **Old crate key item.** You need a key item made by the old 1.21.x build (an old player who
       still holds one, or give one with the old jar on a copy). Right-click a crate block of that
       type while holding it. One key is used, the reward arrives, and
       `run/neoessentials/crates/journal/` has an open and a deliver line.
+      > Checked 2026-12-28 with a bot: a tripwire hook with only the old build's tag
+      > (`neoessentials_crate_key: "common"`, no batch serial), made with `/give` exactly as the old
+      > `buildKeyItem` makes it. Holding 2, the bot right-clicked a Common Crate block: 1 key used,
+      > 8 iron ingots arrived, and the journal has `open ... key=olditem` then `deliver` (#28-#30).
 - [x] **Crate money that is too small.** In `run/config/neoessentials/crates.json`, give a reward of
       a test crate `"money": 0.001`. `/neoe reload` (or `/crate admin reload`),
       `/crate key give MrWhiteFlamesYT <crate> 1`, open it. You are told it was too small, and
