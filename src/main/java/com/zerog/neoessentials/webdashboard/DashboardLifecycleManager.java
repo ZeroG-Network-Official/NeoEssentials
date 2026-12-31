@@ -189,7 +189,10 @@ public class DashboardLifecycleManager {
     public static DashboardStatus getStatus() {
         boolean running = DashboardAPI.getInstance().isRunning();
         boolean enabled = ConfigManager.isWebDashboardEnabled();
-        String url = String.format("http://%s:%d", 
+        // Shown to admins as a clickable link, so it must be an address a browser can open:
+        // the public URL if set, never the raw 0.0.0.0 bind address.
+        String url = com.zerog.neoessentials.webdashboard.security.MinecraftLogin.browserBaseUrl(
+            ConfigManager.getWebDashboardPublicUrl(),
             DashboardAPI.getInstance().getBindAddress(),
             DashboardAPI.getInstance().getPort());
         
