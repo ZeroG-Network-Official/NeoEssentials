@@ -280,7 +280,14 @@ public class WarpCommands {
             source.sendFailure(MessageUtil.error("commands.neoessentials.general.no_permission"));
             return 0;
         }
-        return WarpManager.getInstance().deleteWarp(player, warpName) ? 1 : 0;
+        // deleteWarp() only removes and logs; it sends the player nothing, so reply here
+        // the same way the console path above does.
+        if (WarpManager.getInstance().deleteWarp(player, warpName)) {
+            source.sendSuccess(() -> MessageUtil.success("commands.neoessentials.teleport.warp.deleted", warpName), true);
+            return 1;
+        }
+        source.sendFailure(MessageUtil.error("commands.neoessentials.teleport.warp.not_found", warpName));
+        return 0;
     }
 
     // ── /warps [page] ─────────────────────────────────────────────────────────
