@@ -16,6 +16,7 @@ migration history) is not carried over.
 - **2026-12-12** ([`7b17c0367`](https://github.com/ZeroG-Network-Official/NeoEssentials/commit/7b17c0367)): New look for the built-in web dashboard: the ZeroG "Ground Station" theme with a Night/Day switch, sidebar icons kept, player initials when a head can't load. All features work exactly as before.
 
 ### Fixed
+- **2026-12-30** ([`d549c40f3`](https://github.com/ZeroG-Network-Official/NeoEssentials/commit/d549c40f3)): `/delwarp` deleted the warp but gave the player no message, so it looked like nothing happened (issue #164). It now says the warp was deleted, or that no warp has that name.
 - **2026-12-20** ([`2efcd4c49`](https://github.com/ZeroG-Network-Official/NeoEssentials/commit/2efcd4c49)): The built-in dashboard's login link page showed a blank page. It now opens the dashboard, logged in.
 - **2026-12-20** ([`be1c890b7`](https://github.com/ZeroG-Network-Official/NeoEssentials/commit/be1c890b7)): When a player had several Discord roles mapped to dashboard roles, the lowest one was picked. The highest one is now used.
 - **2026-12-20** ([`be1c890b7`](https://github.com/ZeroG-Network-Official/NeoEssentials/commit/be1c890b7)): Dashboard accounts made through Discord login had no way to log in again. They can now log in with Minecraft.
