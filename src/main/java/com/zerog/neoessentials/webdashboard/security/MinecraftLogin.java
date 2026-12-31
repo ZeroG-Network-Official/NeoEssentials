@@ -43,6 +43,11 @@ public final class MinecraftLogin {
     public static final int MAX_LOGINS_PER_IP_PER_MINUTE = 10;
     private static final long RATE_WINDOW_MS = 60_000L;
     private static final int CHAT_ID_LENGTH = 10;
+    /**
+     * How long after a prompt the player still has {@code /dashboard confirm|deny}. Longer than
+     * {@link #CONFIRM_TTL_MS} so a late click still gets "expired" instead of "unknown command".
+     */
+    public static final long ANSWER_WINDOW_MS = 10 * 60 * 1000L;
 
     private static MinecraftLogin INSTANCE;
 
@@ -62,6 +67,8 @@ public final class MinecraftLogin {
     private final Map<String, ConfirmRequest> requests = new HashMap<>();
     private final Map<String, String> requestIdByChatId = new HashMap<>();
     private final Map<UUID, String> requestIdByPlayer = new HashMap<>();
+    /** Player UUID -> when they were last sent a confirm prompt. */
+    private final Map<UUID, Long> lastPromptAt = new HashMap<>();
 
     private final Map<String, ArrayDeque<Long>> ipHits = new HashMap<>();
     private final Map<String, ArrayDeque<Long>> nameHits = new HashMap<>();
@@ -177,7 +184,17 @@ public final class MinecraftLogin {
         requests.put(request.requestId, request);
         requestIdByChatId.put(request.chatId, request.requestId);
         requestIdByPlayer.put(uuid, request.requestId);
+        lastPromptAt.put(uuid, clock.getAsLong());
         return new Started(request.requestId, request.chatId, request.matchCode, request.maskedIp, CONFIRM_TTL_MS / 1000);
+    }
+
+    /**
+     * True while this player may answer a prompt: from the prompt until {@link #ANSWER_WINDOW_MS}
+     * later. {@code /dashboard confirm|deny} only exist for such players, so nobody else sees them.
+     */
+    public synchronized boolean hasRecentPrompt(UUID player) {
+        Long at = lastPromptAt.get(player);
+        return at != null && clock.getAsLong() - at <= ANSWER_WINDOW_MS;
     }
 
     public enum Answer { CONFIRMED, DENIED, EXPIRED, UNKNOWN }
@@ -247,16 +264,21 @@ public final class MinecraftLogin {
             return trimSlash(externalUrl.trim()) + "/login/minecraft?token=" + token;
         }
         if (!internalUiEnabled) return null;
-        String base;
+        return browserBaseUrl(publicUrl, bindAddress, port) + "/login/link?token=" + token;
+    }
+
+    /**
+     * The mod's own web server as a browser can open it, without a trailing slash: the admin-set
+     * public URL if there is one, else {@code http://bindAddress:port}, with 0.0.0.0 shown as
+     * localhost (it means "all interfaces" to the server, but a browser cannot open it).
+     */
+    public static String browserBaseUrl(String publicUrl, String bindAddress, int port) {
         if (publicUrl != null && !publicUrl.isBlank()) {
-            base = trimSlash(publicUrl.trim());
-        } else {
-            // 0.0.0.0 means "all interfaces" for the server; it is not an address a browser can open.
-            String host = bindAddress == null || bindAddress.isBlank() || "0.0.0.0".equals(bindAddress.trim())
-                ? "localhost" : bindAddress.trim();
-            base = "http://" + host + ":" + port;
+            return trimSlash(publicUrl.trim());
         }
-        return base + "/login/link?token=" + token;
+        String host = bindAddress == null || bindAddress.isBlank() || "0.0.0.0".equals(bindAddress.trim())
+            ? "localhost" : bindAddress.trim();
+        return "http://" + host + ":" + port;
     }
 
     private static String trimSlash(String url) {
@@ -310,6 +332,7 @@ public final class MinecraftLogin {
         for (ConfirmRequest request : new java.util.ArrayList<>(requests.values())) {
             if (now > request.expiresAt) remove(request);
         }
+        lastPromptAt.values().removeIf(at -> now - at > ANSWER_WINDOW_MS);
 
         pruneRates(ipHits, now);
         pruneRates(nameHits, now);

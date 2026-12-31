@@ -10,7 +10,9 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * The chat side of the dashboard login: the clickable link from {@code /dashboard} and the
@@ -75,6 +77,13 @@ public final class DashboardLoginChat {
         MutableComponent line = MessageUtil.component("commands.neoessentials.dashboard.login.confirm_prompt",
             started.matchCode(), started.maskedIp()).copy();
         line.append(Component.literal("  ")).append(confirm).append(Component.literal(" ")).append(deny);
+
+        // "/dashboard confirm|deny" only exist for players with a recent prompt (issue #170).
+        // MinecraftLogin.startConfirm() has just recorded this one, so resend the player's
+        // command list: the client then knows the buttons' command before they can click it.
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) server.getCommands().sendCommands(player);
+
         player.sendSystemMessage(line);
     }
 
