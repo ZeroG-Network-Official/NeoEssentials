@@ -207,8 +207,8 @@ public class ShopCommand {
                         s.quantity,
                         s.isCommandShop() ? "[Command] " + s.commandLabel
                             : s.itemId != null ? s.itemId.replace("minecraft:", "") : "?",
-                        s.buyPrice  != null ? currency + s.buyPrice.toPlainString()  : "§7—",
-                        s.sellPrice != null ? currency + s.sellPrice.toPlainString() : "§7—"
+                        s.buyPrice  != null ? currency + s.buyPrice.toPlainString()  : "§7-",
+                        s.sellPrice != null ? currency + s.sellPrice.toPlainString() : "§7-"
                     ), false);
                 }
             }
@@ -827,7 +827,7 @@ public class ShopCommand {
                 }
             }
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.csvImportPath config — using default", e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.csvImportPath config, using default", e);
         }
         return ResourceUtil.getConfigPath("shop_prices.csv");
     }
@@ -841,7 +841,7 @@ public class ShopCommand {
                 if (shopCfg.has("maxShopsPerPlayer")) return shopCfg.get("maxShopsPerPlayer").getAsInt();
             }
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.maxShopsPerPlayer config — using default", e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.maxShopsPerPlayer config, using default", e);
         }
         return 10;
     }

@@ -48,14 +48,14 @@ public final class TabListEntryCompat {
                 if (!loggedReflectionSuccess) {
                     loggedReflectionSuccess = true;
                     NeoLog.info(LOGGER, LogCategory.GENERAL, "ClientboundPlayerInfoUpdatePacket.Entry's 7-arg constructor is unavailable on " +
-                        "this Minecraft version — using the modern constructor instead. Fake tablist entries remain functional.");
+                        "this Minecraft version, using the modern constructor instead. Fake tablist entries remain functional.");
                 }
                 return viaReflection;
             }
             if (!loggedFallback) {
                 loggedFallback = true;
                 LOGGER.warn("ClientboundPlayerInfoUpdatePacket.Entry's 7-arg constructor is unavailable on this " +
-                    "Minecraft version, and no matching constructor could be found either — skipping this fake " +
+                    "Minecraft version, and no matching constructor could be found either, skipping this fake " +
                     "tablist entry. ({})", e.getMessage());
             }
             return null;

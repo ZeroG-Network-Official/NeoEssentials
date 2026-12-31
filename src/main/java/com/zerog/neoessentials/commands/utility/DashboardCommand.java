@@ -211,7 +211,7 @@ public class DashboardCommand {
 
             if (response.statusCode() != 200) {
                 if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
-                source.sendFailure(Component.literal("§cPairing failed — dashboard responded with " + response.statusCode() + ". Is the code correct and not expired?"));
+                source.sendFailure(Component.literal("§cPairing failed: dashboard responded with " + response.statusCode() + ". Is the code correct and not expired?"));
                 return 0;
             }
 
@@ -219,7 +219,7 @@ public class DashboardCommand {
             if (json == null || !json.has("success") || !json.get("success").getAsBoolean() || !json.has("dashboardToken")) {
                 if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
                 String message = json != null && json.has("message") ? json.get("message").getAsString() : "unexpected response";
-                source.sendFailure(Component.literal("§cPairing failed — " + message));
+                source.sendFailure(Component.literal("§cPairing failed: " + message));
                 return 0;
             }
 
@@ -230,13 +230,13 @@ public class DashboardCommand {
             ConfigManager.setExternalDashboardKeyId(keyId != null ? keyId : "");
 
             source.sendSuccess(() -> Component.literal("§8[§bNE§8] §r§aPaired with dashboard at " + normalizedUrl + "."), false);
-            source.sendSuccess(() -> Component.literal("§7Both directions are now connected — the dashboard can control this server, and this server can push account-sync events to it."), false);
+            source.sendSuccess(() -> Component.literal("§7Both directions are now connected. The dashboard can control this server, and this server can push account-sync events to it."), false);
             NeoLog.debug(LOGGER, LogCategory.COMMANDS, "Dashboard pairing completed with {}", normalizedUrl);
             return 1;
         } catch (Exception e) {
             if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
             NeoLog.error(LOGGER, LogCategory.COMMANDS, "Dashboard pairing failed", e);
-            source.sendFailure(Component.literal("§cCould not reach the dashboard at " + normalizedUrl + " — " + e.getMessage()));
+            source.sendFailure(Component.literal("§cCould not reach the dashboard at " + normalizedUrl + ": " + e.getMessage()));
             return 0;
         }
     }

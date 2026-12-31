@@ -99,7 +99,7 @@ public class SpawnManager {
                 }
             }
             this.requireSafeLocation = safe;
-            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[SpawnManager] Config loaded — safetyCheck={}, warmup={}s, cooldown={}s, allowNether={}, allowEnd={}",
+            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[SpawnManager] Config loaded, safetyCheck={}, warmup={}s, cooldown={}s, allowNether={}, allowEnd={}",
                 safe, teleportDelay, spawnCooldownSeconds, allowSetSpawnInNether, allowSetSpawnInEnd);
         } catch (Exception e) {
             LOGGER.warn("Failed to load spawn safety config, defaulting to safe: {}", e.getMessage());

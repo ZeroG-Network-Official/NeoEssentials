@@ -215,7 +215,7 @@ public class EnchantCommand {
         try {
             levelTemp = IntegerArgumentType.getInteger(ctx, "level");
         } catch (IllegalArgumentException ignored) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "No 'level' argument provided for /enchant — defaulting to level 1");
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "No 'level' argument provided for /enchant, defaulting to level 1");
         }
         
         // Check if unsafe enchantments are allowed (or if player has override permission)
@@ -359,7 +359,7 @@ public class EnchantCommand {
             // compatibility, allow it.
             if (e instanceof NoSuchMethodError && !loggedEnchantableFallback) {
                 loggedEnchantableFallback = true;
-                LOGGER.warn("Item.isEnchantable(ItemStack) is unavailable on this Minecraft version — " +
+                LOGGER.warn("Item.isEnchantable(ItemStack) is unavailable on this Minecraft version, " +
                     "skipping item-compatibility checks for /enchant. ({})", e.getMessage());
             }
             return true;
@@ -386,7 +386,7 @@ public class EnchantCommand {
         } catch (Throwable e) {
             // If getMaxLevel() itself is unavailable on this Minecraft version, we can't enforce
             // the max-level cap — fall through and let the enchantment apply rather than crash.
-            LOGGER.warn("Enchantment.getMaxLevel() failed — skipping unsafe-level check for /enchant.", e);
+            LOGGER.warn("Enchantment.getMaxLevel() failed, skipping unsafe-level check for /enchant.", e);
         }
 
         try {

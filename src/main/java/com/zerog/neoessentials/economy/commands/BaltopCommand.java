@@ -181,7 +181,7 @@ public class BaltopCommand {
                 cachedTotal = total;
                 cacheAge    = System.currentTimeMillis();
                 NeoLog.debug(LOGGER, LogCategory.ECONOMY,
-                    "runBuild: rebuilt baltop cache — {} entries, total economy wealth={}", entries.size(), total);
+                    "runBuild: rebuilt baltop cache, {} entries, total economy wealth={}", entries.size(), total);
             } finally {
                 cacheBuilding.set(false);
             }

@@ -95,7 +95,7 @@ public class ChannelCommands {
                         }
                     }
                 } catch (Exception e) {
-                    NeoLog.error(LOGGER, LogCategory.CHAT, "Failed to register command for channel '" + channelName + "' — check its 'command' field " +
+                    NeoLog.error(LOGGER, LogCategory.CHAT, "Failed to register command for channel '" + channelName + "', check its 'command' field " +
                         "for invalid characters (color codes/emoji aren't valid command names). " +
                         "Other channels are unaffected.", e);
                 }

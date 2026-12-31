@@ -167,7 +167,7 @@ public class WarpManager {
                     }
                 }
             }
-            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[WarpManager] Config loaded — safetyCheck={}, maxWarps={}, maxGlobalWarpsPerPlayer={}, allowPlayerWarps={}, maxPlayerWarps={}, warmup={}s, useCooldown={}s, setCooldown={}s, crossDimension={}",
+            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[WarpManager] Config loaded, safetyCheck={}, maxWarps={}, maxGlobalWarpsPerPlayer={}, allowPlayerWarps={}, maxPlayerWarps={}, warmup={}s, useCooldown={}s, setCooldown={}s, crossDimension={}",
                 requireSafeLocations, maxWarps, maxGlobalWarpsPerPlayer, allowPlayerWarps, maxPlayerWarps, teleportDelay, warpUseCooldown, warpSetCooldown, allowCrossDimensionWarps);
         } catch (Exception e) {
             LOGGER.warn("Failed to load warp config, using defaults: {}", e.getMessage());

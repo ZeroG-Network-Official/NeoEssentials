@@ -65,7 +65,7 @@ public class WebSocketEventBroadcaster {
 
         } catch (IllegalStateException e) {
             // WebSocket server not running yet — expected/recoverable
-            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Skipped stats pulse — WebSocket server not running yet", e);
+            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Skipped stats pulse, WebSocket server not running yet", e);
         } catch (Throwable e) {
             NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Stats pulse error: {}", e.getMessage());
         }
