@@ -919,7 +919,8 @@ commands on it. The files the import reads were written by the old version, not 
       >   starts on MySQL, a bot `/pay` lands in the database, and a restart keeps the balances.
       >   With the database paused, `/pay` is refused ("nothing changed") and no money moves;
       >   later payments are refused at once; payments work again when it is back. The first
-      >   refusal held the server 5 seconds, not the 3 the owner notes say: #183, same on 1.21.x.
+      >   refusal held the server 5 seconds, not the 3 the owner notes say: #183, same on 1.21.x,
+      >   fixed on all four branches (measured 3.0 s with a paused database).
       >   The 29 MySQL tests passed on all three ports (throwaway MySQL 8.4, one port at a time;
       >   run in parallel they hit the database's connection limit).
       > - `/vault convert`: on a server with only the NeoEssentials economy it refuses ("at least
