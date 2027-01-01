@@ -610,8 +610,11 @@ the platform forced:
   merged pull request branch ran the import again on a copy of the dev server's data with seeded old
   balances, worth prices, pay toggles and auction listings: every balance, shop, lot and crate key
   came over, the old files were unchanged byte for byte, and no imported account was closed as
-  inactive. Real data from the live server has still never been imported. Before merging, run the
-  import once on a copy of the live server's data and compare balances with the import report.
+  inactive. On 2026-12-31 it ran on data written by the released 1.21.x build itself (balances,
+  worth prices, a sign shop, an NPC shop, crate keys and /ah listings made with the old commands):
+  everything came over and the totals matched (task list, B6). Not tested: data from a real server
+  (the only live data belongs to a server owner who uses the mod), data from versions much older
+  than 1.21.x, and online-mode UUIDs. Server owners should keep a backup from before the first start.
 - Saving a chest's chunk after a trade on Minecraft versions other than 1.21.1.
 - Settling a reserved auction lot after a real crash between reserving and paying (unit tests only).
 - Modded items in shops, auctions and crates; shift-click, drag and number keys in the menus with a
@@ -641,10 +644,9 @@ the platform forced:
 
 - The pull request from `feat/economy-rewrite-1.21.x` into `1.21.x` is a draft until the hand checks
   pass.
-- It is built for 1.21.x only. The ports to 26.1.x, 26.2.x and 26.3.x follow as separate pull
-  requests once 1.21.x is merged and settled, one branch at a time, with the same task list.
+- The ports to 26.1.x, 26.2.x and 26.3.x are separate draft pull requests (#149, #150, #151), kept
+  up to date with their branches. They merge after 1.21.x.
 - The changelog entries are in the pull request. The 26.x ports add theirs to the CurseForge and
   Modrinth files of each branch.
-- The open items in Part B of [economy-rewrite-task-list.md](economy-rewrite-task-list.md),
-  including the import on a copy of the live server's real data and an old crate key item made by
-  the old build.
+- The open items in Part B of [economy-rewrite-task-list.md](economy-rewrite-task-list.md): the
+  owner reading these notes (B7) and the owner's sign-off (B9).
