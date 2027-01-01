@@ -86,7 +86,7 @@ public final class CommandShopPurchase {
             }
         }
 
-        NeoLog.info(LOGGER, LogCategory.GENERAL, "[CommandShop] {} bought '{}' for {} — ran {} command(s) as {}",
+        NeoLog.info(LOGGER, LogCategory.GENERAL, "[CommandShop] {} bought '{}' for {}, ran {} command(s) as {}",
             buyer.getName().getString(), label, eco.format(charge), resolved.size(), runAsPlayer ? "player" : "console");
         buyer.sendSystemMessage(MessageUtil.component("commands.neoessentials.shop.cmd_bought", label, eco.format(charge)));
         return true;

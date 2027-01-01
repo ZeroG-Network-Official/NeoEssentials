@@ -62,7 +62,7 @@ public final class ConfigSecretCipher {
             buffer.put(iv).put(ciphertext);
             return Base64.getEncoder().encodeToString(buffer.array());
         } catch (Exception e) {
-            NeoLog.error(LOGGER, LogCategory.WEB_DASHBOARD, "Failed to encrypt dashboard secret — storing nothing rather than plaintext", e);
+            NeoLog.error(LOGGER, LogCategory.WEB_DASHBOARD, "Failed to encrypt dashboard secret, storing nothing rather than plaintext", e);
             return "";
         }
     }
@@ -91,7 +91,7 @@ public final class ConfigSecretCipher {
         } catch (Exception e) {
             // Not a value we encrypted (bad base64, wrong tag, etc.) — let the caller treat it
             // as plaintext instead of hard-failing.
-            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Stored value did not decrypt as a dashboard secret — treating as plaintext", e);
+            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Stored value did not decrypt as a dashboard secret, treating as plaintext", e);
             return null;
         }
     }
@@ -117,7 +117,7 @@ public final class ConfigSecretCipher {
         Files.move(tmp, keyPath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         restrictToOwnerOnly(keyPath);
 
-        NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "Generated a new dashboard secret-encryption key at {} — back this up or " +
+        NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "Generated a new dashboard secret-encryption key at {}, back this up or " +
             "existing encrypted config values (e.g. the paired dashboard's token) become unreadable.", keyPath);
 
         cachedKey = new SecretKeySpec(keyBytes, "AES");

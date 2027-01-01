@@ -219,14 +219,14 @@ public class MessageUtil {
                 }
 
                 if (preserveCustom) {
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: localization.preserveCustomTranslations is enabled — " +
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: localization.preserveCustomTranslations is enabled, " +
                         "skipping merge/auto-fix of '{}'.", serverLangFile.getName());
                 } else if (deployedVersion < CURRENT_LANG_VERSION || lowCoverage) {
                     if (lowCoverage) {
-                        NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: lang file '{}' has low key coverage ({} keys) — " +
+                        NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: lang file '{}' has low key coverage ({} keys), " +
                             "merging with en_us fallback...", serverLangFile.getName(), finalTranslations.size());
                     } else {
-                        NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: lang file is v{} (current v{}) — merging new keys...",
+                        NeoLog.info(LOGGER, LogCategory.GENERAL, "NeoEssentials: lang file is v{} (current v{}), merging new keys...",
                             deployedVersion, CURRENT_LANG_VERSION);
                     }
                     // Build merge source: configured language + en_us fallback for missing keys
@@ -753,7 +753,7 @@ public class MessageUtil {
         String template = override != null ? override : translations.getOrDefault(key, fallback);
 
         if (debugMode && !translations.containsKey(key)) {
-            LOGGER.warn("Missing translation key: {} — using provided fallback: '{}'", key, fallback);
+            LOGGER.warn("Missing translation key: {}, using provided fallback: '{}'", key, fallback);
         }
 
         try {

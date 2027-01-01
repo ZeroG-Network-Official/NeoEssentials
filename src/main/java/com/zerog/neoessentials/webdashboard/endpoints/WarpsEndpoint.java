@@ -106,7 +106,7 @@ public class WarpsEndpoint implements HttpHandler {
                             response = CompletableFuture.supplyAsync(() -> handlePlayerWarpsGet(finalPath), server)
                                 .get(10, TimeUnit.SECONDS);
                         } catch (TimeoutException e) {
-                            response = error("Timed out resolving player warps — server may be overloaded");
+                            response = error("Timed out resolving player warps, the server may be overloaded");
                         } catch (ExecutionException e) {
                             throw (e.getCause() instanceof Exception ex) ? ex : e;
                         }

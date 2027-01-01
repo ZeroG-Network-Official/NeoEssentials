@@ -235,7 +235,7 @@ public class ModRootCommand {
                 // permission plugin that finished loading late) actually gets picked up.
                 if (com.zerog.neoessentials.api.permissions.PermissionAPI.getManager() == null
                         && !com.zerog.neoessentials.api.permissions.PermissionAPI.isUsingExternal()) {
-                    NeoLog.warn(LOGGER, LogCategory.COMMANDS, "Permission system was never fully initialized — re-initializing from scratch instead of a plain reload");
+                    NeoLog.warn(LOGGER, LogCategory.COMMANDS, "Permission system was never fully initialized, re-initializing from scratch instead of a plain reload");
                     com.zerog.neoessentials.permissions.PermissionSystem.reinitialize();
                 } else {
                     com.zerog.neoessentials.api.permissions.PermissionAPI.reload();
@@ -405,7 +405,7 @@ public class ModRootCommand {
             totalCount++;
             try {
                 if (com.zerog.neoessentials.economy.managers.EconomyManager.getInstance().reinitialize()) {
-                    NeoLog.warn(LOGGER, LogCategory.COMMANDS, "Economy system was never fully initialized — re-initialized from scratch");
+                    NeoLog.warn(LOGGER, LogCategory.COMMANDS, "Economy system was never fully initialized, re-initialized from scratch");
                 }
                 NeoLog.info(LOGGER, LogCategory.COMMANDS, "✓ Economy system reloaded");
                 successCount++;

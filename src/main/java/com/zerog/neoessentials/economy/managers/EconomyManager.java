@@ -296,7 +296,7 @@ public class EconomyManager {
         });
 
         if (result[0] == null) {
-            NeoLog.debug(LOGGER, LogCategory.ECONOMY, "addBalance: player={} rejected — negative balances not allowed, amount={}",
+            NeoLog.debug(LOGGER, LogCategory.ECONOMY, "addBalance: player={} rejected, negative balances not allowed, amount={}",
                 player, amount);
             return false; // Operation failed validation
         }
@@ -349,7 +349,7 @@ public class EconomyManager {
         });
 
         if (result[0] == null) {
-            NeoLog.debug(LOGGER, LogCategory.ECONOMY, "subtractBalance: player={} rejected — insufficient funds for amount={}",
+            NeoLog.debug(LOGGER, LogCategory.ECONOMY, "subtractBalance: player={} rejected, insufficient funds for amount={}",
                 player, amount);
             return false; // Insufficient funds
         }
@@ -449,7 +449,7 @@ public class EconomyManager {
 
         if (!initialized) {
             // Economy was never enabled/initialized — nothing to save; just stop the executor.
-            NeoLog.info(LOGGER, LogCategory.ECONOMY, "EconomyManager was not initialized (economy disabled) — skipping save.");
+            NeoLog.info(LOGGER, LogCategory.ECONOMY, "EconomyManager was not initialized (economy disabled), skipping save.");
             saveExecutor.shutdownNow();
             return;
         }
