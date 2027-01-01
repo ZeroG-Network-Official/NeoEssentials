@@ -72,10 +72,13 @@ public final class MySqlLedger implements Ledger {
     }
 
     /**
-     * Connects with its own small pool. Throws if the database can't be reached: then the economy
-     * must stay off, never fall back to files, which would split everyone's money in two.
+     * The bank's pool settings. A payment runs on the server thread, so the wait for a connection
+     * is kept short: 3 seconds. Before handing out an idle connection the pool checks it is still
+     * alive, and that check has its own limit, 5 seconds unless set: with a database that hangs
+     * (a paused container, a dead network) rather than refusing, the first payment then held the
+     * server 5 seconds (#183). 1 second keeps that payment near the 3 seconds.
      */
-    public static MySqlLedger connect(String jdbcUrl, String username, String password, String tablePrefix) throws IOException {
+    static HikariConfig poolConfig(String jdbcUrl, String username, String password) {
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl(jdbcUrl);
         config.setUsername(username);
@@ -83,9 +86,19 @@ public final class MySqlLedger implements Ledger {
         config.setMaximumPoolSize(4);
         config.setPoolName("NeoEssentials-Bank");
         config.setConnectionTimeout(3000);
+        config.setValidationTimeout(1000);
         config.setInitializationFailTimeout(5000);
         // A payment waits at most this long for another server's commit of the same number.
         config.setConnectionInitSql("SET SESSION innodb_lock_wait_timeout = 5");
+        return config;
+    }
+
+    /**
+     * Connects with its own small pool. Throws if the database can't be reached: then the economy
+     * must stay off, never fall back to files, which would split everyone's money in two.
+     */
+    public static MySqlLedger connect(String jdbcUrl, String username, String password, String tablePrefix) throws IOException {
+        HikariConfig config = poolConfig(jdbcUrl, username, password);
         HikariDataSource pool;
         try {
             pool = new HikariDataSource(config);

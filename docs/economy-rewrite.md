@@ -50,6 +50,9 @@ Tested live on 2026-12-20 (task list, Parts A6 and B5):
   without waiting for the database each time, so the server does not lag. At most the one payment
   that finds out waits for the connection timeout (3 seconds), and usually not even that, because
   the bank's sync thread notices first. Live: about 50 ms per refusal, where it was about 3 seconds.
+  That holds when the database hangs instead of refusing too (a paused container, a dead network):
+  measured 3.0 seconds, where it was 5 before the pool's connection check got its own 1 second
+  limit (#183).
 - When the database is back, payments work again by themselves, without a restart. The sync thread
   reads the ledger about once a second, off the server thread; the first read that works lets
   payments through. Live: 2.3 seconds after the database answered. The admin log says when the
