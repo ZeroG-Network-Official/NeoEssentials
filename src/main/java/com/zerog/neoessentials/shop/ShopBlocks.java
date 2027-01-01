@@ -126,10 +126,14 @@ final class ShopBlocks {
         return pos.relative(ChestBlock.getConnectedDirection(state));
     }
 
-    /** The sign shops that use the storage block at this block, either half of a double chest. */
+    /**
+     * The sign shops that use the storage block at this block: either half of a double chest, or
+     * any block of storage made of several blocks that share one inventory ({@link StorageGroups}).
+     */
     static List<SignShop> shopsAtChest(Shops shops, ServerLevel level, BlockPos pos) {
         List<SignShop> found = new ArrayList<>();
         for (BlockPos half : chestHalves(level, pos)) found.addAll(shops.atChest(place(level, half)));
+        if (found.isEmpty()) StorageGroups.storageOf(level, pos).ifPresent(storage -> found.addAll(shops.atChest(storage)));
         return found;
     }
 

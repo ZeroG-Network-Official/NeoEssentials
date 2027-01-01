@@ -423,6 +423,27 @@ take a fresh copy.
   sign hangs on can't stock a shop, so this shop uses the Chest at x, y, z instead." That explains
   the owner's hopper sign without a refusal. A sign on a hopper alone is refused with
   `storage_unsupported`, checked live.
+- Storage made of several blocks that share one inventory is guarded on every block (#184). In a
+  Create item vault every block hands out the controller's inventory, so before this a hopper under
+  any block but the one with the sign drained the shop. Now a block counts as part of a shop's
+  storage when it is the same kind of block as the storage block, touches it (or another block
+  that counts), and hands out the same inventory: the same item handler object, or the same item
+  stacks. No mod is named in the code. Minecraft's own blocks are skipped (their only shared
+  storage is the double chest). At most 256 blocks per shop. The groups are worked out on the
+  server thread when the shops change, a tick after a block is placed or broken next to shop
+  storage and again a second later, and every 5 seconds for blocks changed by machines or commands.
+  So a block added to a shop's vault is unguarded for up to about a second. Every protection uses
+  the same look-up: hoppers and pipes (stock-only), opening, breaking, explosions, pistons, mobs,
+  and the rule about others placing modded blocks against it. Blocks the owner places against any
+  block of the vault can be linked, and the owner window lists them. If the owner breaks one block
+  of the vault, the shop moves to another block of it and keeps trading. Checked live on 1.21.x with
+  Create 6.0.6 (Create 6.0.7 and later need a newer NeoForge than the dev build): a shop on one end
+  of a three-block vault, a three-block vault without a shop beside it. With hoppers under all three
+  blocks for 15 seconds the shop vault kept its 10 diamonds and the other drained through all three
+  hoppers; a hopper minecart under the far end took nothing (the other vault's cart emptied it); a
+  feeding hopper on the middle block put its diamonds in and kept its dirt out. Not checked live:
+  a stranger breaking a vault block and the owner breaking one (bots can't join with Create), and
+  explosions (Create vaults don't break from TNT anyway).
 - What the guard can't stop: anything a modded block does inside itself, or that reaches the items
   without asking for the item handler. For Sophisticated Storage that is its own upgrades (hopper,
   feeding, magnet, void, compacting and so on: only the owner can fit them, since only the owner can

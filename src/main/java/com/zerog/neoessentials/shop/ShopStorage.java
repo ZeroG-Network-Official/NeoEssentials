@@ -84,6 +84,13 @@ final class ShopStorage {
         return be instanceof ChestBlockEntity && state.getBlock() instanceof ChestBlock ? StorageRules.Kind.CHEST : StorageRules.Kind.STORAGE;
     }
 
+    /** The block's real item handler, past the guard, or null. For {@link StorageGroups}. The chunk must be loaded. */
+    static IItemHandler handlerAt(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        return be == null ? null : handler(level, pos, state, be);
+    }
+
     /**
      * Hoppers pass their items on by themselves, dispensers and droppers throw them out when anyone
      * powers them with redstone, and furnaces, brewing stands and crafters use them up. None of that
