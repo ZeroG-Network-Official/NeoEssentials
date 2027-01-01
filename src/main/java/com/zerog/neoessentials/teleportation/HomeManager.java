@@ -181,7 +181,7 @@ public class HomeManager {
             setHomeSetCooldownSeconds(setCooldown);
             setHomeTeleportCooldownSeconds(tpCooldown);
             setHomeDeleteCooldownSeconds(delCooldown);
-            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[HomeManager] Config loaded — safetyCheck={}, maxHomes={}, warmup={}s, tpCooldown={}s, setCooldown={}s, delCooldown={}s, crossDimension={}",
+            NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[HomeManager] Config loaded, safetyCheck={}, maxHomes={}, warmup={}s, tpCooldown={}s, setCooldown={}s, delCooldown={}s, crossDimension={}",
                 safe, maxHomes, teleportDelay, tpCooldown, setCooldown, delCooldown, allowCrossDimensionHomes);
         } catch (Exception e) {
             LOGGER.warn("Failed to load home config, using defaults: {}", e.getMessage());

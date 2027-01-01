@@ -108,7 +108,7 @@ public class SGEconomyAdapter extends VaultEconomy {
     public double getBalance(UUID playerId) {
         ServerPlayer player = onlinePlayer(playerId);
         if (player == null) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "SGEconomyAdapter: getBalance requested for offline player {} — SG Economy API has no offline lookup, returning 0", playerId);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "SGEconomyAdapter: getBalance requested for offline player {}, SG Economy API has no offline lookup, returning 0", playerId);
             return 0.0;
         }
         try {
@@ -123,7 +123,7 @@ public class SGEconomyAdapter extends VaultEconomy {
     public EconomyResponse withdrawPlayer(UUID playerId, double amount) {
         if (amount < 0) return fail(amount, "Cannot withdraw a negative amount");
         ServerPlayer player = onlinePlayer(playerId);
-        if (player == null) return fail(amount, "Player must be online — SG Economy API has no offline account access");
+        if (player == null) return fail(amount, "Player must be online: SG Economy API has no offline account access");
         try {
             boolean ok = provider().withdrawBalance(player, amount);
             if (!ok) return fail(amount, "Insufficient funds");
@@ -138,7 +138,7 @@ public class SGEconomyAdapter extends VaultEconomy {
     public EconomyResponse depositPlayer(UUID playerId, double amount) {
         if (amount < 0) return fail(amount, "Cannot deposit a negative amount");
         ServerPlayer player = onlinePlayer(playerId);
-        if (player == null) return fail(amount, "Player must be online — SG Economy API has no offline account access");
+        if (player == null) return fail(amount, "Player must be online: SG Economy API has no offline account access");
         try {
             boolean ok = provider().depositBalance(player, amount);
             if (!ok) return fail(amount, "Deposit rejected");

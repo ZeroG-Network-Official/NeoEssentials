@@ -352,7 +352,7 @@ public class ShopSignHandler {
                 if (shopCfg.has("maxShopsPerPlayer")) return shopCfg.get("maxShopsPerPlayer").getAsInt();
             }
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.maxShopsPerPlayer config — using default", e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.maxShopsPerPlayer config, using default", e);
         }
         return 10; // default
     }

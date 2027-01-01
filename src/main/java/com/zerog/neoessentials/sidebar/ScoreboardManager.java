@@ -108,7 +108,7 @@ public class ScoreboardManager {
             JsonObject root = ConfigManager.getInstance().getConfig(ConfigManager.SCOREBOARD_CONFIG);
             JsonObject sb = (root != null && root.has("scoreboard")) ? root.getAsJsonObject("scoreboard") : null;
             if (sb == null) {
-                NeoLog.info(LOGGER, LogCategory.GENERAL, "ScoreboardManager: no scoreboard configuration found — using defaults.");
+                NeoLog.info(LOGGER, LogCategory.GENERAL, "ScoreboardManager: no scoreboard configuration found, using defaults.");
                 return;
             }
 
@@ -129,7 +129,7 @@ public class ScoreboardManager {
                     if (b.has("lines") && b.get("lines").isJsonArray()) {
                         for (JsonElement lineEl : b.getAsJsonArray("lines")) {
                             if (lines.size() >= MAX_LINES) {
-                                LOGGER.warn("ScoreboardManager: board '{}' has more than {} lines — truncating.", name, MAX_LINES);
+                                LOGGER.warn("ScoreboardManager: board '{}' has more than {} lines, truncating.", name, MAX_LINES);
                                 break;
                             }
                             if (!lineEl.isJsonObject()) continue;
@@ -184,7 +184,7 @@ public class ScoreboardManager {
             animFrame = 0;
 
             NeoLog.info(LOGGER, LogCategory.GENERAL,
-                "ScoreboardManager loaded — {} board(s), refresh every {} ticks, join delay {} ticks.",
+                "ScoreboardManager loaded, {} board(s), refresh every {} ticks, join delay {} ticks.",
                 boards.size(), refreshIntervalTicks, joinDelayTicks);
         } catch (Exception e) {
             LOGGER.error("Failed to load scoreboard config: {}", e.getMessage());

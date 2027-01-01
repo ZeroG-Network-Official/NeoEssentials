@@ -385,7 +385,7 @@ public class LanguageCommand {
             source.sendSuccess(() -> MessageUtil.success("Regenerated {0}.json from JAR. {1} new key(s) added.", languageCode, newKeys), true);
             source.sendSuccess(() -> MessageUtil.info("Your previous file was backed up to §e{0}.json.bak§7.", languageCode), false);
             if (newKeys == 0) {
-                source.sendSuccess(() -> MessageUtil.info("No new keys were needed — file was already up to date."), false);
+                source.sendSuccess(() -> MessageUtil.info("No new keys were needed, the file was already up to date."), false);
             }
             NeoLog.info(LOGGER, LogCategory.COMMANDS, "Regenerated language {} by {} ({} new keys)", languageCode, source.getTextName(), newKeys);
         } catch (Exception e) {

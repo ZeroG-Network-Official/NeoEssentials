@@ -115,15 +115,15 @@ public class Mc2DiscordAdapter implements ChatIntegrationAdapter {
             record ConflictingKey(String subscriptionKey, String description, Runnable onDetected) {}
             List<ConflictingKey> checks = List.of(
                 new ConflictingKey("\"player_connect\"",
-                    "posts its own player-join message natively — NeoEssentials' own join relay through " +
+                    "posts its own player-join message natively, NeoEssentials' own join relay through " +
                     "this adapter is now suppressed to avoid a duplicate",
                     () -> nativeJoinEnabled = true),
                 new ConflictingKey("\"player_disconnect\"",
-                    "posts its own player-leave message natively — NeoEssentials' own leave relay through " +
+                    "posts its own player-leave message natively, NeoEssentials' own leave relay through " +
                     "this adapter is now suppressed to avoid a duplicate",
                     () -> nativeLeaveEnabled = true),
                 new ConflictingKey("\"player_advancement\"",
-                    "posts its own advancement message natively — NeoEssentials' own advancement relay " +
+                    "posts its own advancement message natively, NeoEssentials' own advancement relay " +
                     "through this adapter is now suppressed to avoid a duplicate",
                     () -> nativeAdvancementEnabled = true)
             );
@@ -135,7 +135,7 @@ public class Mc2DiscordAdapter implements ChatIntegrationAdapter {
                         "this instead, remove {} from that channel's subscriptions list and restart.",
                         check.subscriptionKey(), check.description(), check.subscriptionKey());
                     nativeRelayWarnings.add("Mc2Discord has a channel subscribed to " + check.subscriptionKey() +
-                        " — " + check.description());
+                        ": " + check.description());
                 }
             }
 
@@ -160,7 +160,7 @@ public class Mc2DiscordAdapter implements ChatIntegrationAdapter {
                     "restart, or (2) you set an explicit chat.channels.<channel>.discord.channelId in " +
                     "NeoEssentials' own config, which sends directly and ignores Mc2Discord's subscriptions " +
                     "entirely.");
-                nativeRelayWarnings.add("No Mc2Discord channel is subscribed to \"chat\"/\"minecraft\" — chat " +
+                nativeRelayWarnings.add("No Mc2Discord channel is subscribed to \"chat\"/\"minecraft\", chat " +
                     "sent in-game will not reach Discord until you add that subscription or set an explicit " +
                     "discord.channelId in NeoEssentials' own channel config");
             }

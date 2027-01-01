@@ -93,7 +93,7 @@ public class PricingEngine {
 
             NeoLog.info(LOGGER, LogCategory.GENERAL, "[ChestShop] PricingEngine: enabled with {} rule(s)", rules.size());
         } catch (Exception e) {
-            LOGGER.error("[ChestShop] PricingEngine config load error — dynamic pricing disabled", e);
+            LOGGER.error("[ChestShop] PricingEngine config load error, dynamic pricing disabled", e);
             enabled = false;
             rules.clear();
         }

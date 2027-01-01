@@ -126,7 +126,7 @@ public final class ShopParser {
 
             ItemStack resolved = resolveItem(itemStr);
             if (resolved == null || resolved.isEmpty()) {
-                NeoLog.debug(LOGGER, LogCategory.GENERAL, "[ChestShop] Could not resolve item '{}' (normalised: '{}') at {} — " +
+                NeoLog.debug(LOGGER, LogCategory.GENERAL, "[ChestShop] Could not resolve item '{}' (normalised: '{}') at {}, " +
                     "check the item ID is correct (e.g. 'thermal:copper_ingot' or 'diamond')",
                     itemRaw, itemStr, signPos);
                 return Optional.empty();
