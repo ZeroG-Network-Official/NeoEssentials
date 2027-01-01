@@ -916,4 +916,5 @@ commands on it. The files the import reads were written by the old version, not 
       > #130 (draft), ports #149, #150, #151.
 - [x] Draft the changelog entries (GitHub, CurseForge, Modrinth) from "Deliberate differences".
       > In #130: about 60 lines in each of the three changelog files, under [1.0.9].
-- [ ] You agree the economy rewrite is done and can be merged.
+- [x] You agree the economy rewrite is done and can be merged.
+      > Your sign-off (2027-01-01) for 1.21.x. The 26.x ports still need their hand checks (B8b).
