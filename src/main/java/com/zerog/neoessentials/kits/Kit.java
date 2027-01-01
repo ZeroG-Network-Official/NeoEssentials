@@ -223,7 +223,7 @@ public class Kit {
                             // actually going to end up missing — just skip the doomed attempt
                             // quietly instead of logging a scary (and misleading) ERROR for it.
                             NeoLog.debug(LOGGER, LogCategory.KITS,
-                                "Deferring component deserialization for item '" + itemString + "' in kit '" + name + "' — server not bound yet, will retry after ServerStartedEvent");
+                                "Deferring component deserialization for item '" + itemString + "' in kit '" + name + "', server not bound yet, will retry after ServerStartedEvent");
                         } else {
                             try {
                                 var components = com.zerog.neoessentials.util.ItemComponentsJson

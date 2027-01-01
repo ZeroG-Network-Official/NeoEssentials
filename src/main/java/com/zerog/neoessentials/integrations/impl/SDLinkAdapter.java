@@ -104,15 +104,15 @@ public class SDLinkAdapter implements ChatIntegrationAdapter {
             record ConflictingKey(String key, boolean detected, String description, Runnable onDetected) {}
             List<ConflictingKey> checks = List.of(
                 new ConflictingKey("playerJoin", flags.playerJoin(),
-                    "posts its own player-join message natively — NeoEssentials' own join relay through " +
+                    "posts its own player-join message natively, NeoEssentials' own join relay through " +
                     "this adapter is now suppressed to avoid a duplicate",
                     () -> nativeJoinEnabled = true),
                 new ConflictingKey("playerLeave", flags.playerLeave(),
-                    "posts its own player-leave message natively — NeoEssentials' own leave relay through " +
+                    "posts its own player-leave message natively, NeoEssentials' own leave relay through " +
                     "this adapter is now suppressed to avoid a duplicate",
                     () -> nativeLeaveEnabled = true),
                 new ConflictingKey("advancementMessages", flags.advancementAlways(),
-                    "posts its own advancement message natively — NeoEssentials' own advancement relay " +
+                    "posts its own advancement message natively, NeoEssentials' own advancement relay " +
                     "through this adapter is now suppressed to avoid a duplicate",
                     () -> nativeAdvancementEnabled = true)
             );
@@ -125,7 +125,7 @@ public class SDLinkAdapter implements ChatIntegrationAdapter {
                         "NeoEssentials be the one formatting these instead, set '{}' to a non-conflicting " +
                         "value under [chat] in that file and restart.",
                         check.key(), check.description(), check.key());
-                    nativeRelayWarnings.add("SDLink's own 'chat." + check.key() + "' is enabled — " + check.description());
+                    nativeRelayWarnings.add("SDLink's own 'chat." + check.key() + "' is enabled, " + check.description());
                 }
             }
         } catch (Exception e) {

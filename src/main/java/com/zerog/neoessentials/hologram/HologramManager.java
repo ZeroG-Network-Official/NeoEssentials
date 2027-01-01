@@ -59,7 +59,7 @@ public class HologramManager {
             load();
             NeoLog.info(LOGGER, LogCategory.GENERAL, "[Hologram] Loaded {} hologram(s).", holograms.size());
         } catch (Exception e) {
-            LOGGER.error("[Hologram] Failed to load holograms — starting fresh.", e);
+            LOGGER.error("[Hologram] Failed to load holograms, starting fresh.", e);
         }
     }
 

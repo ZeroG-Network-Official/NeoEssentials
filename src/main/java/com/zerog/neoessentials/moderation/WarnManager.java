@@ -61,7 +61,7 @@ public class WarnManager {
         NeoLog.debug(LOGGER, LogCategory.MODERATION, "Applying warn: player={} ({}) reason={} by={} ({})",
             targetName, targetId, reason, warnedBy, warnedById);
         // Always log to console so it appears in server logs
-        NeoLog.info(LOGGER, LogCategory.MODERATION, "[Warn] {} warned {} — Reason: {} ({})",
+        NeoLog.info(LOGGER, LogCategory.MODERATION, "[Warn] {} warned {}. Reason: {} ({})",
             warnedBy, targetName, reason, entry.getFormattedTime());
         return entry;
     }

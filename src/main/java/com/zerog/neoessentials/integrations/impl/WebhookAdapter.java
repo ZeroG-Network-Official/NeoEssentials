@@ -67,10 +67,10 @@ public class WebhookAdapter implements ChatIntegrationAdapter {
         // is nothing this method could usefully cache anyway.
         if (scanForAnyWebhook()) {
             NeoLog.info(LOGGER, LogCategory.DISCORD,
-                "Generic Discord webhook relay active — at least one webhookUrl is configured.");
+                "Generic Discord webhook relay active, at least one webhookUrl is configured.");
         } else {
             NeoLog.debug(LOGGER, LogCategory.DISCORD,
-                "No discord.webhookUrl / discordEventChannels.*.webhookUrl configured yet — generic webhook relay idle (will pick up a webhookUrl added via /neoe reload with no restart needed).");
+                "No discord.webhookUrl / discordEventChannels.*.webhookUrl configured yet, generic webhook relay idle (will pick up a webhookUrl added via /neoe reload with no restart needed).");
         }
         return true;
     }
