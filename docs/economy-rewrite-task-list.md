@@ -901,7 +901,21 @@ commands on it. The files the import reads were written by the old version, not 
       > - `/vault convert`: on a server with only the NeoEssentials economy it refuses ("at least
       >   2 economy providers") and changes nothing, on 26.1.x. A real move needs a second economy
       >   mod on 26.x; `VaultConvertTest` covers the move and passes on all ports.
-      > - Left, needs the owner: modded storage (Sophisticated Storage for 26.x) and a real client.
+      > - Modded storage, 2027-01-01, on 26.1.x, 26.2.x and 26.3.x with Sophisticated Storage and
+      >   Sophisticated Core from Modrinth (26.1.2-1.5.148 / core 1.5.56, 26.2-1.5.148 / 1.5.54,
+      >   26.3-1.5.149 / 1.5.56), over RCON because bots can't join with it. Shops on a
+      >   Sophisticated chest, barrel, iron chest and limited barrel (records added while the
+      >   server was stopped, as in the 1.21.x run), a vanilla chest shop beside them, and a
+      >   Sophisticated chest and barrel with no shop as controls. On all three: with hoppers under
+      >   them for 15 s every shop kept its 10 diamonds and the controls drained; a powered dropper
+      >   could not push into the Sophisticated chest shop (kept its 3 gold) but emptied into the
+      >   control; a hopper minecart under the Sophisticated barrel shop took nothing and emptied
+      >   the control barrel; TNT beside the four shops left every block and sign standing and
+      >   blew up the control chest. No errors in the server logs. Test areas, shop records and
+      >   mods folders put back afterwards; evidence in `build/storage-test-26/` of each port.
+      > - Left, needs the owner with a real client (with Sophisticated installed): making a shop by
+      >   placing a sign on a Sophisticated block, buying and selling there, a stranger opening it,
+      >   and upgrading its tier with the sign kept; plus the usual real-client feel.
 
 ## B9. Final sign-off
 
