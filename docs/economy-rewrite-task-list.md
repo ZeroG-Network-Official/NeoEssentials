@@ -801,16 +801,23 @@ commands on it. The files the import reads were written by the old version, not 
 
 ## B7. Reading the docs
 
-- [ ] **Owner notes.** Read `docs/economy-rewrite.md`, mostly "Deliberate differences". Any you
+- [x] **Owner notes.** Read `docs/economy-rewrite.md`, mostly "Deliberate differences". Any you
       don't want?
-- [ ] **Wiki.** Read `docs/Wiki/EconomySystem.md`. Clear for a server owner? Anything missing?
-- [ ] **Developer guide.** Read `docs/developers/README.md`, `events.md` and `registries.md`. Would
+      > Your answer (2027-01-01): keep them all, including inactive accounts left at 0, refusing
+      > payments over the maximum, the removed pay cooldown and `transactions.log`, `worth.json`
+      > read once, the hopper guard, the modded-block rule, the owner window and `/pt` as powertool only.
+- [x] **Wiki.** Read `docs/Wiki/EconomySystem.md`. Clear for a server owner? Anything missing?
+      > Your answer (2027-01-01): fine as is.
+- [x] **Developer guide.** Read `docs/developers/README.md`, `events.md` and `registries.md`. Would
       another developer know how to pay, listen to events and register a shop economy?
-- [ ] **Staff permissions.** In `permissions_nodes.txt`, the moderator example now has
+      > Your answer (2027-01-01): fine as is.
+- [x] **Staff permissions.** In `permissions_nodes.txt`, the moderator example now has
       `neoessentials.economy.bank.lookup` instead of `neoessentials.economy.admin` (which nothing
       checks). Is that what you want staff to have?
+      > Your answer (2027-01-01): yes, lookup only.
 - [ ] **A shop economy from a real mod (optional).** Only if you have a mod that registers one
       with `registerShopEconomy`. Buy at a shop; the money moves in that mod, not the bank.
+      > Skipped: no such mod exists yet. Unit tested only (see "Not tested" in the owner notes).
 
 ## B8. Your decisions
 
