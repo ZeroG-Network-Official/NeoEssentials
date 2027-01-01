@@ -27,8 +27,20 @@ tell you why the economy is off. The reason is also in the server log.
 
 ## bank.json
 
-`config/neoessentials/bank.json` holds the currency, the limits and the pay tax. It is made at the
-first start from the old `economy.json`, which is left as it was.
+`config/neoessentials/bank.json` holds the currency, the limits, the pay tax and the `/sell`
+settings. It is made at the first start from the old `economy.json`, which is left as it was.
+
+Each part of the economy has its own settings file in `config/neoessentials/`:
+
+| File | What is in it |
+|---|---|
+| `bank.json` | Currency, starting and maximum balance, `/pay` tax and confirmation, `/sell` |
+| `shops.json` | Sign shops and NPC shops: confirmation, limits, hopper guard, price rules ([Shop settings](#shop-settings)) |
+| `auction.json` | The auction house: listing time, fees, prices ([Auction house](#auction-house)) |
+| `crates.json` | The crates, their rewards, and the crate settings |
+
+The main config (`config.json`, or `main.json` with split configs) only keeps the economy's main
+switches: `modules.economyEnabled` and `economy.useExternalEconomy`.
 
 ```json
 {
@@ -51,7 +63,8 @@ first start from the old `economy.json`, which is left as it was.
     "confirm": { "byDefault": false, "fromAmount": 0, "seconds": 30 }
   },
   "inactiveAccounts": { "remove": true, "afterDays": 30 },
-  "notices": { "balanceChanges": true }
+  "notices": { "balanceChanges": true },
+  "sell": { "multiplier": 1, "allowNamedItems": false }
 }
 ```
 
@@ -74,6 +87,8 @@ first start from the old `economy.json`, which is left as it was.
 | `inactiveAccounts.remove` | Close accounts of players who have not joined for `afterDays` days. |
 | `inactiveAccounts.afterDays` | How long a player must be away before the account is closed. |
 | `notices.balanceChanges` | Players see a line above the hotbar whenever their balance changes, such as `+$10.00 shop sale · Balance $110.00`. Set it to `false` to turn the line off. |
+| `sell.multiplier` | Every `/sell` price is multiplied by this (`1` = 100%, `0.5` = half). A player's permission or meta can raise it ([Per-player limits](#per-player-limits)). |
+| `sell.allowNamedItems` | Whether items with a custom name can be sold with `/sell`. Off by default. |
 
 Notes:
 
@@ -99,9 +114,13 @@ Notes:
 
 | Key | Default | Description |
 |---|---|---|
-| `sellMultiplier` | `1.0` | Multiplier for all `/sell` prices. |
-| `allowSellNamedItems` | `false` | Allow selling renamed items. |
 | `useExternalEconomy` | `false` | With SG Economy API installed, that mod's balances take over the Vault economy (and so the shops). NeoEssentials' own commands always use the bank. |
+
+Moved out of the main config into the economy's own files: `economy.sellMultiplier` and
+`economy.allowSellNamedItems` (now `sell` in `bank.json`), the `shop` section (now `shops.json`)
+and `crateSettings` (now `settings` in `crates.json`). On the first start with this version your
+values are copied into the new files and then removed from the main config (or from `main.json`
+and `items.json` with split configs), so each setting is only in one place.
 
 `/baltop` shows 10 players per page and builds its list again after a transaction, or after a
 minute. These are fixed.
@@ -359,7 +378,7 @@ Line 4: diamond                      ← item name, or ? to set it by right-clic
 **Price shortcuts:** `B FREE` = free to buy · `S FREE` = free to sell · `1K` = 1000 · `1.5M` = 1500000
 
 Every trade is one bank payment. Time and bulk discounts from the pricing settings apply to buys
-only. With `shop.confirmAbove` set (default 1000), a trade above that price needs a second click
+only. With `confirmAbove` in `shops.json` set (default 1000), a trade above that price needs a second click
 within 5 seconds.
 
 ### The owner window
@@ -435,7 +454,7 @@ the item's data. Shift+right-click it with the right item.
   shop's storage block, and can only put the shop's own item in. Blocks you link can take items
   out ([Linked blocks](#linked-blocks)). This covers vanilla and modded storage. Copper golems
   neither take items from nor put items into a shop's storage, also when it is a copper chest. To
-  let any automation in and out, set `shop.protectChestsFromAutomation` to `false`, then run `/neoe reload`
+  let any automation in and out, set `protectChestsFromAutomation` in `shops.json` to `false`, then run `/neoe reload`
   (or `/chestshop reload`).
 - Upgrading the storage block with a Sophisticated Storage tier upgrade keeps the shop: the sign
   falls off for a moment while the block is swapped and is put back up at once with its text.
@@ -499,7 +518,7 @@ the shop if you are the owner or an admin.
 | `/chestshop hologram move <x> <y> <z>` | same | Move the hologram to an offset from the sign (each axis -16 to 16) |
 | `/chestshop hologram movepos <x> <y> <z>` | same | Move the hologram of the shop whose sign is at these coordinates to where you stand |
 | `/chestshop export` | `neoessentials.shop.admin.csv.export` or OP 3 | Export all shops to a CSV file |
-| `/chestshop import [create]` | `neoessentials.shop.admin.csv.import` or OP 3 | Import prices from CSV (`create` also makes new shops). The file is `shop.csvImportPath`, by default `config/neoessentials/shop_prices.csv`. |
+| `/chestshop import [create]` | `neoessentials.shop.admin.csv.import` or OP 3 | Import prices from CSV (`create` also makes new shops). The file is `csvFile` in `shops.json`, by default `neoessentials/shops/shop_prices.csv`. |
 | `/chestshop remove` | shop owner, `neoessentials.shop.admin.remove` or OP 3 | Remove the shop you look at (sign or chest) |
 | `/chestshop remove <x> <y> <z>` | `neoessentials.shop.admin.remove` or OP 3 | Remove the shop at these coordinates |
 | `/chestshop reload` | `neoessentials.shop.admin.reload` or OP 3 | Read the shops and the shop settings again |
@@ -508,10 +527,32 @@ the shop if you are the owner or an admin.
 
 ### Shop settings
 
-`config.json` → `shop` (in `items.json` with split configs): `confirmAbove` (default 1000, 0 never
-asks), `maxShopsPerPlayer` (default 10, below 0 unlimited), `stockLowThreshold` (default 5),
-`csvImportPath`, `protectChestsFromAutomation` (default `true`) and `pricing` (dynamic pricing,
-off by default). See [Split Configs](SplitConfigs).
+`config/neoessentials/shops.json`. It is made at the first start with this version from the old
+`shop` section of the main config, which is then removed there.
+
+```json
+{
+  "version": 1,
+  "confirmAbove": 1000,
+  "maxShopsPerPlayer": 10,
+  "stockLowThreshold": 5,
+  "protectChestsFromAutomation": true,
+  "csvFile": "neoessentials/shops/shop_prices.csv",
+  "pricing": { "enabled": false, "supplyDemand": { ... }, "timeDiscount": { ... }, "bulkTiers": [ ... ] }
+}
+```
+
+| Key | Default | Description |
+|---|---|---|
+| `confirmAbove` | `1000` | Buying anything that costs more needs a second click within 5 seconds. `0` never asks. |
+| `maxShopsPerPlayer` | `10` | How many sign shops one player may own. Below `0` is no limit. |
+| `stockLowThreshold` | `5` | At this many items or fewer, the owner is told the shop runs low. |
+| `protectChestsFromAutomation` | `true` | Hoppers and pipes can't take items out of a player shop's storage. See [Protection](#protection). |
+| `csvFile` | `neoessentials/shops/shop_prices.csv` | The file `/chestshop export` writes and `/chestshop import` reads, from the server folder. An old export in `config/neoessentials/` is moved here once. |
+| `pricing` | off | Optional price rules: prices rise as stock runs low, a daily discount window, and bulk discounts. Written out in full, with `enabled: false`. |
+
+Run `/neoe reload` or `/chestshop reload` after changing it. A value that can't be used gets its
+default and the log says which one; your file is never written over.
 
 ### Shop permissions
 

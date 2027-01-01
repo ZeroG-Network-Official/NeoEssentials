@@ -1,6 +1,5 @@
 package com.zerog.neoessentials.money;
 
-import com.google.gson.JsonObject;
 import com.zerog.neoessentials.api.permissions.PermissionAPI;
 import com.zerog.neoessentials.bank.AccountId;
 import com.zerog.neoessentials.bank.AccountRules;
@@ -93,15 +92,9 @@ final class PlayerRules implements AccountRules {
         return units(limit, currency);
     }
 
-    /** The {@code /sell} multiplier: {@code economy.sellMultiplier} in main.json, or higher for this player. */
+    /** The {@code /sell} multiplier: {@code sell.multiplier} in bank.json, or higher for this player. */
     BigDecimal sellMultiplier(UUID player) {
-        BigDecimal best = BigDecimal.ONE;
-        try {
-            JsonObject economy = ConfigManager.getInstance().getConfig(ConfigManager.MAIN_CONFIG).getAsJsonObject("economy");
-            if (economy != null && economy.has("sellMultiplier")) best = economy.get("sellMultiplier").getAsBigDecimal();
-        } catch (RuntimeException e) {
-            LOGGER.debug("economy.sellMultiplier in main.json is not a number, using 1.0", e);
-        }
+        BigDecimal best = settings.sell().multiplier();
         BigDecimal own = meta(player, "neoessentials.sell-multiplier").flatMap(PlayerRules::decimal).orElse(null);
         if (own != null && own.compareTo(best) > 0) best = own;
         for (int tier : SELL_TIERS) {
