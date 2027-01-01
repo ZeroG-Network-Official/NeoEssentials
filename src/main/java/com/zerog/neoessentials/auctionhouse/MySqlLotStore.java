@@ -50,7 +50,12 @@ public final class MySqlLotStore implements LotStore {
             + "&allowPublicKeyRetrieval=true&characterEncoding=utf8", username, password, tablePrefix);
     }
 
-    public static MySqlLotStore connect(String jdbcUrl, String username, String password, String tablePrefix) throws IOException {
+    /**
+     * The auction house's pool settings: a short wait for a connection, and a 1 second limit on
+     * the check that an idle connection is still alive (5 seconds unless set), so a hung
+     * database does not hold the server longer than the connection wait (#183).
+     */
+    static HikariConfig poolConfig(String jdbcUrl, String username, String password) {
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl(jdbcUrl);
         config.setUsername(username);
@@ -58,8 +63,14 @@ public final class MySqlLotStore implements LotStore {
         config.setMaximumPoolSize(3);
         config.setPoolName("NeoEssentials-Auction");
         config.setConnectionTimeout(3000);
+        config.setValidationTimeout(1000);
         config.setInitializationFailTimeout(5000);
         config.setConnectionInitSql("SET SESSION innodb_lock_wait_timeout = 5");
+        return config;
+    }
+
+    public static MySqlLotStore connect(String jdbcUrl, String username, String password, String tablePrefix) throws IOException {
+        HikariConfig config = poolConfig(jdbcUrl, username, password);
         HikariDataSource pool;
         try {
             pool = new HikariDataSource(config);
