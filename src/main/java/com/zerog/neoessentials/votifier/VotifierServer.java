@@ -244,7 +244,7 @@ public class VotifierServer {
             JsonObject root = ConfigManager.getInstance().getConfig(ConfigManager.VOTIFIER_CONFIG);
             return root.has("votifier") ? root.getAsJsonObject("votifier") : null;
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.VOTIFIER, "Failed to read votifier.json — using defaults", e);
+            NeoLog.debug(LOGGER, LogCategory.VOTIFIER, "Failed to read votifier.json, using defaults", e);
             return null;
         }
     }
@@ -258,7 +258,7 @@ public class VotifierServer {
             root.add("votifier", votifier);
             ConfigManager.getInstance().saveConfig(ConfigManager.VOTIFIER_CONFIG, root);
         } catch (Exception e) {
-            NeoLog.error(LOGGER, LogCategory.VOTIFIER, "Failed to save auto-generated Votifier V2 token — it will regenerate every restart until this is fixed", e);
+            NeoLog.error(LOGGER, LogCategory.VOTIFIER, "Failed to save auto-generated Votifier V2 token, it will regenerate every restart until this is fixed", e);
         }
     }
 }

@@ -63,13 +63,13 @@ public class ShopManager {
             loadShops();
             NeoLog.info(LOGGER, LogCategory.GENERAL, "[ChestShop] Loaded {} shop(s) from storage", shopsBySign.size());
         } catch (Exception e) {
-            LOGGER.error("[ChestShop] Failed to load shops from storage — shops disabled until reload", e);
+            LOGGER.error("[ChestShop] Failed to load shops from storage, shops disabled until reload", e);
         }
     }
 
     public void shutdown() {
         // Every mutation is already persisted immediately via the DataStore — nothing to flush.
-        NeoLog.info(LOGGER, LogCategory.GENERAL, "[ChestShop] Shutdown — {} shop(s) persisted.", shopsBySign.size());
+        NeoLog.info(LOGGER, LogCategory.GENERAL, "[ChestShop] Shutdown, {} shop(s) persisted.", shopsBySign.size());
     }
 
     // ── CRUD ──────────────────────────────────────────────────────────────────

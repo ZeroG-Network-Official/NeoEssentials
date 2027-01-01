@@ -261,14 +261,14 @@ public class ConfigSplitter {
             if (configFile.exists()) {
                 source = readJsonFile(configFile);
                 if (source == null) {
-                    LOGGER.error("config.json is not valid JSON — cannot migrate.");
+                    LOGGER.error("config.json is not valid JSON, cannot migrate.");
                     return false;
                 }
             } else {
                 // Fall back to the JAR default
                 source = loadJarConfig();
                 if (source == null) {
-                    LOGGER.error("config.json not found and JAR default unavailable — cannot migrate.");
+                    LOGGER.error("config.json not found and JAR default unavailable, cannot migrate.");
                     return false;
                 }
                 LOGGER.warn("config.json not found on disk. Migrating from JAR default instead.");
@@ -295,13 +295,13 @@ public class ConfigSplitter {
 
                 // Skip if already exists (avoid overwriting user edits during partial migration)
                 if (targetFile.exists()) {
-                    NeoLog.debug(LOGGER, LogCategory.CONFIG, "  Skipping {} — already exists", fileName);
+                    NeoLog.debug(LOGGER, LogCategory.CONFIG, "  Skipping {}, already exists", fileName);
                     continue;
                 }
 
                 JsonObject fileContent = buildFileContent(fileName, sections, source);
                 if (fileContent.entrySet().stream().allMatch(e -> e.getKey().startsWith("_"))) {
-                    LOGGER.warn("  No sections found for {} — skipping", fileName);
+                    LOGGER.warn("  No sections found for {}, skipping", fileName);
                     continue;
                 }
                 writeJsonFile(targetFile, fileContent);
@@ -312,7 +312,7 @@ public class ConfigSplitter {
             // Create marker
             File marker = new File(ResourceUtil.CONFIG_DIR, ".split_configs");
             if (!marker.exists() && !marker.createNewFile()) {
-                LOGGER.warn("Could not create .split_configs marker file — split mode may not persist.");
+                LOGGER.warn("Could not create .split_configs marker file, split mode may not persist.");
             }
 
             // Replace config.json with stub
@@ -368,7 +368,7 @@ public class ConfigSplitter {
         try {
             JsonObject jarConfig = loadJarConfig();
             if (jarConfig == null) {
-                LOGGER.error("Cannot find config.json inside the mod JAR — cannot create split configs.");
+                LOGGER.error("Cannot find config.json inside the mod JAR, cannot create split configs.");
                 return false;
             }
 
@@ -390,7 +390,7 @@ public class ConfigSplitter {
             // Create marker
             File marker = new File(ResourceUtil.CONFIG_DIR, ".split_configs");
             if (!marker.exists() && !marker.createNewFile()) {
-                LOGGER.warn("Could not create .split_configs marker file — split mode may not persist.");
+                LOGGER.warn("Could not create .split_configs marker file, split mode may not persist.");
             }
 
             NeoLog.info(LOGGER, LogCategory.CONFIG, "════════════════════════════════════════");
@@ -434,7 +434,7 @@ public class ConfigSplitter {
 
             JsonObject obj = readJsonFile(f);
             if (obj == null) {
-                problems.add("PARSE ERROR: " + fileName + " is not valid JSON — " +
+                problems.add("PARSE ERROR: " + fileName + " is not valid JSON: " +
                              "restore from backup or run /neoe config repair");
                 continue;
             }
@@ -459,14 +459,14 @@ public class ConfigSplitter {
      */
     public static int repairSplitConfigs() {
         if (!isSplittingEnabled()) {
-            LOGGER.warn("Split configs are not enabled — nothing to repair.");
+            LOGGER.warn("Split configs are not enabled, nothing to repair.");
             return 0;
         }
 
         JsonObject jarConfig  = loadJarConfig();
         JsonObject diskConfig = loadDiskConfig();
         if (jarConfig == null) {
-            LOGGER.error("Cannot load JAR config.json — repair aborted.");
+            LOGGER.error("Cannot load JAR config.json, repair aborted.");
             return 0;
         }
 
@@ -517,13 +517,13 @@ public class ConfigSplitter {
             File configFile       = ResourceUtil.getConfigFile(fileName);
 
             if (!configFile.exists()) {
-                LOGGER.warn("Split config '{}' not found during merge — some settings may use defaults.", fileName);
+                LOGGER.warn("Split config '{}' not found during merge, some settings may use defaults.", fileName);
                 continue;
             }
 
             JsonObject fileObj = readJsonFile(configFile);
             if (fileObj == null) {
-                LOGGER.error("Failed to parse split config '{}' — skipping.", fileName);
+                LOGGER.error("Failed to parse split config '{}', skipping.", fileName);
                 continue;
             }
 
@@ -643,7 +643,7 @@ public class ConfigSplitter {
         // Check we got at least one real section
         boolean hasSections = content.entrySet().stream().anyMatch(e -> !e.getKey().startsWith("_"));
         if (!hasSections) {
-            LOGGER.warn("No sections available for '{}' from source config — file not created.", fileName);
+            LOGGER.warn("No sections available for '{}' from source config, file not created.", fileName);
             return false;
         }
 

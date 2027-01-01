@@ -69,7 +69,7 @@ public final class SupportLinks {
     public static void logConsole(Logger logger, boolean prominent) {
         if (prominent) {
             logger.warn("╔══════════════════════════════════════════════════════════════╗");
-            logger.warn("║  NeoEssentials ran into a problem — need help fixing it?      ║");
+            logger.warn("║  NeoEssentials ran into a problem - need help fixing it?      ║");
             logger.warn("╚══════════════════════════════════════════════════════════════╝");
             logger.warn("  Support: {}", SUPPORT_URL);
             logger.warn("  Discord: {}", DISCORD_URL);
@@ -84,7 +84,7 @@ public final class SupportLinks {
     public static Component chatMessage() {
         MutableComponent msg = Component.empty()
             .append(ChatComponentUtil.parseColorCodes(MessageUtil.tagPrefix()))
-            .append(Component.literal("NeoEssentials ran into a problem on startup — need help? ")
+            .append(Component.literal("NeoEssentials ran into a problem on startup. Need help? ")
                 .withStyle(ChatFormatting.YELLOW));
         msg.append(link("[Support]", SUPPORT_URL));
         msg.append(Component.literal(" "));

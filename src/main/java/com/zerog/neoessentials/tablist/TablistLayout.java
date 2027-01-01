@@ -135,7 +135,7 @@ public class TablistLayout {
             }
             fillEmptySlots = !layout.has("fillEmptySlots") || layout.get("fillEmptySlots").getAsBoolean();
 
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistLayout loaded — columns={}, sortByWeight={}, groupSections={}, playersByServer={}",
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistLayout loaded, columns={}, sortByWeight={}, groupSections={}, playersByServer={}",
                 columns, sortByGroupWeight, groupSections, playersByServer);
 
         } catch (Exception e) {
