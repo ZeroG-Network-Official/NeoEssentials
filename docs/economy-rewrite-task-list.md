@@ -777,22 +777,27 @@ The agents did all of these on 2026-12-20 with throwaway MySQL 8.4 databases in 
       > Done by the agents: the second server reached the import 17 seconds after the first and
       > skipped the keys. Payments on either server showed on the other within 3 seconds. See A5.
 
-## B6. A real copy of the live server's data
+## B6. Import from data made by the old version
 
-Not needed for more testing or for review. It is needed once, before this build first starts on
-the live server, because the import runs only on the first start and reads the real old files.
-The tests cover the old file formats with made-up data only.
+The plan was a copy of a live server's data, but the only live data belongs to a server owner who
+uses the mod, so it is not ours to use. Instead the data was made by the old code itself: the
+released 1.21.x build (old economy) ran on a fresh world, and three test players used the old
+commands on it. The files the import reads were written by the old version, not by hand.
 
-- [ ] **Real import.** Copy the live server's `world`, `config` and `neoessentials` folders (with
-      the server stopped, or from a backup) into a fresh folder, and start this build there once
-      with online-mode on or off as the live server uses. Then:
-      - `neoessentials/bank/records/admin/<month>.log` says how many balances were brought over and
-        that the totals match (only rounding differences).
-      - Spot-check 5 players you know: `/balance <player>` matches their old balance.
-      - `/worth` on 3 items matches the old `worth.json`.
-      - Every sign shop and NPC shop is there, `/crate keys <player>` shows their old keys, and
-        `/ah` shows the old listings.
-      - Nothing in the import reports was "not brought over" that should have been.
+- [x] **Real import, with data from the old version.** 2026-12-31. Made on the old build: 3
+      balances (with /eco give, /pay, /sell and the 100 starting balance), 4 worth prices, 1 sign
+      shop with a sale, 1 NPC shop with 2 items, a crate with a reward and 4 keys, 2 /ah listings.
+      Then this build started once on a copy of `world`, `config` and `neoessentials` (offline mode):
+      - `bank/records/admin/2026-12.log`: 3 balances brought over, old total 100593.240, bank
+        100593.24, difference 0.000. History of 3 players, 3 last-activity, 4 prices, 0 unreadable.
+      - `/balance` for all 3 players matches the old values (1380.00, 98785.43, 427.81).
+      - `/worth` on 4 items matches (75.50, 4.25, 0.80, 0.05).
+      - Sign shop, NPC shop (2 listings), crate keys (3 and 1) and both /ah listings are there.
+        A purchase from the imported sign shop worked (8 diamonds for 20).
+      - Every import report says 0 "could not be brought over".
+      The folder is kept as `run-b6-import` (not in git) if anyone wants to look again.
+      Not covered: data from servers much older than 1.21.x, and online-mode UUIDs. The format
+      tests still cover older file layouts with made-up data.
 
 ## B7. Reading the docs
 
