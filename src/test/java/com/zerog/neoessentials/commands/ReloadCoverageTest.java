@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@code /neoe reload} covers the economy files the owner guides tell owners to reload with it:
- * bank.json, the shop settings in items.json, crates.json and the kit costs. The reload runs inside
+ * bank.json, shops.json, crates.json and the kit costs. The reload runs inside
  * a live server, so this reads the command's source, as {@code ShippedEconomyFilesTest} does.
  */
 class ReloadCoverageTest {
@@ -31,16 +31,15 @@ class ReloadCoverageTest {
         assertTrue(crateCommand.contains("crates.reload(by(source))"), "/crate admin reload does the same");
     }
 
-    @Test void neoeReloadAppliesTheShopSettingsKeptInMemory() throws IOException {
-        assertTrue(reloadMethod().contains("ShopLifecycle.reloadSettings("), "pricing and protectChestsFromAutomation");
+    @Test void neoeReloadReadsShopsJsonAgain() throws IOException {
+        assertTrue(reloadMethod().contains("ShopLifecycle.reloadSettings("), "shops.json");
         String lifecycle = Files.readString(SOURCES.resolve("shop/ShopLifecycle.java"));
         int start = lifecycle.indexOf("public static synchronized String reloadSettings(");
         assertTrue(start >= 0);
-        String body = lifecycle.substring(start, lifecycle.indexOf("private static void reportUnreadable(", start));
-        assertTrue(body.contains("readPricing()") && body.contains("readProtectChests()"));
-        // The only other shop settings kept in fields are the records and the confirmations,
-        // which are not settings. Everything else is read from items.json each time.
-        assertFalse(lifecycle.contains("private static volatile int "), "a new cached number setting needs reloadSettings too");
+        String body = lifecycle.substring(start, lifecycle.indexOf("private static void useSettings(", start));
+        assertTrue(body.contains("useSettings(loadSettings("), "every shop setting comes from the file read again");
+        // Every shop setting is read through the one ShopSettings field that reload replaces.
+        assertFalse(lifecycle.contains("private static volatile int "), "a new cached number setting belongs in ShopSettings");
     }
 
     @Test void neoeReloadCoversTheEconomyAndKits() throws IOException {

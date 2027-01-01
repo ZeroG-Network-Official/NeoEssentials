@@ -12,6 +12,7 @@ import com.zerog.neoessentials.bank.Payment;
 import com.zerog.neoessentials.bank.PaymentResult;
 import com.zerog.neoessentials.bank.Records;
 import com.zerog.neoessentials.config.ConfigManager;
+import com.zerog.neoessentials.config.MovedSettings;
 import com.zerog.neoessentials.money.api.ApiEconomy;
 import com.zerog.neoessentials.money.api.ApiEvents;
 import com.zerog.neoessentials.storage.DataStore;
@@ -46,7 +47,7 @@ import java.util.concurrent.TimeUnit;
  * {@link Economy#offReason()} says why, in commands and the log.
  *
  * <p>Files: settings in {@code config/neoessentials/bank.json} (made once from the old
- * {@code economy.json}), the ledger in {@code neoessentials/bank/ledger/} or in MySQL when
+ * {@code economy.json} and the old {@code /sell} settings of the main config), the ledger in {@code neoessentials/bank/ledger/} or in MySQL when
  * {@code storage.type} is {@code mysql}, and the text records in {@code neoessentials/bank/records/}.
  */
 @EventBusSubscriber(modid = "neoessentials")
@@ -73,7 +74,7 @@ public final class EconomyLifecycle {
         }
         BankSettings settings;
         try {
-            settings = BankSettings.loadOrCreate(SETTINGS, OLD_SETTINGS);
+            settings = loadSettings();
         } catch (IOException | RuntimeException e) {
             off("The economy is off: " + e.getMessage() + ". Fix config/neoessentials/bank.json and run /neoe reload.");
             return;
@@ -141,6 +142,29 @@ public final class EconomyLifecycle {
         ApiEvents.after(NeoForge.EVENT_BUS, new EconomyStateEvent.Started(why));
     }
 
+    /**
+     * Reads bank.json. The {@code /sell} settings used to be in the main config's {@code economy}
+     * section: a bank.json without them takes them from there, and once bank.json holds them they
+     * are removed from the main config ({@link MovedSettings}), so they are only in one place.
+     */
+    private static BankSettings loadSettings() throws IOException {
+        BankSettings settings = BankSettings.loadOrCreate(SETTINGS, OLD_SETTINGS, MovedSettings.read("economy"));
+        if (holdsSell(SETTINGS)) MovedSettings.remove("economy", "sellMultiplier", "allowSellNamedItems");
+        return settings;
+    }
+
+    /** True if the file on disk has a {@code sell} section (a file with comments is not rewritten, so it may not). */
+    private static boolean holdsSell(Path file) {
+        try {
+            com.google.gson.stream.JsonReader reader = new com.google.gson.stream.JsonReader(new java.io.StringReader(java.nio.file.Files.readString(file)));
+            reader.setLenient(true);
+            com.google.gson.JsonElement root = com.google.gson.JsonParser.parseReader(reader);
+            return root.isJsonObject() && root.getAsJsonObject().has("sell");
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
     /** True if the folder holds a file ledger with at least one transaction written. */
     static boolean fileLedgerHasTransactions(Path folder) throws IOException {
         if (!java.nio.file.Files.isDirectory(folder)) return false;
@@ -205,7 +229,7 @@ public final class EconomyLifecycle {
         }
         BankSettings settings;
         try {
-            settings = BankSettings.loadOrCreate(SETTINGS, OLD_SETTINGS);
+            settings = loadSettings();
         } catch (IOException | RuntimeException e) {
             return new Reloaded(false, "bank.json was not reloaded, the old settings stay in use: " + e.getMessage());
         }

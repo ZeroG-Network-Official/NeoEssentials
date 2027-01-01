@@ -59,9 +59,7 @@ public class ConfigSplitter {
         put("security",      "security.json");
         put("commands",      "commands.json");
         put("items",         "items.json");
-        put("shop",          "items.json");   // shop.pricing — no dedicated split file, items.json is the closest fit
         put("spawnmobSettings", "items.json"); // /spawnmob permission-gate/blacklist — closest fit, same as shop above
-        put("crateSettings", "items.json");    // crate permission-gate — closest fit, same as shop above
         put("afk",           "afk.json");
         put("teleportation", "teleportation.json");
         put("moderation",    "moderation.json");
@@ -84,7 +82,8 @@ public class ConfigSplitter {
         put("chat.json",          Collections.singletonList("chat"));
         put("teleportation.json", Collections.singletonList("teleportation"));
         put("moderation.json",    List.of("moderation", "pvp"));
-        put("items.json",         List.of("items", "shop", "spawnmobSettings", "crateSettings"));
+        // "shop" and "crateSettings" were here too; they moved to shops.json and crates.json (MovedSettings).
+        put("items.json",         List.of("items", "spawnmobSettings"));
         put("afk.json",           Collections.singletonList("afk"));
         put("security.json",      Collections.singletonList("security"));
         put("tablist.json",       Collections.singletonList("tablist"));

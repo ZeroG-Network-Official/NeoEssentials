@@ -533,7 +533,7 @@ otherwise the base `neoessentials.teleport.warp` permission grants every warp.
 
 ### Per-crate nodes
 Pattern: `neoessentials.crate.open.<crateId>`, grants access to open that specific crate.  
-Only enforced when `crateSettings.permission-based-crate-open` is enabled (default: off), a
+Only enforced when `settings.permissionBasedOpen` in `crates.json` is enabled (default: off), a
 crate key alone is normally enough to open any crate; this lets an admin additionally require
 the permission for specific crates (e.g. a "legendary" crate) even if a player holds a key.
 
@@ -716,7 +716,7 @@ Only enforced when `items.permission-based-effect-type` is enabled (default: off
 | `neoessentials.crate.open` |  op-only | Open a crate with a key | `/crate open <id>` |
 | `neoessentials.crate.preview` |  op-only | Preview a crate's possible rewards | `/crate preview <id>` |
 | `neoessentials.crate.admin` |  op-only | Crate administration (create/edit/give keys/reload) | `/crate admin ...` |
-| `neoessentials.crate.open.<crateId>` | n/a | **Dynamic**, per-crate open permission, only checked when `crateSettings.permission-based-crate-open` is enabled | |
+| `neoessentials.crate.open.<crateId>` | n/a | **Dynamic**, per-crate open permission, only checked when `settings.permissionBasedOpen` in `crates.json` is enabled | |
 
 ---
 

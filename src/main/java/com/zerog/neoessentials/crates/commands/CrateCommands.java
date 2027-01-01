@@ -166,7 +166,7 @@ public final class CrateCommands {
         CrateDefinition crate = crate(source, crates, id);
         ServerPlayer player = crate == null ? null : self(source);
         if (player == null) return 0;
-        if (ConfigManager.isPermissionBasedCrateOpen() && !PermissionAPI.hasPermission(player.getUUID(), "neoessentials.crate.open." + crate.id())) {
+        if (crates.permissionBasedOpen() && !PermissionAPI.hasPermission(player.getUUID(), "neoessentials.crate.open." + crate.id())) {
             source.sendFailure(MessageUtil.error("commands.neoessentials.crate.no_permission_specific", crate.chatName()));
             return 0;
         }
