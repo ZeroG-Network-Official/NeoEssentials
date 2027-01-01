@@ -907,6 +907,25 @@ commands on it. The files the import reads were written by the old version, not 
 - [ ] **Hand checks on 26.x.** The ports (#149, #150, #151) were built, unit tested and smoke
       tested over RCON, not hand checked. Their PRs list what is left: linked blocks (only
       compile-checked), modded storage, MySQL, `/vault convert` and a real client.
+      > 2027-01-01, with the test bots (they now join 1.21.1, 26.1.2, 26.2 and 26.3, see
+      > `testing/bots/protocols.py`):
+      > - Linked blocks, on 26.1.x, 26.2.x and 26.3.x, the same six steps each time: a hopper the
+      >   owner placed under the shop chest takes nothing while unlinked; `/chestshop link` links
+      >   it and items flow out; another player can't open it or break it ("That block is linked
+      >   to someone else's shop"); unlinking stops the flow (checked by refilling the chest); and
+      >   breaking it drops the link. All passed.
+      > - MySQL, on 26.1.x live: the economy refuses to start on an empty MySQL bank while the file
+      >   ledger has transactions, with a message saying what to do; with the ledger moved aside it
+      >   starts on MySQL, a bot `/pay` lands in the database, and a restart keeps the balances.
+      >   With the database paused, `/pay` is refused ("nothing changed") and no money moves;
+      >   later payments are refused at once; payments work again when it is back. The first
+      >   refusal held the server 5 seconds, not the 3 the owner notes say: #183, same on 1.21.x.
+      >   The 29 MySQL tests passed on all three ports (throwaway MySQL 8.4, one port at a time;
+      >   run in parallel they hit the database's connection limit).
+      > - `/vault convert`: on a server with only the NeoEssentials economy it refuses ("at least
+      >   2 economy providers") and changes nothing, on 26.1.x. A real move needs a second economy
+      >   mod on 26.x; `VaultConvertTest` covers the move and passes on all ports.
+      > - Left, needs the owner: modded storage (Sophisticated Storage for 26.x) and a real client.
 
 ## B9. Final sign-off
 
