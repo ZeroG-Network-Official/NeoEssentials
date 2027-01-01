@@ -97,7 +97,7 @@ public class DCIntegrationAdapter implements ChatIntegrationAdapter {
     public void onPlayerJoin(ServerPlayer player, String discordChannelId) {
         if (!isReady() || discordChannelId == null || discordChannelId.isBlank()) return;
         try {
-            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying join for '{}' to Discord channel '{}' (additive override — native relay untouched)",
+            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying join for '{}' to Discord channel '{}' (additive override, native relay untouched)",
                 player.getName().getString(), discordChannelId);
             sendToChannel(discordChannelId, DiscordIdentityFormatter.resolveNameWithRank(player) + " joined the server");
         } catch (Throwable e) {
@@ -109,7 +109,7 @@ public class DCIntegrationAdapter implements ChatIntegrationAdapter {
     public void onPlayerQuit(ServerPlayer player, String discordChannelId) {
         if (!isReady() || discordChannelId == null || discordChannelId.isBlank()) return;
         try {
-            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying quit for '{}' to Discord channel '{}' (additive override — native relay untouched)",
+            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying quit for '{}' to Discord channel '{}' (additive override, native relay untouched)",
                 player.getName().getString(), discordChannelId);
             sendToChannel(discordChannelId, DiscordIdentityFormatter.resolveNameWithRank(player) + " left the server");
         } catch (Throwable e) {
@@ -128,7 +128,7 @@ public class DCIntegrationAdapter implements ChatIntegrationAdapter {
     public void onPlayerAdvancement(ServerPlayer player, String advancementName, String discordChannelId) {
         if (!isReady() || discordChannelId == null || discordChannelId.isBlank()) return;
         try {
-            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying advancement for '{}' to Discord channel '{}' (additive override — native relay untouched)",
+            NeoLog.debug(LOGGER, LogCategory.DISCORD, "DCIntegration: relaying advancement for '{}' to Discord channel '{}' (additive override, native relay untouched)",
                 player.getName().getString(), discordChannelId);
             sendToChannel(discordChannelId, com.zerog.neoessentials.integrations.DiscordTextSanitizer.formatAdvancementEvent(
                 DiscordIdentityFormatter.resolveNameWithRank(player), advancementName));

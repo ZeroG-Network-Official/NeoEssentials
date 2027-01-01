@@ -181,7 +181,7 @@ public class HelpCommand {
         String desc = getLocalizedDescription(cmd);
         src.sendSuccess(() -> Component.literal("§7" + desc), false);
         String permDisplay = cmd.hasPermissionOverride() && cmd.getPermissionNodeOverride().isEmpty()
-            ? "none — open to everyone"
+            ? "none, open to everyone"
             : resolvePermissionNode(cmd);
         src.sendSuccess(() -> MessageUtil.component(
             "commands.neoessentials.help.detail_permission", permDisplay), false);

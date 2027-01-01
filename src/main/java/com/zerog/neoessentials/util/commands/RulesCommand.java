@@ -404,13 +404,13 @@ public class RulesCommand {
             }
 
             // No file found – create defaults and log guidance
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "No rules_data.json found — generating default rules file at: {}", RULES_DATA_FILE.toAbsolutePath());
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "No rules_data.json found, generating default rules file at: {}", RULES_DATA_FILE.toAbsolutePath());
             NeoLog.info(LOGGER, LogCategory.GENERAL, "  Edit rules in-game with:  /rules add <text>  |  /rules edit <n> <text>  |  /rules remove <n>");
             NeoLog.info(LOGGER, LogCategory.GENERAL, "  Or edit directly:  config/neoessentials/rules_data.json  then run /rules reload");
             createDefaultRules();
         } catch (Exception e) {
             LOGGER.error("╔══════════════════════════════════════════════════════╗");
-            LOGGER.error("║  RULES LOAD ERROR — using built-in defaults         ║");
+            LOGGER.error("║  RULES LOAD ERROR - using built-in defaults         ║");
             LOGGER.error("║  File: {}", RULES_DATA_FILE.toAbsolutePath());
             LOGGER.error("║  Error: {}", e.getMessage());
             LOGGER.error("║  Fix:                                                ║");
@@ -427,7 +427,7 @@ public class RulesCommand {
      */
     public static void reload() {
         loadRulesData();
-        NeoLog.info(LOGGER, LogCategory.GENERAL, "Rules reloaded — {} rule(s) active", serverRules.size());
+        NeoLog.info(LOGGER, LogCategory.GENERAL, "Rules reloaded, {} rule(s) active", serverRules.size());
     }
 
     /**

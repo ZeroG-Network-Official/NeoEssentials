@@ -67,7 +67,7 @@ public final class LeaderboardConfigLoader {
 
     private static boolean registerFromJson(LeaderboardManager manager, JsonObject b) {
         if (!b.has("id") || !b.has("type")) {
-            LOGGER.warn("LeaderboardConfigLoader: board entry missing 'id' or 'type' — skipping: {}", b);
+            LOGGER.warn("LeaderboardConfigLoader: board entry missing 'id' or 'type', skipping: {}", b);
             return false;
         }
         String id = b.get("id").getAsString();
@@ -96,7 +96,7 @@ public final class LeaderboardConfigLoader {
             }
             case "vanilla_stat" -> {
                 if (!b.has("stat")) {
-                    LOGGER.warn("LeaderboardConfigLoader: vanilla_stat board '{}' is missing 'stat' — skipping.", id);
+                    LOGGER.warn("LeaderboardConfigLoader: vanilla_stat board '{}' is missing 'stat', skipping.", id);
                     return false;
                 }
                 String statKey = b.get("stat").getAsString();
@@ -115,7 +115,7 @@ public final class LeaderboardConfigLoader {
                 return true;
             }
             default -> {
-                LOGGER.warn("LeaderboardConfigLoader: board '{}' has unknown type '{}' — skipping.", id, type);
+                LOGGER.warn("LeaderboardConfigLoader: board '{}' has unknown type '{}', skipping.", id, type);
                 return false;
             }
         }

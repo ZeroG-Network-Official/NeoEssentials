@@ -37,13 +37,13 @@ public class PermissionAPI {
             emergencyMode = active;
             if (active) {
                 LOGGER.warn("╔══════════════════════════════════════════════════════════════╗");
-                LOGGER.warn("║  PERMISSION SYSTEM — EMERGENCY MODE ACTIVE                   ║");
+                LOGGER.warn("║  PERMISSION SYSTEM - EMERGENCY MODE ACTIVE                   ║");
                 LOGGER.warn("║  The permission system failed to initialise correctly.        ║");
                 LOGGER.warn("║  ALL permission checks will be answered by vanilla OP status. ║");
                 LOGGER.warn("║  Run /neoe reload once the config issue has been resolved.    ║");
                 LOGGER.warn("╚══════════════════════════════════════════════════════════════╝");
             } else {
-                NeoLog.info(LOGGER, LogCategory.PERMISSIONS, "Permission system emergency mode deactivated — normal checks resumed.");
+                NeoLog.info(LOGGER, LogCategory.PERMISSIONS, "Permission system emergency mode deactivated, normal checks resumed.");
             }
         }
     }
@@ -181,7 +181,7 @@ public class PermissionAPI {
         // Grant access immediately by OP status so admins can fix the issue.
         if (emergencyMode) {
             boolean isOp = isPlayerOpped(uuid);
-            LOGGER.warn("EMERGENCY MODE active — {} for '{}' (player is OP: {})",
+            LOGGER.warn("EMERGENCY MODE active, {} for '{}' (player is OP: {})",
                     isOp ? "GRANTED" : "DENIED", permission, isOp);
             return isOp;
         }
@@ -227,18 +227,18 @@ public class PermissionAPI {
                     try {
                         explicitDeny = externalAdapter.isExplicitlyDenied(uuid, permission);
                     } catch (Exception ex2) {
-                        NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "isExplicitlyDenied threw for '{}' — treating as not denied: {}",
+                        NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "isExplicitlyDenied threw for '{}', treating as not denied: {}",
                                 permission, ex2.getMessage());
                         explicitDeny = false;
                     }
                     NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "External '{}': no explicit grant; explicitDeny={}", permission, explicitDeny);
                 } catch (Exception ex) {
-                    LOGGER.warn("External permission adapter '{}' threw during hasPermission('{}') — falling back: {}",
+                    LOGGER.warn("External permission adapter '{}' threw during hasPermission('{}'), falling back: {}",
                             externalAdapter.getName(), permission, ex.getMessage());
                     // fall through to internal then registry-default / vanilla-OP fallback
                 }
             } else {
-                LOGGER.warn("External permission adapter '{}' is UNHEALTHY (failures: {}) — using internal/registry fallback",
+                LOGGER.warn("External permission adapter '{}' is UNHEALTHY (failures: {}), using internal/registry fallback",
                         externalAdapter.getName(), externalAdapter.getConsecutiveFailures());
             }
 
@@ -280,7 +280,7 @@ public class PermissionAPI {
             } else if (!explicitlyDenied) {
                 boolean registryDefault = checkRegistryDefaultNoAdapterCall(permission);
                 if (registryDefault) {
-                    NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Result: TRUE (registry default — external had no opinion or was unavailable)");
+                    NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Result: TRUE (registry default, external had no opinion or was unavailable)");
                     NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "═══════════════════════");
                     return true;
                 }
@@ -317,7 +317,7 @@ public class PermissionAPI {
         if (Boolean.FALSE.equals(internalResult)) {
             NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Registry default suppressed: internal system explicitly denied '{}'", permission);
         } else if (checkRegistryDefaultNoAdapterCall(permission)) {
-            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Result: TRUE (registry default — internal had no entry)");
+            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Result: TRUE (registry default, internal had no entry)");
             NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "═══════════════════════");
             return true;
         }

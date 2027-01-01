@@ -570,11 +570,11 @@ public class DashboardAPI {
             // instead of a raw connection reset, but skip the bundled-UI resource check and
             // static-file catch-all entirely (no point warning about missing UI resources
             // when this server intentionally never serves them).
-            NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "webDashboard.mode is 'external' — REST API only, bundled dashboard UI not served at \"/\".");
+            NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "webDashboard.mode is 'external', REST API only, bundled dashboard UI not served at \"/\".");
             apiServer.createContext("/", exchange -> {
                 String body = "{\"success\":true,\"mode\":\"external\",\"message\":"
-                    + "\"NeoEssentials dashboard API — this server does not serve a UI. "
-                    + "Point your external dashboard app's API URL here and use /api/*.\"}";
+                    + "\"This is the NeoEssentials dashboard API, not a website. "
+                    + "Open your dashboard app instead, or set webDashboard.mode to 'internal' to show the built-in dashboard here.\"}";
                 byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
                 exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
