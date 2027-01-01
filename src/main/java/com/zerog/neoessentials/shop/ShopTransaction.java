@@ -230,7 +230,7 @@ public final class ShopTransaction {
             boolean paid = eco.credit(recipient, amount);
             if (!paid) {
                 NeoLog.error(LOGGER, LogCategory.GENERAL,
-                        "[ChestShop] {} credit rejected via {} for {} on shop '{}' — forcing settlement to avoid losing the payment",
+                        "[ChestShop] {} credit rejected via {} for {} on shop '{}', forcing settlement to avoid losing the payment",
                         direction, eco.getProviderName(), recipient, shopKey);
                 var em = com.zerog.neoessentials.economy.managers.EconomyManager.getInstance();
                 em.setBalance(recipient, em.getBalance(recipient).add(amount));
@@ -274,7 +274,7 @@ public final class ShopTransaction {
                 if (shopCfg.has("stockLowThreshold")) return shopCfg.get("stockLowThreshold").getAsInt();
             }
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.stockLowThreshold config — using default", e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to read shop.stockLowThreshold config, using default", e);
         }
         return 5;
     }

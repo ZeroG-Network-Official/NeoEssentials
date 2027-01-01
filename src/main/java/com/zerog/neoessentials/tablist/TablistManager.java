@@ -170,7 +170,7 @@ public class TablistManager {
             }
 
             if (tab == null) {
-                NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistManager: no tablist configuration found — using defaults.");
+                NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistManager: no tablist configuration found, using defaults.");
                 return;
             }
 
@@ -262,7 +262,7 @@ public class TablistManager {
             TablistLayout.getInstance().loadConfig();
             AnimationManager.getInstance().loadConfig();
 
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistManager loaded — {} header frame(s), {} footer frame(s), {} group override(s), " +
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "TablistManager loaded, {} header frame(s), {} footer frame(s), {} group override(s), " +
                 "refresh every {} ticks. independentMode={}, proxyEnabled={}, animations={}.",
                 headerFrames.size(), footerFrames.size(), groupHeaderFrames.size(), refreshIntervalTicks,
                 independentMode, ProxyIntegration.getInstance().isProxyEnabled(),
@@ -936,7 +936,7 @@ public class TablistManager {
         int depth = nametagResolveDepth.get();
         if (depth > 0) {
             LOGGER.warn("TablistManager: nametag override for {} references {{prefix}}/{{suffix}} " +
-                "(directly or via a group/player chain) — returning it unresolved to avoid infinite recursion.",
+                "(directly or via a group/player chain), returning it unresolved to avoid infinite recursion.",
                 player.getName().getString());
             return text;
         }
