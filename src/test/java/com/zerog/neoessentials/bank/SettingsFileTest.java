@@ -85,6 +85,7 @@ class SettingsFileTest {
         BankSettings.loadOrCreate(file, dir.resolve("economy.json"));
         JsonObject after = json(file);
         after.remove("notices");
+        after.remove("sell");
         after.getAsJsonObject("pay").remove("confirm");
         assertEquals(before, after, "only the missing settings were added");
         assertEquals("kept as it is", after.get("ownerNote").getAsString());

@@ -9,6 +9,14 @@
                setanimation|setkey|setblock|removeblock|reload, /crate key give|take
   ================================================================ */
 
+  // Settings for all crates.
+  //   permissionBasedOpen: a key alone normally opens a crate. true also needs
+  //                         'neoessentials.crate.open.<crateId>', so you can keep a crate
+  //                         (say a "legendary" one) for some groups.
+  "settings": {
+    "permissionBasedOpen": false
+  },
+
   // Each entry is one crate, keyed by its id. Primarily authored here as a file — the
   // in-game /crate admin commands are convenience helpers on top of this (e.g. addreward
   // captures your currently-held item as a new reward), not a full editor.

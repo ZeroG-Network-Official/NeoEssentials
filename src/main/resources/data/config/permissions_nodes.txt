@@ -676,7 +676,7 @@ neoessentials.crate.open - Open a crate with a key (default: true; a key is stil
 neoessentials.crate.preview - Preview a crate's possible rewards and their drop rates (default: true, so every player can see the odds)
 neoessentials.crate.admin - Crate administration (create/edit/give keys/reload) (default: false)
 # Pattern: neoessentials.crate.open.<crateId>
-# Per-crate permission, only checked when crateSettings.permission-based-crate-open is
+# Per-crate permission, only checked when settings.permissionBasedOpen in crates.json is
 # enabled. A key alone is normally enough to open any crate; enabling this additionally
 # requires this permission even if the player holds a key - e.g. to restrict a
 # "legendary" crate to a VIP rank while a "common" crate stays open to everyone.

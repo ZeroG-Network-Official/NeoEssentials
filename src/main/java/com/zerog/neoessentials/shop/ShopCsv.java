@@ -52,7 +52,7 @@ public final class ShopCsv {
 
     /**
      * The CSV file as an owner finds it, for messages: relative to the server folder when it is
-     * inside it (for example {@code config/neoessentials/shop_prices.csv}), else the full path.
+     * inside it (for example {@code neoessentials/shops/shop_prices.csv}), else the full path.
      * Always with forward slashes.
      */
     static String shown(Path file, Path serverFolder) {

@@ -1,7 +1,6 @@
 package com.zerog.neoessentials.shop;
 
-import com.google.gson.JsonObject;
-import com.zerog.neoessentials.config.ConfigManager;
+import com.zerog.neoessentials.config.MovedSettings;
 import com.zerog.neoessentials.money.Economy;
 import com.zerog.neoessentials.storage.DataStore;
 import com.zerog.neoessentials.storage.StorageManager;
@@ -24,16 +23,19 @@ import java.util.function.Consumer;
  * economy. At the first start the old shop data is imported ({@link ShopImport}).
  *
  * <p>Files: shops in the DataStore collections {@code shop_signs} and {@code shop_npcs}, readable
- * records in {@code neoessentials/shops/records/}. Settings come from {@code shop} in items.json:
- * {@code confirmAbove} (default 1000, 0 never asks), {@code maxShopsPerPlayer} (default 10, below
- * 0 unlimited), {@code stockLowThreshold} (default 5), {@code csvImportPath} (default
- * {@code config/neoessentials/shop_prices.csv}), {@code protectChestsFromAutomation} (default
- * true, see {@link ShopChestGuard}) and {@code pricing} (see {@link Pricing}).
+ * records in {@code neoessentials/shops/records/}. Settings come from
+ * {@code config/neoessentials/shops.json} ({@link ShopSettings}), made once from the old
+ * {@code shop} section of the main config, which is then removed there ({@link MovedSettings}).
  */
 public final class ShopLifecycle {
     private static final Logger LOGGER = LoggerFactory.getLogger(ShopLifecycle.class);
 
+    static final Path SETTINGS = ResourceUtil.getConfigPath("shops.json");
+    /** Where the price export was before it moved to {@link ShopSettings#DEFAULT_CSV_FILE}. */
+    private static final Path OLD_CSV = ResourceUtil.getConfigPath("shop_prices.csv");
+
     private static volatile ShopRecords records;
+    private static volatile ShopSettings settings = ShopSettings.defaults();
     private static volatile Pricing pricing = Pricing.OFF;
     /** Read at start and reload, not per hopper: the guard is asked many times a second. */
     private static volatile boolean protectChests = true;
@@ -77,8 +79,7 @@ public final class ShopLifecycle {
             reportUnreadable(loaded, newRecords);
             Shops shops = new Shops(store, loaded);
             records = newRecords;
-            pricing = readPricing();
-            protectChests = readProtectChests();
+            useSettings(loadSettings(settings));
             shops.onChestChange(chest -> ShopChestGuard.changed(server, chest));
             Shops.started(shops);
             ShopChestGuard.changedAll(server, shops);
@@ -158,23 +159,61 @@ public final class ShopLifecycle {
     }
 
     /**
-     * Reads the settings that are kept in memory again: {@code pricing} and
-     * {@code protectChestsFromAutomation}. The other shop settings are read from items.json each
-     * time they are used. For {@code /neoe reload} and {@code /chestshop reload}; server thread,
-     * after the config cache was cleared. The shops themselves are not read again.
+     * Reads shops.json again. For {@code /neoe reload} and {@code /chestshop reload}; server
+     * thread. The shops themselves are not read again. If the file can't be used, the settings in
+     * use stay.
      *
      * @return a line for the operator
      */
     public static synchronized String reloadSettings(MinecraftServer server) {
-        pricing = readPricing();
-        boolean protect = readProtectChests();
-        if (protect != protectChests) {
-            protectChests = protect;
+        boolean before = protectChests;
+        useSettings(loadSettings(settings));
+        if (before != protectChests) {
             Shops shops = Shops.get();
             if (shops != null) ShopChestGuard.changedAll(server, shops);
         }
         return "Shop settings reloaded: price rules " + (pricing.enabled() ? pricing.ruleCount() : "off")
             + ", storage protected from automation " + protectChests;
+    }
+
+    private static void useSettings(ShopSettings s) {
+        settings = s;
+        pricing = s.priceRules();
+        protectChests = s.protectChestsFromAutomation();
+    }
+
+    /**
+     * Reads shops.json, making it from the old {@code shop} section of the main config the first
+     * time. Once the file holds the settings, the old section is removed and an old price export
+     * in the config folder is moved to the new place, so nothing is in two places.
+     *
+     * @param inUse kept if the file can't be used
+     */
+    private static ShopSettings loadSettings(ShopSettings inUse) {
+        ShopSettings s;
+        try {
+            s = ShopSettings.loadOrCreate(SETTINGS, MovedSettings.read("shop"));
+        } catch (IOException | RuntimeException e) {
+            LOGGER.error("shops.json can't be used, so the shop settings in use stay: {}. Fix it and run /chestshop reload", e.getMessage());
+            return inUse;
+        }
+        MovedSettings.remove("shop");
+        moveOldCsv(s);
+        return s;
+    }
+
+    /** Moves {@code config/neoessentials/shop_prices.csv} to the default place, once, if nothing is there yet. */
+    private static void moveOldCsv(ShopSettings s) {
+        Path target = Paths.get(s.csvFile());
+        if (!ShopSettings.DEFAULT_CSV_FILE.equals(s.csvFile()) || !java.nio.file.Files.isRegularFile(OLD_CSV)
+                || java.nio.file.Files.exists(target)) return;
+        try {
+            if (target.getParent() != null) java.nio.file.Files.createDirectories(target.getParent());
+            java.nio.file.Files.move(OLD_CSV, target);
+            LOGGER.info("Moved the shop price export from {} to {}", OLD_CSV, target);
+        } catch (IOException | RuntimeException e) {
+            LOGGER.warn("Could not move the shop price export from {} to {}: {}", OLD_CSV, target, e.getMessage());
+        }
     }
 
     private static void reportUnreadable(Shops.Loaded loaded, ShopRecords r) {
@@ -211,66 +250,16 @@ public final class ShopLifecycle {
         ShopPrompts.forget(player);
     }
 
-    // Settings from the shop section of items.json.
+    // Settings from shops.json.
 
-    static BigDecimal confirmAbove() {
-        JsonObject shop = section();
-        try {
-            if (shop != null && shop.has("confirmAbove")) return shop.get("confirmAbove").getAsBigDecimal();
-        } catch (RuntimeException unusable) {
-            LOGGER.warn("shop.confirmAbove in items.json is not a number; using 1000");
-        }
-        return BigDecimal.valueOf(1000);
-    }
+    static BigDecimal confirmAbove() { return settings.confirmAbove(); }
 
-    static int maxShopsPerPlayer() { return integer("maxShopsPerPlayer", 10); }
+    static int maxShopsPerPlayer() { return settings.maxShopsPerPlayer(); }
 
     /** Whether hoppers and pipes are kept away from shop chests ({@link ShopChestGuard}). */
     static boolean protectChests() { return protectChests; }
 
-    private static boolean readProtectChests() {
-        JsonObject shop = section();
-        try {
-            if (shop != null && shop.has("protectChestsFromAutomation")) return shop.get("protectChestsFromAutomation").getAsBoolean();
-        } catch (RuntimeException unusable) {
-            LOGGER.warn("shop.protectChestsFromAutomation in items.json is not true or false; shop chests stay protected");
-        }
-        return true;
-    }
-    static int stockLowThreshold() { return integer("stockLowThreshold", 5); }
+    static int stockLowThreshold() { return settings.stockLowThreshold(); }
 
-    static Path csvPath() {
-        JsonObject shop = section();
-        if (shop != null && shop.has("csvImportPath")) return Paths.get(shop.get("csvImportPath").getAsString());
-        return ResourceUtil.getConfigPath("shop_prices.csv");
-    }
-
-    private static Pricing readPricing() {
-        JsonObject shop = section();
-        try {
-            return Pricing.from(shop != null && shop.has("pricing") ? shop.getAsJsonObject("pricing") : null);
-        } catch (RuntimeException e) {
-            LOGGER.error("shop.pricing in items.json can't be used, so prices are not adjusted: {}", e.getMessage());
-            return Pricing.OFF;
-        }
-    }
-
-    private static int integer(String key, int fallback) {
-        JsonObject shop = section();
-        try {
-            if (shop != null && shop.has(key)) return shop.get(key).getAsInt();
-        } catch (RuntimeException unusable) {
-            LOGGER.warn("shop.{} in items.json is not a whole number; using {}", key, fallback);
-        }
-        return fallback;
-    }
-
-    private static JsonObject section() {
-        try {
-            JsonObject config = ConfigManager.getInstance().getConfig(ConfigManager.MAIN_CONFIG);
-            return config != null && config.has("shop") ? config.getAsJsonObject("shop") : null;
-        } catch (RuntimeException e) {
-            return null;
-        }
-    }
+    static Path csvPath() { return Paths.get(settings.csvFile()); }
 }
