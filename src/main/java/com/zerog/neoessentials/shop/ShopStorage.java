@@ -119,6 +119,28 @@ final class ShopStorage {
     }
 
     /**
+     * The block's own item handler object, past the guard, or null. For {@link StorageGroups}: two
+     * blocks that hand out the same object share one inventory. Not wrapped, since a wrapper is new
+     * on every call. The chunk must be loaded.
+     */
+    static ResourceHandler<ItemResource> inventoryAt(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        return be == null ? null : rawHandler(level, pos, state, be);
+    }
+
+    private static ResourceHandler<ItemResource> rawHandler(ServerLevel level, BlockPos pos, BlockState state, BlockEntity be) {
+        return ShopChestGuard.asShop(() -> {
+            ResourceHandler<ItemResource> found = level.getCapability(Capabilities.Item.BLOCK, pos, state, be, null);
+            for (Direction side : Direction.values()) {
+                if (found != null) break;
+                found = level.getCapability(Capabilities.Item.BLOCK, pos, state, be, side);
+            }
+            return found;
+        });
+    }
+
+    /**
      * Hoppers pass their items on by themselves, dispensers and droppers throw them out when anyone
      * powers them with redstone, and furnaces, brewing stands and crafters use them up. None of that
      * goes through the item handler, so the guard can't stop it. Droppers are dispensers too. Any
@@ -137,14 +159,7 @@ final class ShopStorage {
      * is wrapped; a vanilla chest is the whole double chest.
      */
     private static ResourceHandler<ItemResource> handler(ServerLevel level, BlockPos pos, BlockState state, BlockEntity be) {
-        ResourceHandler<ItemResource> handler = ShopChestGuard.asShop(() -> {
-            ResourceHandler<ItemResource> found = level.getCapability(Capabilities.Item.BLOCK, pos, state, be, null);
-            for (Direction side : Direction.values()) {
-                if (found != null) break;
-                found = level.getCapability(Capabilities.Item.BLOCK, pos, state, be, side);
-            }
-            return found;
-        });
+        ResourceHandler<ItemResource> handler = rawHandler(level, pos, state, be);
         if (handler != null) return handler;
         if (!(be instanceof Container container)) return null;
         Block block = state.getBlock();
