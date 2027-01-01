@@ -95,7 +95,7 @@ public class InventoryAuditLogger {
             }
         } catch (Exception e) {
             // ConfigManager not yet ready — default on
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Could not read inventoryAuditLog config setting — defaulting to enabled", e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Could not read inventoryAuditLog config setting, defaulting to enabled", e);
         }
         return true;
     }

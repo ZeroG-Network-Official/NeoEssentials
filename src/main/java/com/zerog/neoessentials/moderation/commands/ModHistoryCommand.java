@@ -77,28 +77,28 @@ public class ModHistoryCommand {
             + "§f (§7" + total + " total record" + (total == 1 ? "" : "s") + "§f):"), false);
 
         if (total == 0) {
-            source.sendSuccess(() -> Component.literal("§7  Clean record — nothing on file."), false);
+            source.sendSuccess(() -> Component.literal("§7  Clean record, nothing on file."), false);
             return 1;
         }
 
         printSection(source, "Bans", bans, b ->
-            String.format("%s §7by §f%s§7 — %s §7(%s%s)",
+            String.format("%s §7by §f%s§7: %s §7(%s%s)",
                 b.active ? "§cACTIVE" : "§8expired", b.bannedBy, b.reason,
                 TIME_FORMAT.format(Instant.ofEpochMilli(b.banTime)),
                 b.expireTime == 0 ? ", permanent" : ""));
 
         printSection(source, "Mutes", mutes, m ->
-            String.format("%s §7by §f%s§7 — %s §7(%s%s)",
+            String.format("%s §7by §f%s§7: %s §7(%s%s)",
                 m.active ? "§cACTIVE" : "§8expired", m.mutedBy, m.reason,
                 TIME_FORMAT.format(Instant.ofEpochMilli(m.muteTime)),
                 m.expireTime == 0 ? ", permanent" : ""));
 
         printSection(source, "Kicks", kicks, k ->
-            String.format("§7by §f%s§7 — %s §7(%s)",
+            String.format("§7by §f%s§7: %s §7(%s)",
                 k.kickedBy, k.reason, TIME_FORMAT.format(Instant.ofEpochMilli(k.kickTime))));
 
         printSection(source, "Warns", warns, w ->
-            String.format("§7by §f%s§7 — %s §7(%s)",
+            String.format("§7by §f%s§7: %s §7(%s)",
                 w.getWarnedBy(), w.getReason(), TIME_FORMAT.format(Instant.ofEpochMilli(w.getTimestamp()))));
 
         return 1;

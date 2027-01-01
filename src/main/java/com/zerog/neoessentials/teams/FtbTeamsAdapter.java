@@ -45,7 +45,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
                 .orElse("unknown");
 
         if (ftbTeamsLoaded) {
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "{} detected — version: {}", getName(), detectedVersion);
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "{} detected, version: {}", getName(), detectedVersion);
             probeApi();
         }
     }
@@ -75,7 +75,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
                     m.setAccessible(true);
                     resolvedMethod = m;
                     resolvedInstance = manager;
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 1 — manager.getTeamForPlayerID(UUID)", getName());
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 1, manager.getTeamForPlayerID(UUID)", getName());
                     return;
                 }
             } catch (Exception e) {
@@ -87,7 +87,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
                 m.setAccessible(true);
                 resolvedMethod = m;
                 resolvedInstance = apiInstance;
-                NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 2 — api().getTeamForPlayerID(UUID)", getName());
+                NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 2, api().getTeamForPlayerID(UUID)", getName());
                 return;
             } catch (NoSuchMethodException e) {
                 NeoLog.debug(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 2 not applicable: {}", getName(), e.getMessage());
@@ -120,7 +120,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
                     found.setAccessible(true);
                     resolvedMethod = found;
                     resolvedInstance = target;
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 3 (auto-discovered) — {}.{}(UUID)",
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "{} adapter: strategy 3 (auto-discovered), {}.{}(UUID)",
                             getName(), target.getClass().getSimpleName(), found.getName());
                     return;
                 }
@@ -159,7 +159,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
             }
 
         } catch (ClassNotFoundException e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "{} API class not found — mod may not be installed", getName());
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "{} API class not found, mod may not be installed", getName());
         } catch (Exception e) {
             LOGGER.warn("{} adapter init failed: {}", getName(), e.getMessage());
         }
@@ -198,7 +198,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
 
     /** Logs every public, non-Object method declared on a candidate target's class, for diagnosing an unresolved API. */
     private void dumpAllMethods(String label, Object target) {
-        StringBuilder sb = new StringBuilder(getName()).append(" adapter diagnostic — ").append(label).append(": ");
+        StringBuilder sb = new StringBuilder(getName()).append(" adapter diagnostic: ").append(label).append(": ");
         boolean any = false;
         for (Method m : target.getClass().getMethods()) {
             if (m.getDeclaringClass() == Object.class) continue;
@@ -237,7 +237,7 @@ public class FtbTeamsAdapter implements TeamProviderAdapter {
             if (failures == 1) {
                 LOGGER.error("{} lookup failed for player {}: {}", getName(), playerUUID, e.getMessage());
             } else if (failures == MAX_FAILURES) {
-                LOGGER.warn("{} adapter unhealthy — {} consecutive failures, last error: {}",
+                LOGGER.warn("{} adapter unhealthy, {} consecutive failures, last error: {}",
                         getName(), MAX_FAILURES, e.getMessage());
             }
             return null;

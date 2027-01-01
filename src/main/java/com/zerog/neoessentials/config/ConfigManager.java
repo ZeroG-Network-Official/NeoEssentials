@@ -1424,7 +1424,7 @@ public class ConfigManager {
             // server on the very next server tick for any config read every tick (e.g. the
             // scoreboard module-enabled check). Falling back to an empty config just quietly
             // disables whatever that config drives instead.
-            LOGGER.error("Failed to parse config file {} — it may contain invalid JSON (check the exact " +
+            LOGGER.error("Failed to parse config file {}, it may contain invalid JSON (check the exact " +
                 "location in the error below). Falling back to defaults for it until this is fixed; a " +
                 "'.backup' copy from the last successful config upgrade may exist next to it. {}",
                 configName, e.getMessage());

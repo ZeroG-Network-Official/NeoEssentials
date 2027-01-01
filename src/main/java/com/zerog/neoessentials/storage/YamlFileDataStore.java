@@ -166,7 +166,7 @@ public class YamlFileDataStore implements DataStore {
             // it with just the one new record, permanently destroying whatever was still
             // intact in the rest of the file.
             File corrupted = new File(file.getParentFile(), file.getName() + ".corrupt-" + System.currentTimeMillis());
-            LOGGER.error("Collection '{}' at {} is not valid YAML — treating as empty and preserving the " +
+            LOGGER.error("Collection '{}' at {} is not valid YAML, treating as empty and preserving the " +
                 "corrupted file at {} for manual recovery.", collection, file.getAbsolutePath(), corrupted.getName(), e);
             try {
                 Files.copy(file.toPath(), corrupted.toPath(), StandardCopyOption.REPLACE_EXISTING);
