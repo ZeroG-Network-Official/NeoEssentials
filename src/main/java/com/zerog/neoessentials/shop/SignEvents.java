@@ -517,10 +517,16 @@ public final class SignEvents {
         int removed = 0;
         for (SignShop shop : affected(shops, level, event.getPos())) {
             boolean chestOnly = !shop.sign().equals(broken) && !supports(level, event.getPos(), shop);
-            if (chestOnly && halves.size() == 2) {
-                // The other half of the double chest stays, and the shop keeps trading from it.
-                if (shop.chest().equals(broken)) shops.put(shop.withChest(ShopBlocks.place(level, halves.get(1))));
-                continue;
+            // Another block of the shop's storage: the other half of a double chest, or another
+            // block of storage made of several blocks (a vault). The rest still stocks the shop.
+            if (chestOnly && !broken.equals(shop.chest())) continue;
+            if (chestOnly) {
+                Optional<BlockPos> rest = halves.size() == 2 ? Optional.of(halves.get(1))
+                    : StorageGroups.membersOf(shop.chest()).stream().filter(p -> !p.equals(event.getPos()) && level.isLoaded(p)).findFirst();
+                if (rest.isPresent()) {
+                    shops.put(shop.withChest(ShopBlocks.place(level, rest.get())));
+                    continue;
+                }
             }
             remove(shop, player.getGameProfile().name() + " (" + player.getUUID() + ") broke it");
             removed++;
@@ -589,7 +595,10 @@ public final class SignEvents {
         ShopLifecycle.change("Removed " + describe(shop) + ": " + why);
     }
 
-    /** The shops a block belongs to: as the sign, as the storage block (either half of a double chest), or as what holds the sign up. */
+    /**
+     * The shops a block belongs to: as the sign, as the storage (either half of a double chest, or
+     * any block of storage made of several blocks), or as what holds the sign up.
+     */
     private static List<SignShop> affected(Shops shops, ServerLevel level, BlockPos pos) {
         Map<String, SignShop> found = new LinkedHashMap<>();
         shops.sign(ShopBlocks.place(level, pos)).ifPresent(s -> found.put(s.key(), s));
