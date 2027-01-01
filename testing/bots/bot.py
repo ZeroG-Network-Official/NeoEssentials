@@ -1,9 +1,11 @@
-"""A tiny offline-mode Minecraft 1.21.1 client that joins the test server and runs commands.
+"""A tiny offline-mode Minecraft client (1.21.1 and 26.x) that joins the test server and runs commands.
 
 Usage: python bot.py NAME [--stay SECONDS] [--repeat N] [--gap SECONDS] "command" ...
 Commands are sent as the player, without the slash. It answers keep-alives and teleport
 confirmations so the server keeps it online, and prints system chat lines it receives as JSON-ish text.
 Only what the test needs; not a general client.
+The server is at 127.0.0.1:25667 unless NE_PORT says otherwise. The version is asked from the server;
+the packet numbers per version are in protocols.py.
 """
 import argparse
 import io
@@ -14,8 +16,12 @@ import time
 import uuid
 import zlib
 import hashlib
+import json
+import os
 
-PROTOCOL = 767  # 1.21.1
+from protocols import PROFILES
+
+PORT = int(os.environ.get("NE_PORT", "25667"))
 
 
 def varint(n):
@@ -72,14 +78,38 @@ class SockReader:
         return buf
 
 
+def server_protocol(host, port):
+    """Ask the server which protocol it speaks (a status ping), unless NE_PROTOCOL is set."""
+    if os.environ.get("NE_PROTOCOL"):
+        return int(os.environ["NE_PROTOCOL"])
+    with socket.create_connection((host, port), timeout=10) as s:
+        def packet(pid, payload=b""):
+            data = varint(pid) + payload
+            s.sendall(varint(len(data)) + data)
+        packet(0x00, varint(-1) + string(host) + struct.pack(">H", port) + varint(1))
+        packet(0x00)
+        r = SockReader(s)
+        body = io.BytesIO(r.read(read_varint(r)))
+        read_varint(body)
+        text = body.read(read_varint(body)).decode("utf-8")
+    return json.loads(text)["version"]["protocol"]
+
+
 class Bot:
-    def __init__(self, name, host="127.0.0.1", port=25667):
+    def __init__(self, name, host="127.0.0.1", port=None):
         self.name = name
-        self.sock = socket.create_connection((host, port), timeout=60)
+        self.host, self.port = host, port or PORT
+        self.protocol = server_protocol(self.host, self.port)
+        if self.protocol not in PROFILES:
+            raise SystemExit(f"{name}: no packet numbers for protocol {self.protocol}; add them to protocols.py")
+        self.p = PROFILES[self.protocol]
+        self.sock = socket.create_connection((self.host, self.port), timeout=60)
         self.reader = SockReader(self.sock)
         self.threshold = -1
         self.state = "login"
         self.lock = threading.Lock()
+        self.pos = [0.0, 0.0, 0.0]   # where the server last put the player
+        self.rot = [0.0, 0.0]        # yaw, pitch
         self.alive = True
         self.chat = []
 
@@ -108,49 +138,86 @@ class Bot:
         return packet_id, stream.read()
 
     def join(self):
-        self.send(0x00, varint(PROTOCOL) + string("127.0.0.1") + struct.pack(">H", 25667) + varint(2))
-        self.send(0x00, string(self.name) + offline_uuid(self.name).bytes)
+        p = self.p
+        self.send(0x00, varint(self.protocol) + string(self.host) + struct.pack(">H", self.port) + varint(2))
+        self.send(p["hello"], string(self.name) + offline_uuid(self.name).bytes)
         while True:
             pid, data = self.receive()
             if self.state == "login":
-                if pid == 0x03:
+                if pid == p["login_compression"]:
                     self.threshold = read_varint(io.BytesIO(data))
-                elif pid == 0x02:
-                    self.send(0x03)  # login acknowledged
+                elif pid == p["login_finished"]:
+                    self.send(p["login_acknowledged"])
                     self.state = "config"
-                elif pid == 0x04:
+                elif pid == p["custom_query"]:
                     msg_id = read_varint(io.BytesIO(data))
-                    self.send(0x02, varint(msg_id) + b"\x00")
-                elif pid == 0x00:
+                    self.send(p["custom_query_answer"], varint(msg_id) + b"\x00")
+                elif pid == p["login_disconnect"]:
                     raise SystemExit(self.name + " refused at login: " + data.decode("utf-8", "replace"))
             elif self.state == "config":
-                if pid == 0x0E:
+                if pid == p["c_select_known_packs"]:
                     # Known packs: echo back what the server offered.
-                    self.send(0x07, data)
-                elif pid == 0x04:
-                    self.send(0x04, data)
-                elif pid == 0x05:
-                    self.send(0x05, data)
-                elif pid == 0x03:
-                    self.send(0x03)
+                    self.send(p["s_select_known_packs"], data)
+                elif pid == p["c_cfg_keep_alive"]:
+                    self.send(p["s_cfg_keep_alive"], data)
+                elif pid == p["c_ping"]:
+                    self.send(p["s_pong"], data)
+                elif p["c_code_of_conduct"] is not None and pid == p["c_code_of_conduct"]:
+                    self.send(p["s_accept_code_of_conduct"])
+                elif pid == p["c_finish_configuration"]:
+                    self.send(p["s_finish_configuration"])
                     self.state = "play"
+                    if p["s_player_loaded"] is not None:
+                        self.send(p["s_player_loaded"])
                     return
-                elif pid == 0x02:
+                elif pid == p["c_cfg_disconnect"]:
                     raise SystemExit(self.name + " disconnected in configuration: " + data.decode("utf-8", "replace"))
+
+    def confirm_teleport(self, data):
+        """Answer a position sync; the teleport id is first on 26.x and last on 1.21.1.
+
+        26.x: id, position (3 doubles), movement (3 doubles), yaw, pitch, then the relative flags
+        (bit 0-2 x y z, bit 3 yaw, bit 4 pitch). 1.21.1: x y z, yaw, pitch, flags (byte), id.
+        """
+        s = io.BytesIO(data)
+        if self.p["new_layout"]:
+            teleport_id = read_varint(s)
+            x, y, z, _, _, _ = struct.unpack(">dddddd", s.read(48))
+            yaw, pitch, flags = struct.unpack(">ffi", s.read(12))
+        else:
+            x, y, z, yaw, pitch, flags = struct.unpack(">dddffb", s.read(33))
+            teleport_id = read_varint(s)
+        new = [x, y, z, yaw, pitch]
+        old = self.pos + self.rot
+        for i in range(5):
+            if flags & (1 << i):
+                new[i] += old[i]
+        self.pos, self.rot = new[:3], new[3:]
+        payload = varint(teleport_id)
+        if self.p.get("accept_with_position"):
+            payload += struct.pack(">dddff", *self.pos, *self.rot)
+        self.send(self.p["s_accept_teleportation"], payload)
+
+    def respawn_if_dead(self, data):
+        """set_health starts with the health; at 0 or less, press Respawn."""
+        if len(data) >= 4 and struct.unpack(">f", data[:4])[0] <= 0:
+            self.send(self.p["s_client_command"], varint(0))
 
     def loop(self):
         try:
             while self.alive:
                 pid, data = self.receive()
-                if pid == 0x26 and len(data) == 8:      # keep alive
-                    self.send(0x18, data)
-                elif pid == 0x40:                         # synchronize position: confirm teleport
-                    stream = io.BytesIO(data[8 * 3 + 4 * 2 + 1:])
-                    self.send(0x00, varint(read_varint(stream)))
-                elif pid == 0x1D:                         # disconnect
+                p = self.p
+                if pid == p["c_keep_alive"] and len(data) == 8:
+                    self.send(p["s_keep_alive"], data)
+                elif pid == p["c_player_position"]:
+                    self.confirm_teleport(data)
+                elif pid == p["c_set_health"]:
+                    self.respawn_if_dead(data)
+                elif pid == p["c_disconnect"]:
                     print(self.name + " was disconnected: " + data.decode("utf-8", "replace"))
                     self.alive = False
-                elif pid == 0x6C:                         # system chat
+                elif pid == p["c_system_chat"]:
                     text = data.decode("utf-8", "replace")
                     self.chat.append(text)
         except (ConnectionError, OSError, zlib.error) as e:
@@ -159,7 +226,7 @@ class Bot:
             self.alive = False
 
     def command(self, text):
-        self.send(0x04, string(text))
+        self.send(self.p["s_chat_command"], string(text))
 
     def quit(self):
         self.alive = False
