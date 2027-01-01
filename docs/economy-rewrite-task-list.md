@@ -893,6 +893,21 @@ commands on it. The files the import reads were written by the old version, not 
       and settled, one branch at a time with this list, or another plan.
       > Your decision: port now in parallel, one pull request per branch (26.1.x, 26.2.x, 26.3.x).
 
+## B8b. Found missing at sign-off (2027-01-01)
+
+- [x] **A brand-new server.** This build on an empty folder, no old data: it starts, every import
+      finds nothing and says so, and the economy starts with 0 accounts. The log also shows an
+      ERROR about `config.json` (#165) and 8 permission warnings from the shipped groups (#181).
+      Both happen on the released 1.21.x build too. Folder kept as `run-fresh-install`.
+- [x] **Going back to the old version.** The released 1.21.x build on the B6 folder after this
+      build had run there: it starts without errors, finds its sign shop, NPC shop, worth prices
+      and balances, and shows the balances from before the switch (a purchase made on this build
+      is not there), as "Going back to the old version" in the owner notes says.
+- [x] **Translations follow-up tracked.** #180.
+- [ ] **Hand checks on 26.x.** The ports (#149, #150, #151) were built, unit tested and smoke
+      tested over RCON, not hand checked. Their PRs list what is left: linked blocks (only
+      compile-checked), modded storage, MySQL, `/vault convert` and a real client.
+
 ## B9. Final sign-off
 
 - [x] Every box above is ticked, or has a note saying why not.
