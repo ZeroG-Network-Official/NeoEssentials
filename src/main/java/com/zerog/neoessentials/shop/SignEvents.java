@@ -297,13 +297,9 @@ public final class SignEvents {
         }
     }
 
-    /**
-     * A block's name for a message. The server may not have a mod's language file, and then the
-     * name comes back as its translation key; the block's id reads better than that.
-     */
+    /** A block's name for a message, see {@link BlockNames}. */
     private static String blockName(net.minecraft.world.level.block.Block block) {
-        String name = block.getName().getString();
-        return name.equals(block.getDescriptionId()) ? BuiltInRegistries.BLOCK.getKey(block).toString() : name;
+        return BlockNames.of(block);
     }
 
     // Using shops
