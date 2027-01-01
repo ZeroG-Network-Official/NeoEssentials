@@ -46,6 +46,9 @@ import java.util.function.Supplier;
  * handler second; on 1.21.1 the other way round). Copper golems (26.2) reach a chest's vanilla
  * container directly; {@code GolemTransportGuard} keeps them away from shop storage.
  *
+ * <p>Storage made of several blocks that share one inventory (a Create item vault) is guarded on
+ * every one of its blocks, not only the one the shop was made on ({@link StorageGroups}).
+ *
  * <p>What a modded block does inside itself is out of reach: Sophisticated Storage's own hopper
  * and feeding upgrades, or its storage controller, reach the items without asking for a
  * capability. A mod that asks for the item handler from a side it is not on (a remote or wireless
@@ -109,11 +112,15 @@ public final class ShopChestGuard {
         return StorageRules.lock(true, SHOP_CODE.get(), true);
     }
 
-    /** Whether the block, or the other half of its double chest, stocks a sign shop. Quick for every other block. */
+    /**
+     * Whether the block, the other half of its double chest, or the storage it shares its
+     * inventory with ({@link StorageGroups}) stocks a sign shop. Quick for every other block.
+     */
     static boolean isShopStorage(Shops shops, ServerLevel level, BlockPos pos, BlockState state) {
         if (stocks(shops, level, pos)) return true;
         BlockPos other = ShopBlocks.otherHalf(state, pos);
-        return other != null && level.isLoaded(other) && level.getBlockState(other).is(state.getBlock()) && stocks(shops, level, other);
+        if (other != null && level.isLoaded(other) && level.getBlockState(other).is(state.getBlock()) && stocks(shops, level, other)) return true;
+        return StorageGroups.storageOf(level, pos).map(storage -> !shops.atChest(storage).isEmpty()).orElse(false);
     }
 
     private static boolean stocks(Shops shops, ServerLevel level, BlockPos pos) {
@@ -144,6 +151,9 @@ public final class ShopChestGuard {
                 return;
             }
             for (BlockPos half : ShopBlocks.chestHalves(level, pos)) level.invalidateCapabilities(half);
+            for (BlockPos member : StorageGroups.membersOf(chest)) {
+                if (level.isLoaded(member)) level.invalidateCapabilities(member);
+            }
         });
     }
 

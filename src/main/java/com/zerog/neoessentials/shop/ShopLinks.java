@@ -117,7 +117,7 @@ final class ShopLinks {
         if (stale) forget(shops, level, place, "the block there was replaced without being broken");
     }
 
-    /** The player shops whose storage block (either half) touches {@code pos}, not counting a storage block itself. */
+    /** The player shops whose storage (either half, or any block of a multi-block storage) touches {@code pos}, not counting a storage block itself. */
     static List<SignShop> shopsTouching(Shops shops, ServerLevel level, BlockPos pos) {
         Map<String, SignShop> found = new LinkedHashMap<>();
         if (!ShopBlocks.shopsAtChest(shops, level, pos).isEmpty()) return List.of();
@@ -196,13 +196,19 @@ final class ShopLinks {
 
     record Candidate(BlockPos pos, BlockState block, State state) {}
 
-    /** The blocks with a block entity touching the shop's storage block (either half), signs and the storage itself left out. */
+    /**
+     * The blocks with a block entity touching the shop's storage (either half of a double chest, or
+     * any block of storage made of several blocks), signs and the storage itself left out.
+     */
     static List<Candidate> candidates(ServerLevel level, SignShop shop) {
         List<Candidate> list = new ArrayList<>();
         if (shop.chest() == null) return list;
         BlockPos storage = ShopBlocks.pos(shop.chest());
         if (!level.isLoaded(storage)) return list;
-        List<BlockPos> halves = ShopBlocks.chestHalves(level, storage);
+        List<BlockPos> halves = new ArrayList<>(ShopBlocks.chestHalves(level, storage));
+        for (BlockPos member : StorageGroups.membersOf(shop.chest())) {
+            if (!halves.contains(member) && level.isLoaded(member)) halves.add(member);
+        }
         List<BlockPos> seen = new ArrayList<>();
         for (BlockPos half : halves) {
             for (Direction d : Direction.values()) {

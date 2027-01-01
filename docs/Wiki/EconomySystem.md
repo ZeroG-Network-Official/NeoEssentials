@@ -356,8 +356,10 @@ Sign-based shops that connect a storage block to a sign for buying and selling.
 
 ### Setup
 
-1. Place a storage block: a chest, barrel, shulker box, or another mod's chest or barrel (for
-   example Sophisticated Storage). Double chests work: both halves share the full inventory.
+1. Place a storage block: a chest, barrel, shulker box, or another mod's storage (for example
+   Sophisticated Storage, or a Create item vault). Double chests work: both halves share the full
+   inventory. So does storage made of several blocks, like a Create vault: put the sign on any one
+   of its blocks and the shop uses the whole vault.
 2. Place a sign on the storage block, or right next to it. The block the sign hangs on or stands
    on is used first. If that is not a storage block, a vanilla chest next to the sign is used,
    then the first other storage block, looking below, above, north, south, east, west. You must be
@@ -456,6 +458,13 @@ the item's data. Shift+right-click it with the right item.
   neither take items from nor put items into a shop's storage, also when it is a copper chest. To
   let any automation in and out, set `protectChestsFromAutomation` in `shops.json` to `false`, then run `/neoe reload`
   (or `/chestshop reload`).
+- Storage made of several blocks that share one inventory (a Create item vault) is protected on
+  every one of its blocks, not only the one with the sign: hoppers and pipes under any block of
+  the vault can't take items out, and other players can't open, break or build against any of
+  them. If you break one block of your own vault, the shop keeps trading from the rest. This works
+  for any mod, as long as the blocks are the same kind of block, touch each other, and share the
+  same items. A block that joins a vault later (you add a block to it) is protected within about
+  a second.
 - Upgrading the storage block with a Sophisticated Storage tier upgrade keeps the shop: the sign
   falls off for a moment while the block is swapped and is put back up at once with its text.
 - A shop whose sign is removed some other way than a player breaking it (`/setblock`, a machine)
