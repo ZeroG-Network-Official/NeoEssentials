@@ -37,7 +37,7 @@ public final class CompoundTagCompat {
             if (!loggedFallback) {
                 loggedFallback = true;
                 LOGGER.warn("CompoundTag.getString(String) is unavailable on this Minecraft version, and no " +
-                    "matching replacement could be found either — falling back to empty string. ({})",
+                    "matching replacement could be found either, falling back to empty string. ({})",
                     e.getMessage());
             }
             return "";

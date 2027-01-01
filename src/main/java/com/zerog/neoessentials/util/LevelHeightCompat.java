@@ -42,7 +42,7 @@ public final class LevelHeightCompat {
         if (!loggedFallback) {
             loggedFallback = true;
             LOGGER.warn("Level.getMinBuildHeight()/getMaxBuildHeight() are unavailable on this " +
-                "Minecraft version — falling back to dimensionType() bounds. ({})", e.getMessage());
+                "Minecraft version, falling back to dimensionType() bounds. ({})", e.getMessage());
         }
     }
 }

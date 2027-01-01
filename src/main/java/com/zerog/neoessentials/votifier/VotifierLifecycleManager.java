@@ -30,7 +30,7 @@ public class VotifierLifecycleManager {
         try {
             VotifierServer.getInstance().start();
         } catch (Throwable e) {
-            NeoLog.error(LOGGER, LogCategory.VOTIFIER, "Failed to start Votifier listener — vote-site notifications will not be received", e);
+            NeoLog.error(LOGGER, LogCategory.VOTIFIER, "Failed to start Votifier listener, vote-site notifications will not be received", e);
         }
         VotePartyManager.getInstance().resetIfConfigured();
     }

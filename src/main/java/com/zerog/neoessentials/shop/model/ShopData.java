@@ -191,8 +191,8 @@ public class ShopData {
     public String toString() {
         return String.format("ShopData{owner=%s, qty=%d, buy=%s, sell=%s, item=%s, pos=%s, sales=%d}",
             ownerName, quantity,
-            buyPrice  != null ? buyPrice.toPlainString()  : "—",
-            sellPrice != null ? sellPrice.toPlainString() : "—",
+            buyPrice  != null ? buyPrice.toPlainString()  : "-",
+            sellPrice != null ? sellPrice.toPlainString() : "-",
             itemId, toKey(), totalSalesCount);
     }
 }

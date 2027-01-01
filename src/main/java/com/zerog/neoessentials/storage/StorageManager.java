@@ -61,7 +61,7 @@ public class StorageManager {
                     resolved = mysql;
                     resolvedType = "mysql";
                 } else {
-                    LOGGER.error("storage.type is 'mysql' but the connection failed — falling back to JSON "
+                    LOGGER.error("storage.type is 'mysql' but the connection failed, falling back to JSON "
                         + "storage so the server can still start. Fix storage.mysql.* in config.json and restart.");
                     resolved = new JsonFileDataStore(storeDir);
                     resolvedType = "json";

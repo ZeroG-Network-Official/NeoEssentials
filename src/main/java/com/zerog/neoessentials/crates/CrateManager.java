@@ -53,7 +53,7 @@ public class CrateManager {
                 try {
                     crates.put(id.toLowerCase(), CrateDefinition.fromJson(id, cratesJson.getAsJsonObject(id)));
                 } catch (Exception e) {
-                    NeoLog.error(LOGGER, LogCategory.CRATES, "Failed to load crate '" + id + "' — skipping", e);
+                    NeoLog.error(LOGGER, LogCategory.CRATES, "Failed to load crate '" + id + "', skipping", e);
                 }
             }
             NeoLog.info(LOGGER, LogCategory.CRATES, "CrateManager: loaded {} crate(s)", crates.size());

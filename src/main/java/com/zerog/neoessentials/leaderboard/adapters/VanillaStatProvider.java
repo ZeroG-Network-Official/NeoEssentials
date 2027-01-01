@@ -63,13 +63,13 @@ public class VanillaStatProvider implements StatProvider {
         try {
             Optional<ObjectiveCriteria> criteria = ObjectiveCriteria.byName(statKey);
             if (criteria.isEmpty() || !(criteria.get() instanceof Stat<?> stat)) {
-                LOGGER.warn("VanillaStatProvider: '{}' is not a valid per-player stat criteria — skipping this board.", statKey);
+                LOGGER.warn("VanillaStatProvider: '{}' is not a valid per-player stat criteria, skipping this board.", statKey);
                 return Optional.empty();
             }
 
             int colon = statKey.indexOf(':');
             if (colon < 0) {
-                LOGGER.warn("VanillaStatProvider: '{}' is missing the ':' separator (expected <type>:<value>) — skipping this board.", statKey);
+                LOGGER.warn("VanillaStatProvider: '{}' is missing the ':' separator (expected <type>:<value>), skipping this board.", statKey);
                 return Optional.empty();
             }
             // Criteria-name format is "<type ns>.<type path>:<value ns>.<value path>" (dots);

@@ -448,7 +448,7 @@ public class NpcShopCommand {
             if (l.isCommandListing()) {
                 src.sendSuccess(() -> MessageUtil.component("commands.neoessentials.npcshop.info_command_listing",
                         idx, NpcShopMenu.listingLabel(l),
-                        l.canBuy() ? l.buyPrice().toPlainString() : "§7—",
+                        l.canBuy() ? l.buyPrice().toPlainString() : "§7-",
                         l.runAsPlayer() ? "player" : "console",
                         l.permission() != null ? l.permission() : "none"), false);
                 for (String cmd : l.commands()) {
@@ -458,8 +458,8 @@ public class NpcShopCommand {
             }
             src.sendSuccess(() -> MessageUtil.component("commands.neoessentials.npcshop.info_listing",
                     idx, l.quantity(), NpcShopMenu.listingLabel(l),
-                    l.canBuy()  ? l.buyPrice().toPlainString()  : "§7—",
-                    l.canSell() ? l.sellPrice().toPlainString() : "§7—"
+                    l.canBuy()  ? l.buyPrice().toPlainString()  : "§7-",
+                    l.canSell() ? l.sellPrice().toPlainString() : "§7-"
             ), false);
         }
         return 1;

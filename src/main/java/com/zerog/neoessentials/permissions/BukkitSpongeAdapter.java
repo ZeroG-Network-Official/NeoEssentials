@@ -69,7 +69,7 @@ public class BukkitSpongeAdapter implements ExternalPermissionAdapter {
                 NeoLog.info(LOGGER, LogCategory.PERMISSIONS, "Sponge API detected for permissions.");
             } catch (Exception ignored) {
                 // Not Sponge
-                NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Sponge API not present either — Bukkit/Sponge adapter unavailable", ignored);
+                NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "Sponge API not present either, Bukkit/Sponge adapter unavailable", ignored);
             }
         }
         available = found;

@@ -32,7 +32,7 @@ public final class CrateItemSerializer {
         try {
             json.add("components", AuctionComponentSerializer.serialize(item.getComponents()));
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.CRATES, "Failed to serialize item components for crate reward — item saved without them", e);
+            NeoLog.debug(LOGGER, LogCategory.CRATES, "Failed to serialize item components for crate reward, item saved without them", e);
         }
         return json;
     }

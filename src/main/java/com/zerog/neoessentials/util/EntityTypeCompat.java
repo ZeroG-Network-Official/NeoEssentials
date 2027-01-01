@@ -52,7 +52,7 @@ public final class EntityTypeCompat {
             if (viaReflection != null) {
                 if (!loggedReflectionSuccess) {
                     loggedReflectionSuccess = true;
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "EntityType.create(Level) is unavailable on this Minecraft version — " +
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "EntityType.create(Level) is unavailable on this Minecraft version, " +
                         "using the modern create(Level, spawnReason) overload instead.");
                 }
                 return viaReflection;
@@ -60,7 +60,7 @@ public final class EntityTypeCompat {
             if (!loggedFallback) {
                 loggedFallback = true;
                 LOGGER.warn("EntityType.create(Level) is unavailable on this Minecraft version, and no " +
-                    "matching overload could be found either — entity spawning will be skipped. ({})",
+                    "matching overload could be found either, entity spawning will be skipped. ({})",
                     e.getMessage());
             }
             return null;

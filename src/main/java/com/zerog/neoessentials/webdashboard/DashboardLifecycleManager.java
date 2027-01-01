@@ -45,7 +45,7 @@ public class DashboardLifecycleManager {
         }
 
         if (!ConfigManager.isWebDashboardAutoStartEnabled()) {
-            NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "Dashboard auto-start is disabled in configuration — use /dashboard start to start it manually");
+            NeoLog.info(LOGGER, LogCategory.WEB_DASHBOARD, "Dashboard auto-start is disabled in configuration, use /dashboard start to start it manually");
             return;
         }
 

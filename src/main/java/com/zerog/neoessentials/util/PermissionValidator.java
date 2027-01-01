@@ -95,7 +95,7 @@ public class PermissionValidator {
                     PermissionRegistry.PermissionInfo info =
                         PermissionRegistry.getInstance().getPermissionInfo(perm);
                     if (info != null && info.getDescription() != null && !info.getDescription().isEmpty()) {
-                        msg.append("\n§8  ").append(perm).append(" — ").append(info.getDescription());
+                        msg.append("\n§8  ").append(perm).append(": ").append(info.getDescription());
                     }
                 }
             } catch (Exception e) {
