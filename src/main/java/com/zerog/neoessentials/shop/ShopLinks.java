@@ -289,8 +289,7 @@ final class ShopLinks {
     }
 
     static String blockName(BlockState state) {
-        String name = state.getBlock().getName().getString();
-        return name.equals(state.getBlock().getDescriptionId()) ? blockId(state) : name;
+        return BlockNames.of(state.getBlock());
     }
 
     static String who(ServerPlayer player) {
