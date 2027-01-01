@@ -59,7 +59,7 @@ public class ConfigSplitter {
         put("security",      "security.json");
         put("commands",      "commands.json");
         put("items",         "items.json");
-        put("spawnmobSettings", "items.json"); // /spawnmob permission-gate/blacklist — closest fit, same as shop above
+        put("spawnmobSettings", "items.json"); // /spawnmob permission-gate/blacklist, closest fit
         put("afk",           "afk.json");
         put("teleportation", "teleportation.json");
         put("moderation",    "moderation.json");
