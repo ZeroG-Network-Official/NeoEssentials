@@ -1155,7 +1155,7 @@ public class NeoEssentials {
         com.zerog.neoessentials.hologram.command.HologramCommand.register(dispatcher);
 
         // ========== AUCTION HOUSE COMMANDS ==========
-        registry.registerCommandWithPermission("ah", "Auction House — buy and sell items", "", "auctionhouse");
+        registry.registerCommandWithPermission("ah", "Auction House: buy and sell items", "", "auctionhouse");
         com.zerog.neoessentials.auctionhouse.command.AuctionHouseCommand.register(dispatcher);
 
         // ========== TABLIST COMMANDS ==========

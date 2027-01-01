@@ -66,7 +66,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                 .orElse("unknown");
 
         if (ftbRanksLoaded) {
-            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks detected — version: {}", detectedVersion);
+            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks detected, version: {}", detectedVersion);
             if (!detectedVersion.equals("unknown")
                     && !detectedVersion.startsWith(LAST_TESTED_VERSION.substring(0, LAST_TESTED_VERSION.lastIndexOf('.')))) {
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"╔══════════════════════════════════════════════════════════════╗");
@@ -116,7 +116,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                 resolvedMethod   = m;
                 resolvedInstance = null;
                 resolvedStrategy = 1;
-                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 1 — getPermissionValue(ServerPlayer, String)");
+                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 1, getPermissionValue(ServerPlayer, String)");
                 return;
             } catch (NoSuchMethodException ignored) {
                 NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "FTB Ranks strategy 1 (static getPermissionValue) not present, trying next strategy");
@@ -134,7 +134,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                         resolvedMethod   = m;
                         resolvedInstance = rankManager;
                         resolvedStrategy = 2;
-                        NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 2 — RankManager.getPermissionValue(ServerPlayer, String)");
+                        NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 2, RankManager.getPermissionValue(ServerPlayer, String)");
                         return;
                     }
                 }
@@ -150,7 +150,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                 resolvedMethod   = m;
                 resolvedInstance = null;
                 resolvedStrategy = 3;
-                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 3 — hasPermission(ServerPlayer, String)");
+                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 3, hasPermission(ServerPlayer, String)");
                 return;
             } catch (NoSuchMethodException ignored) {
                 NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "FTB Ranks strategy 3 (static hasPermission) not present, trying next strategy");
@@ -164,7 +164,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                 resolvedMethod   = m;
                 resolvedInstance = null;
                 resolvedStrategy = 4;
-                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 4 — checkPermission(ServerPlayer, String)");
+                NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 4, checkPermission(ServerPlayer, String)");
                 return;
             } catch (NoSuchMethodException ignored) {
                 NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "FTB Ranks strategy 4 (static checkPermission) not present, trying next strategy");
@@ -189,7 +189,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                     resolvedMethod   = m;
                     resolvedInstance = instance;
                     resolvedStrategy = 5;
-                    NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 5 — instance.hasPermission(UUID, String)");
+                    NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter: strategy 5, instance.hasPermission(UUID, String)");
                     return;
                 } catch (NoSuchMethodException ignored) {
                     NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "FTB Ranks strategy 5 (instance.hasPermission) not present", ignored);
@@ -204,7 +204,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"╚══════════════════════════════════════════════════════════════╝");
 
         } catch (ClassNotFoundException e) {
-            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks API class not found — mod may not be installed");
+            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks API class not found, mod may not be installed");
         } catch (Exception e) {
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"FTB Ranks adapter init failed: {}", e.getMessage());
         }
@@ -297,7 +297,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
         boolean allow = s.equals("TRUE") || s.equals("ALLOW") || s.equals("ALLOWED") || s.equals("GRANTED") || s.equals("YES");
         if (!allow) {
             NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,
-                "FTB Ranks result type {} (stringified '{}') did not match any known true/allow form — denying (fail-closed)",
+                "FTB Ranks result type {} (stringified '{}') did not match any known true/allow form, denying (fail-closed)",
                 result.getClass().getName(), s);
         }
         return allow;
@@ -309,7 +309,7 @@ public class FtbRanksAdapter implements ExternalPermissionAdapter {
                     cause.getMessage());
         } else if (failures == MAX_FAILURES) {
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"╔══════════════════════════════════════════════════════════════╗");
-            NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  FTB RANKS ADAPTER UNHEALTHY — {} consecutive failures    ║", MAX_FAILURES);
+            NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  FTB RANKS ADAPTER UNHEALTHY - {} consecutive failures    ║", MAX_FAILURES);
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  Version     : {}                                   ║", padRight(detectedVersion, 21));
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  Last error  : {}  ║", padRight(cause.getMessage() != null
                     ? cause.getMessage().substring(0, Math.min(cause.getMessage().length(), 42)) : "n/a", 42));

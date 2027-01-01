@@ -41,7 +41,8 @@ import java.time.Duration;
  * <ul>
  *   <li>{@code /dashboard}: a clickable one-time login link (valid 5 minutes).</li>
  *   <li>{@code /dashboard confirm <id>} and {@code /dashboard deny <id>}: run by the chat
- *       buttons when someone logs in from the website. Hidden: no help or tab suggestions.</li>
+ *       buttons when someone logs in from the website. Only exist for a player who got such a
+ *       prompt in the last {@link MinecraftLogin#ANSWER_WINDOW_MS} ms.</li>
  * </ul>
  *
  * <p>For admins (permission {@code neoessentials.admin.dashboard}, unchanged):
@@ -69,6 +70,12 @@ public class DashboardCommand {
     private static boolean hasDashboardAccess(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         return player != null && PermissionAPI.hasPermission(player.getUUID(), DashboardAccountResolver.NODE_ACCESS);
+    }
+
+    /** A player who was sent Confirm/Deny buttons recently enough to still click them. */
+    private static boolean hasRecentLoginPrompt(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        return player != null && MinecraftLogin.getInstance().hasRecentPrompt(player.getUUID());
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -109,15 +116,19 @@ public class DashboardCommand {
             .then(Commands.literal("unpair")
                 .requires(source -> isAdmin(source) && PermissionValidator.validatePermission(source, "neoessentials.dashboard.pair").hasPermission())
                 .executes(DashboardCommand::unpair))
-            // Hidden: "/dashboard confirm <id>" and "/dashboard deny <id>", run by the chat
-            // buttons. They are plain word arguments with no suggestions (not literals), so
-            // tab completion and help never offer them. Anything else typed here is rejected.
-            .then(Commands.argument("answer", StringArgumentType.word())
-                .suggests((context, builder) -> builder.buildFuture())
-                .requires(CommandSourceStack::isPlayer)
+            // "/dashboard confirm <id>" and "/dashboard deny <id>", run by the chat buttons. They
+            // only exist for a player who got a login prompt in the last few minutes
+            // (DashboardLoginChat resends that player's command list when the prompt goes out),
+            // so nobody else sees them. They used to be free-text arguments sent to everyone,
+            // which made "/dashboard start" ask non-admins for an <id> (issue #170).
+            .then(Commands.literal("confirm")
+                .requires(DashboardCommand::hasRecentLoginPrompt)
                 .then(Commands.argument("id", StringArgumentType.word())
-                    .suggests((context, builder) -> builder.buildFuture())
-                    .executes(DashboardCommand::answerLoginPrompt)))
+                    .executes(ctx -> answerLoginPrompt(ctx, true))))
+            .then(Commands.literal("deny")
+                .requires(DashboardCommand::hasRecentLoginPrompt)
+                .then(Commands.argument("id", StringArgumentType.word())
+                    .executes(ctx -> answerLoginPrompt(ctx, false))))
         );
         NeoLog.debug(LOGGER, LogCategory.COMMANDS, "Registered /dashboard command");
     }
@@ -136,13 +147,11 @@ public class DashboardCommand {
     }
 
     /** The Confirm/Deny chat buttons. Only the player the request is for can answer it. */
-    private static int answerLoginPrompt(CommandContext<CommandSourceStack> ctx) {
+    private static int answerLoginPrompt(CommandContext<CommandSourceStack> ctx, boolean approve) {
         CommandSourceStack source = ctx.getSource();
         ServerPlayer player = source.getPlayer();
-        String word = StringArgumentType.getString(ctx, "answer").toLowerCase(java.util.Locale.ROOT);
-        boolean approve = word.equals("confirm");
-        if (player == null || (!approve && !word.equals("deny"))) {
-            source.sendFailure(Component.literal("Unknown or incomplete command"));
+        if (player == null) {
+            source.sendFailure(MessageUtil.component("commands.neoessentials.dashboard.login.players_only"));
             return 0;
         }
 
@@ -202,7 +211,7 @@ public class DashboardCommand {
 
             if (response.statusCode() != 200) {
                 if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
-                source.sendFailure(Component.literal("§cPairing failed — dashboard responded with " + response.statusCode() + ". Is the code correct and not expired?"));
+                source.sendFailure(Component.literal("§cPairing failed: dashboard responded with " + response.statusCode() + ". Is the code correct and not expired?"));
                 return 0;
             }
 
@@ -210,7 +219,7 @@ public class DashboardCommand {
             if (json == null || !json.has("success") || !json.get("success").getAsBoolean() || !json.has("dashboardToken")) {
                 if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
                 String message = json != null && json.has("message") ? json.get("message").getAsString() : "unexpected response";
-                source.sendFailure(Component.literal("§cPairing failed — " + message));
+                source.sendFailure(Component.literal("§cPairing failed: " + message));
                 return 0;
             }
 
@@ -221,13 +230,13 @@ public class DashboardCommand {
             ConfigManager.setExternalDashboardKeyId(keyId != null ? keyId : "");
 
             source.sendSuccess(() -> Component.literal("§8[§bNE§8] §r§aPaired with dashboard at " + normalizedUrl + "."), false);
-            source.sendSuccess(() -> Component.literal("§7Both directions are now connected — the dashboard can control this server, and this server can push account-sync events to it."), false);
+            source.sendSuccess(() -> Component.literal("§7Both directions are now connected. The dashboard can control this server, and this server can push account-sync events to it."), false);
             NeoLog.debug(LOGGER, LogCategory.COMMANDS, "Dashboard pairing completed with {}", normalizedUrl);
             return 1;
         } catch (Exception e) {
             if (keyId != null) ApiKeyManager.getInstance().revoke(keyId);
             NeoLog.error(LOGGER, LogCategory.COMMANDS, "Dashboard pairing failed", e);
-            source.sendFailure(Component.literal("§cCould not reach the dashboard at " + normalizedUrl + " — " + e.getMessage()));
+            source.sendFailure(Component.literal("§cCould not reach the dashboard at " + normalizedUrl + ": " + e.getMessage()));
             return 0;
         }
     }

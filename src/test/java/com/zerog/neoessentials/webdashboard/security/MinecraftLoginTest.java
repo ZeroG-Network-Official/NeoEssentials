@@ -293,4 +293,30 @@ class MinecraftLoginTest {
         assertNull(MinecraftLogin.buildLoginLink("", "", false, "http://x", "0.0.0.0", 8080, "T"));
         assertNull(MinecraftLogin.buildLoginLink(null, null, false, "", "0.0.0.0", 8080, "T"));
     }
+
+    @Test
+    void theBrowserAddressNeverShowsTheAllInterfacesBindAddress() {
+        assertEquals("http://localhost:8080", MinecraftLogin.browserBaseUrl("", "0.0.0.0", 8080));
+        assertEquals("http://localhost:8080", MinecraftLogin.browserBaseUrl(null, "  ", 8080));
+        assertEquals("http://10.0.0.5:9000", MinecraftLogin.browserBaseUrl("", "10.0.0.5", 9000));
+        assertEquals("https://mc.example.com", MinecraftLogin.browserBaseUrl("https://mc.example.com//", "0.0.0.0", 8080));
+    }
+
+    // ── Who may answer (issue #170) ─────────────────────────────────────────────
+
+    @Test
+    void onlyAPlayerWithARecentPromptMayAnswer() {
+        assertFalse(login.hasRecentPrompt(ALICE), "no prompt yet");
+
+        login.startConfirm(ALICE, "Alice", "1.2.3.4", false, "minecraft");
+        assertTrue(login.hasRecentPrompt(ALICE));
+        assertFalse(login.hasRecentPrompt(BOB), "someone else's prompt does not count");
+
+        // Still there after the request itself expired, so a late click says "expired".
+        now.addAndGet(MinecraftLogin.CONFIRM_TTL_MS + 1);
+        assertTrue(login.hasRecentPrompt(ALICE));
+
+        now.addAndGet(MinecraftLogin.ANSWER_WINDOW_MS);
+        assertFalse(login.hasRecentPrompt(ALICE), "gone after the answer window");
+    }
 }

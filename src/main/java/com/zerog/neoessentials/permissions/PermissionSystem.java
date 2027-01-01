@@ -175,7 +175,7 @@ public class PermissionSystem {
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"║  PERMISSION SYSTEM FAILED TO INITIALIZE                      ║");
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"║  Error: {}  ║",
                     padRight(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName(), 54));
-            NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"║  Activating EMERGENCY MODE — OPs will have all permissions.  ║");
+            NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"║  Activating EMERGENCY MODE - OPs will have all permissions.  ║");
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"║  Fix the config/permission issue, then run: /neoe reload      ║");
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"╚══════════════════════════════════════════════════════════════╝");
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"Full stack trace:", e);
@@ -309,7 +309,7 @@ public class PermissionSystem {
 
         // If emergency mode is active, a full re-initialisation is needed to recover.
         if (com.zerog.neoessentials.api.permissions.PermissionAPI.isEmergencyMode()) {
-            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"Emergency mode active — running full permission system re-initialisation...");
+            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"Emergency mode active, running full permission system re-initialisation...");
             initialized = false;
             manager = null;
             usingExternal = false;

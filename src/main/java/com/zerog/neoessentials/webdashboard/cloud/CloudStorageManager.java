@@ -115,7 +115,7 @@ public class CloudStorageManager {
 
     private void loadConfig() {
         if (!Files.exists(CONFIG_FILE)) {
-            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Cloud storage config not found — using defaults");
+            NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Cloud storage config not found, using defaults");
             return;
         }
         try {
@@ -726,16 +726,16 @@ public class CloudStorageManager {
     // ═══════════════════════════════════════════════════════════════════════════
 
     private void requireDropbox() {
-        if (dropboxToken.isEmpty()) throw new IllegalStateException("Dropbox is not configured — set an access token first");
+        if (dropboxToken.isEmpty()) throw new IllegalStateException("Dropbox is not configured: set an access token first");
     }
     private void requireGoogleDrive() {
         if (googleRefreshToken.isEmpty() || googleClientId.isEmpty() || googleClientSecret.isEmpty()) {
-            throw new IllegalStateException("Google Drive is not configured — provide clientId, clientSecret, and refreshToken");
+            throw new IllegalStateException("Google Drive is not configured: provide clientId, clientSecret, and refreshToken");
         }
     }
     private void requireOneDrive() {
         if (oneDriveRefreshToken.isEmpty() || oneDriveClientId.isEmpty() || oneDriveClientSecret.isEmpty()) {
-            throw new IllegalStateException("OneDrive is not configured — provide clientId, clientSecret, and refreshToken");
+            throw new IllegalStateException("OneDrive is not configured: provide clientId, clientSecret, and refreshToken");
         }
     }
 

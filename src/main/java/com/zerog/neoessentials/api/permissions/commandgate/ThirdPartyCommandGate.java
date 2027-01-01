@@ -67,7 +67,7 @@ public final class ThirdPartyCommandGate {
             CommandNode<CommandSourceStack> node = findNode(dispatcher.getRoot(), topLevelPath);
             if (node == null) {
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,
-                    "command_permissions.json: no registered command matches '{}' (mod not installed, typo, or it registers later) — skipping",
+                    "command_permissions.json: no registered command matches '{}' (mod not installed, typo, or it registers later), skipping",
                     String.join(" ", topLevelPath));
                 skipped++;
                 continue;
