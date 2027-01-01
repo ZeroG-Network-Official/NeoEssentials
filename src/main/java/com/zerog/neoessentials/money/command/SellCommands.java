@@ -1,6 +1,5 @@
 package com.zerog.neoessentials.money.command;
 
-import com.google.gson.JsonObject;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -8,7 +7,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.zerog.neoessentials.api.economy.sell.SellEvent;
 import com.zerog.neoessentials.bank.PaymentResult;
-import com.zerog.neoessentials.config.ConfigManager;
 import com.zerog.neoessentials.money.Economy;
 import com.zerog.neoessentials.money.ItemPricing;
 import com.zerog.neoessentials.money.SaleSettlement;
@@ -147,7 +145,7 @@ final class SellCommands {
         Economy economy = Talk.economy(source);
         if (economy == null) return 0;
         String id = ItemNames.id(new ItemStack(item));
-        boolean named = allowNamed();
+        boolean named = allowNamed(economy);
         Inventory inv = player.getInventory();
         Map<Integer, Integer> slots = new LinkedHashMap<>();
         // Stacks of one item can be priced differently by a mod's price source (by their data); same prices sum before rounding, as before.
@@ -200,7 +198,7 @@ final class SellCommands {
         if (player == null) return 0;
         Economy economy = Talk.economy(source);
         if (economy == null) return 0;
-        boolean named = allowNamed();
+        boolean named = allowNamed(economy);
         BigDecimal multiplier = economy.sellMultiplier(player.getUUID());
         Inventory inv = player.getInventory();
         Map<Integer, Integer> slots = new LinkedHashMap<>();
@@ -399,13 +397,8 @@ final class SellCommands {
         return player;
     }
 
-    /** {@code economy.allowSellNamedItems} in main.json; off unless set. */
-    private static boolean allowNamed() {
-        try {
-            JsonObject economy = ConfigManager.getInstance().getConfig(ConfigManager.MAIN_CONFIG).getAsJsonObject("economy");
-            return economy != null && economy.has("allowSellNamedItems") && economy.get("allowSellNamedItems").getAsBoolean();
-        } catch (RuntimeException e) {
-            return false;
-        }
+    /** {@code sell.allowNamedItems} in bank.json. */
+    private static boolean allowNamed(Economy economy) {
+        return economy.settings().sell().allowNamedItems();
     }
 }

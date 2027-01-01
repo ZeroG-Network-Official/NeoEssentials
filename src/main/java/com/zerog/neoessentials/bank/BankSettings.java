@@ -19,7 +19,7 @@ import java.util.List;
  * @param mainCurrency the id of the currency used by commands, shops and Vault
  */
 public record BankSettings(int version, String mainCurrency, List<CurrencySettings> currencies,
-                           PaySettings pay, InactiveAccounts inactiveAccounts, Notices notices) {
+                           PaySettings pay, InactiveAccounts inactiveAccounts, Notices notices, Sell sell) {
     private static final int VERSION = 1;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
@@ -66,13 +66,37 @@ public record BankSettings(int version, String mainCurrency, List<CurrencySettin
      */
     public record Notices(boolean balanceChanges) {}
 
+    /**
+     * {@code /sell}'s settings. Before they were here they were {@code economy.sellMultiplier} and
+     * {@code economy.allowSellNamedItems} in the main config; a file without this section takes
+     * those values ({@link #loadOrCreate(Path, Path, JsonObject)}).
+     *
+     * @param multiplier      what every {@code /sell} price is multiplied by (1.0 = 100%); a player's
+     *                        permission or meta can raise it
+     * @param allowNamedItems whether items with a custom name can be sold
+     */
+    public record Sell(BigDecimal multiplier, boolean allowNamedItems) {
+        public static final Sell DEFAULT = new Sell(BigDecimal.ONE, false);
+
+        /** From the old {@code economy} section of the main config; missing or unusable values get the default. */
+        public static Sell fromOldConfig(JsonObject economySection) {
+            if (economySection == null) return DEFAULT;
+            BigDecimal multiplier = amount(economySection, "sellMultiplier", "1");
+            if (multiplier.signum() < 0) multiplier = BigDecimal.ONE;
+            return new Sell(multiplier, flag(economySection, "allowSellNamedItems", false));
+        }
+    }
+
     /** Whether players see their balance changes. On when bank.json has no {@code notices} section (older files). */
     public boolean showBalanceChanges() { return notices == null || notices.balanceChanges(); }
 
-    public static BankSettings defaults() { return fromLegacy(new JsonObject()); }
+    public static BankSettings defaults() { return fromLegacy(new JsonObject(), null); }
 
-    /** Takes over the values of the old {@code economy.json}. Missing or unusable ones get the old default. */
-    static BankSettings fromLegacy(JsonObject old) {
+    /**
+     * Takes over the values of the old {@code economy.json}, and the {@code /sell} settings from
+     * the old {@code economy} section of the main config. Missing or unusable ones get the old default.
+     */
+    static BankSettings fromLegacy(JsonObject old, JsonObject oldEconomySection) {
         CurrencySettings coins = new CurrencySettings("coins", text(old, "currencySymbol", "$"),
             text(old, "currencyName", "coins"), text(old, "currencyNamePlural", "coins"), 2,
             amount(old, "startingBalance", "100"), amount(old, "maxBalance", "999999999.99"),
@@ -82,7 +106,7 @@ public record BankSettings(int version, String mainCurrency, List<CurrencySettin
                 flag(old, "paytoggleDefault", true)),
             new InactiveAccounts(flag(old, "cleanupInactiveAccounts", true),
                 amount(old, "inactiveAccountCleanupDays", "30").intValue()),
-            new Notices(true));
+            new Notices(true), Sell.fromOldConfig(oldEconomySection));
     }
 
     /**
@@ -92,13 +116,23 @@ public record BankSettings(int version, String mainCurrency, List<CurrencySettin
      * that can't be used is never written.
      */
     public static BankSettings loadOrCreate(Path file, Path legacyFile) throws IOException {
+        return loadOrCreate(file, legacyFile, null);
+    }
+
+    /**
+     * Like {@link #loadOrCreate(Path, Path)}, for a server whose main config still has the old
+     * {@code /sell} settings: a new file, or one without a {@code sell} section, gets their values.
+     *
+     * @param oldEconomySection the old {@code economy} section of the main config, or null
+     */
+    public static BankSettings loadOrCreate(Path file, Path legacyFile, JsonObject oldEconomySection) throws IOException {
         if (Files.exists(file)) {
             String text = Files.readString(file);
-            BankSettings settings = read(file, text);
+            BankSettings settings = read(file, text, oldEconomySection);
             SettingsFile.complete(file, text, GSON.toJsonTree(settings).getAsJsonObject(), GSON);
             return settings;
         }
-        BankSettings settings = Files.exists(legacyFile) ? fromLegacy(object(legacyFile)) : defaults();
+        BankSettings settings = fromLegacy(Files.exists(legacyFile) ? object(legacyFile) : new JsonObject(), oldEconomySection);
         Files.createDirectories(file.toAbsolutePath().getParent());
         Path temp = file.resolveSibling(file.getFileName() + ".tmp");
         Files.writeString(temp, GSON.toJson(settings));
@@ -109,15 +143,18 @@ public record BankSettings(int version, String mainCurrency, List<CurrencySettin
     /**
      * The sections {@code currencies}, {@code pay} and {@code inactiveAccounts} must be there;
      * without them the file can't be used. A missing {@code notices} section or {@code pay.confirm}
-     * values mean the default, and the settings returned say so, so they are written into the file.
+     * values mean the default, a missing {@code sell} section the old main-config values, and the
+     * settings returned say so, so they are written into the file.
      */
-    private static BankSettings read(Path file, String text) throws IOException {
+    private static BankSettings read(Path file, String text, JsonObject oldEconomySection) throws IOException {
         try {
             BankSettings s = GSON.fromJson(object(file, text), BankSettings.class);
             if (s.currencies == null || s.pay == null || s.inactiveAccounts == null) throw new JsonParseException("a section is missing");
             s.main();
+            Sell sell = s.sell == null || s.sell.multiplier() == null ? Sell.fromOldConfig(oldEconomySection) : s.sell;
+            if (sell.multiplier().signum() < 0) throw new JsonParseException("sell.multiplier must be 0 or more");
             return new BankSettings(s.version, s.mainCurrency, s.currencies, s.pay.completed(), s.inactiveAccounts,
-                s.notices == null ? new Notices(true) : s.notices);
+                s.notices == null ? new Notices(true) : s.notices, sell);
         } catch (RuntimeException e) {
             throw new IOException(file.getFileName() + " can't be used: " + e.getMessage(), e);
         }

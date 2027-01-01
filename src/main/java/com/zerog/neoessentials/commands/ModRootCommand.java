@@ -53,7 +53,7 @@ import java.util.List;
  *   <li>Translation/language files</li>
  *   <li>Permission system data</li>
  *   <li>ChatManager configuration</li>
- *   <li>Kits, homes, warps, spawn, economy (bank.json), shop settings (items.json) and crates (crates.json)</li>
+ *   <li>Kits, homes, warps, spawn, economy (bank.json), shop settings (shops.json) and crates (crates.json)</li>
  * </ul>
  */
 public class ModRootCommand {
@@ -414,9 +414,7 @@ public class ModRootCommand {
                 source.sendFailure(MessageUtil.warning("commands.neoessentials.root.reload_error_economy", fMsg));
             }
 
-            // Shop settings kept in memory (shop.pricing and shop.protectChestsFromAutomation in
-            // items.json). The other shop settings are read from the file each time. Before this,
-            // only /chestshop reload applied them.
+            // Shop settings (shops.json). Before this, only /chestshop reload applied them.
             totalCount++;
             try {
                 String shopReload = com.zerog.neoessentials.shop.ShopLifecycle.reloadSettings(source.getServer());

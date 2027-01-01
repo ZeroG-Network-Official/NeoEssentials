@@ -204,6 +204,32 @@ take a fresh copy.
 
 ## Deliberate differences
 
+### Config files
+
+- Each part of the economy has its own settings file in `config/neoessentials/`: `bank.json`
+  (currency, limits, `/pay`, and now `/sell`), `shops.json` (new), `auction.json` and
+  `crates.json` (the crates, and now a `settings` block). The main config keeps only
+  `modules.economyEnabled` and `economy.useExternalEconomy`, with a note that names the four files.
+- Moved: `economy.sellMultiplier` and `economy.allowSellNamedItems` to `sell.multiplier` and
+  `sell.allowNamedItems` in `bank.json`; the `shop` section (`items.json` with split configs) to
+  `shops.json`, with `csvImportPath` renamed `csvFile`; `crateSettings.permission-based-crate-open`
+  to `settings.permissionBasedOpen` in `crates.json`.
+- On the first start with this version each feature copies the old values into its own file, and
+  only once its file holds them removes them from `config.json` (and from `main.json` and
+  `items.json` with split configs, and the `config.json` a split server still keeps), so a setting
+  is never in two places and never lost. The rewrite of those files does not keep comments, like
+  every config upgrade already did. If `bank.json` has `//` comments it is not rewritten, so the
+  old `/sell` keys stay in the main config and keep being used until the owner adds `sell` by hand.
+- `shops.json` lists every shop setting, also the three that before were only defaults in the
+  code (`maxShopsPerPlayer`, `stockLowThreshold`, the CSV file), and the price rules written out
+  but off.
+- The shop price export moved from `config/neoessentials/shop_prices.csv` to
+  `neoessentials/shops/shop_prices.csv`, with the other shop data. An existing file is moved once,
+  if the default path is in use and nothing is at the new place yet.
+- Shop settings are read at start and by `/neoe reload` or `/chestshop reload`. Before, all but
+  the price rules and the hopper guard were read from the config each time they were used.
+- `/neoe config split` stays for now; `shop` and `crateSettings` are no longer part of `items.json`.
+
 ### Economy and /pay
 
 - Reading a balance never opens an account. Accounts open at first join, through `/eco` (as part
@@ -329,8 +355,8 @@ take a fresh copy.
   shop's own trades still reach the items. The old code let anyone drain a shop with a hopper. Until
   2026-12-22 nothing could go in either; the owner found that in the hand test and asked for a
   safe way to stock a shop with automation, which is the linked blocks below. Owners who want any
-  automation to reach their shops can set `shop.protectChestsFromAutomation` to `false` in the
-  config (items.json, `shop` section) and run `/neoe reload` (or `/chestshop reload`). Tested live
+  automation to reach their shops can set `protectChestsFromAutomation` to `false` in
+  `shops.json` and run `/neoe reload` (or `/chestshop reload`). Tested live
   both ways on 2026-12-22.
 - Linked blocks: a block with a block entity (a hopper, a dropper, a pipe or machine of another
   mod) that the shop's owner places right against the storage block after making the shop is
@@ -466,7 +492,8 @@ take a fresh copy.
   and history into its own journal, as the old code read those from the shared store on every server.
 - New key items carry a serial, so copied key items open nothing. Old key items still work.
 - `/crate key take` takes as many as the player has, up to the amount, and says how many.
-- `crateSettings.permission-based-crate-open` also applies to right-clicking a crate block.
+- `settings.permissionBasedOpen` in `crates.json` (before: `crateSettings.permission-based-crate-open`
+  in the main config) also applies to right-clicking a crate block.
 - Vote keys for a crate missing from `crates.json` are skipped with a warning.
 - A reward without an id gets one from its position (`reward1`, ...).
 - A key item that can't be used is refused; it does not fall back to virtual keys.

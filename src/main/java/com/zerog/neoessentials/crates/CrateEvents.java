@@ -101,9 +101,10 @@ public final class CrateEvents {
         crates.open(player, crate, true);
     }
 
-    /** The optional per-crate permission ({@code crateSettings.permission-based-crate-open}). Tells the player if not. */
+    /** The optional per-crate permission ({@code settings.permissionBasedOpen} in crates.json). Tells the player if not. */
     static boolean mayOpen(ServerPlayer player, CrateDefinition crate) {
-        if (ConfigManager.isPermissionBasedCrateOpen() && !PermissionAPI.hasPermission(player.getUUID(), "neoessentials.crate.open." + crate.id())) {
+        Crates crates = Crates.get();
+        if (crates != null && crates.permissionBasedOpen() && !PermissionAPI.hasPermission(player.getUUID(), "neoessentials.crate.open." + crate.id())) {
             player.sendSystemMessage(MessageUtil.error("commands.neoessentials.crate.no_permission_specific", crate.chatName()));
             return false;
         }

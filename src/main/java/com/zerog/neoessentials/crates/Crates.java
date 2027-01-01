@@ -6,6 +6,7 @@ import com.zerog.neoessentials.api.economy.crate.CrateEvent;
 import com.zerog.neoessentials.bank.PaymentResult;
 import com.zerog.neoessentials.chat.RichTextFormatter;
 import com.zerog.neoessentials.config.ConfigManager;
+import com.zerog.neoessentials.config.MovedSettings;
 import com.zerog.neoessentials.crates.CrateBook.Key;
 import com.zerog.neoessentials.crates.CrateBook.Opening;
 import com.zerog.neoessentials.crates.CrateDefinition.Reward;
@@ -67,6 +68,8 @@ public final class Crates {
     private final Journal journal;
     final CrateBook book;
     private volatile Map<String, CrateDefinition> crates = Map.of();
+    /** {@code settings.permissionBasedOpen} in crates.json. */
+    private volatile boolean permissionBasedOpen;
     /** Openings whose screen is still playing, by player. */
     private final Map<UUID, OpeningMenu> playing = new HashMap<>();
     private boolean stopping;
@@ -144,7 +147,9 @@ public final class Crates {
      */
     public List<String> loadDefinitions() {
         List<String> problems = new ArrayList<>();
-        Map<String, CrateDefinition> read = CrateDefinition.all(ConfigManager.getInstance().getConfig(ConfigManager.CRATES_CONFIG), problems);
+        JsonObject root = withSettings(ConfigManager.getInstance().getConfig(ConfigManager.CRATES_CONFIG));
+        permissionBasedOpen = permissionBasedOpen(root);
+        Map<String, CrateDefinition> read = CrateDefinition.all(root, problems);
         crates = Map.copyOf(CustomRewards.leaveOutBroken(read, Extensions.current()::crateRewardType, problems));
         for (String p : problems) LOGGER.error("Crate left out: {}", p);
         return problems;
@@ -161,6 +166,50 @@ public final class Crates {
         List<String> problems = loadDefinitions();
         removeOrphanHolograms(by);
         return problems;
+    }
+
+    /**
+     * Whether opening a crate also needs {@code neoessentials.crate.open.<crate>}, on top of a key
+     * ({@code settings.permissionBasedOpen} in crates.json).
+     */
+    public boolean permissionBasedOpen() { return permissionBasedOpen; }
+
+    static boolean permissionBasedOpen(JsonObject root) {
+        try {
+            JsonObject settings = root.has("settings") ? root.getAsJsonObject("settings") : null;
+            return settings != null && settings.has("permissionBasedOpen") && settings.get("permissionBasedOpen").getAsBoolean();
+        } catch (RuntimeException unusable) {
+            LOGGER.warn("settings.permissionBasedOpen in crates.json is not true or false; a key alone opens a crate");
+            return false;
+        }
+    }
+
+    /**
+     * The crate settings used to be {@code crateSettings} in the main config ({@code items.json}
+     * after a split). A crates.json without its own {@code settings} gets them from there once,
+     * and once crates.json holds them they are removed there ({@link MovedSettings}).
+     *
+     * @return the crates.json to use, with {@code settings}
+     */
+    static JsonObject withSettings(JsonObject root) {
+        if (root.has("settings")) {
+            MovedSettings.remove("crateSettings");
+            return root;
+        }
+        JsonObject old = MovedSettings.read("crateSettings");
+        boolean permissionBased = false;
+        try {
+            permissionBased = old != null && old.has("permission-based-crate-open") && old.get("permission-based-crate-open").getAsBoolean();
+        } catch (RuntimeException unusable) {
+            // The old code took an unusable value as off too.
+        }
+        JsonObject settings = new JsonObject();
+        settings.addProperty("permissionBasedOpen", permissionBased);
+        JsonObject withSettings = new JsonObject();
+        withSettings.add("settings", settings);
+        for (Map.Entry<String, JsonElement> e : root.entrySet()) withSettings.add(e.getKey(), e.getValue());
+        if (ConfigManager.getInstance().saveConfig(ConfigManager.CRATES_CONFIG, withSettings)) MovedSettings.remove("crateSettings");
+        return withSettings;
     }
 
     public CrateDefinition crate(String id) { return id == null ? null : crates.get(CrateState.id(id)); }

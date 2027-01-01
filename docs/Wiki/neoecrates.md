@@ -113,8 +113,9 @@ commands are convenience helpers on top, not a full editor.
 Reward items support full item data (enchantments, custom names, etc., the same `{item, count, components}`
 serialization used by kits). `broadcastRare` announces server-wide when that specific reward is drawn.
 
-Per-crate permission gating is switched on in `config.json` (`crateSettings.permission-based-crate-open`,
-default `false`). See [Restricting specific crates to specific ranks](#restricting-specific-crates-to-specific-ranks) below.
+Per-crate permission gating is switched on in `crates.json` (`settings.permissionBasedOpen`,
+default `false`; it used to be `crateSettings.permission-based-crate-open` in `config.json` and is
+moved over by itself). See [Restricting specific crates to specific ranks](#restricting-specific-crates-to-specific-ranks) below.
 
 ---
 
@@ -200,7 +201,7 @@ A key alone is normally enough to open any crate: `neoessentials.crate.open` is 
 player by default, and keys only come from admins. Deny it with `-neoessentials.crate.open` to
 stop a group opening crates at all. It doesn't distinguish *which* crate. To additionally gate individual crates (e.g. keep a "legendary"
 crate VIP-only even if a lower rank somehow gets a key for it), set
-`crateSettings.permission-based-crate-open: true` in `config.json`, then grant
+`"permissionBasedOpen": true` in the `settings` of `crates.json`, then grant
 `neoessentials.crate.open.<crateId>` per rank (e.g. `neoessentials.crate.open.legendary`).
 This is off by default, so turning it on is required before any per-crate node has any effect.
 

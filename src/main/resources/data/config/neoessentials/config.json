@@ -369,23 +369,20 @@
      Economy:  in-game currency (currency, limits and tax are in bank.json)
   ---------------------------------------------------------------- */
   "economy": {
-    // The currency, starting balance, limits and pay tax are in config/neoessentials/bank.json,
-    // which is made from the old economy.json at the first start. The wiki page
-    // "Economy System" lists every bank.json setting.
-    // Multiplier for all /sell prices  (1.0 = 100%, 0.5 = 50%, 2.0 = 200%)
-    "sellMultiplier": 1.0,
-    // Allow selling items that have a custom display name (renamed items)
-    "allowSellNamedItems": false,
+    // The economy's own settings are each in their own file in this folder:
+    //   bank.json    currency, starting and maximum balance, /pay tax and confirmation, /sell
+    //   shops.json   sign shops and NPC shops (confirmation, limits, hopper guard, price rules)
+    //   auction.json the auction house (listing time, fees, prices)
+    //   crates.json  the crates, their rewards and crate settings
+    // Turn the whole economy on or off with modules.economyEnabled above. The wiki page
+    // "Economy System" lists every setting.
+
     // Use a detected external economy mod (e.g. SG Economy API) instead of NeoEssentials'
     // own bank for Vault. That mod is then registered in the Vault service registry ahead of
     // NeoEssentials. Off by default, because switching which mod holds player money is a big
     // step that an owner should choose on purpose. See the "Economy System" wiki page.
     "useExternalEconomy": false
   },
-
-  /* ----------------------------------------------------------------
-     Localization  —  server language and translation-file handling
-  ---------------------------------------------------------------- */
   "localization": {
     // Language code (e.g. "fr_fr", "de_de"). Leave empty for "en_us". Change with /language <code>.
     "language": "",
@@ -560,63 +557,6 @@
     "permission-based-mob-spawn": false,
     // Entity types that cannot be spawned via /spawnmob even with permissions
     "mob-spawn-blacklist": []
-  },
-
-  "crateSettings": {
-    // A crate key alone is normally enough to open any crate. Enabling this additionally
-    // requires 'neoessentials.crate.open.<crateId>' even if the player holds a key - lets
-    // an admin restrict specific crates (e.g. a "legendary" crate) to specific roles.
-    "permission-based-crate-open": false
-  },
-
-  /* ----------------------------------------------------------------
-     Shop  —  dynamic pricing for ChestShop / NPC shops (off by default;
-     shops otherwise just use their fixed configured buy/sell price)
-  ---------------------------------------------------------------- */
-  "shop": {
-    // Buying anything that costs more than this (NPC shops and sign shops) needs a second
-    // click within 5 seconds to confirm, so a misclick can't spend a fortune. 0 = never ask.
-    "confirmAbove": 1000,
-
-    // Hoppers, hopper minecarts, droppers and other mods' pipes can't take items out of or put
-    // items into the chest of a player sign shop. Set false if owners feed their shops with
-    // hoppers on purpose (anyone can then also drain a shop with a hopper under its chest).
-    "protectChestsFromAutomation": true,
-
-    "pricing": {
-      // Master switch. false = every shop uses its raw configured buy/sell price, no
-      // computation overhead at all. All the sub-sections below are ignored while off.
-      "enabled": false,
-
-      // Prices drift toward maxMultiplier as a shop's stock depletes, and toward
-      // minMultiplier as it fills back up — buying gets more expensive, selling gets
-      // less rewarding, the closer a shop is to running out.
-      "supplyDemand": {
-        "enabled": true,
-        // Stock level (items) at which the multiplier bottoms out at minMultiplier
-        "maxStock": 500,
-        "minMultiplier": 0.8,
-        "maxMultiplier": 2.0
-      },
-
-      // Flat percentage discount on buy prices during a fixed daily time window
-      // (server time, 24h clock).
-      "timeDiscount": {
-        "enabled": true,
-        "startHour": 12,
-        "endHour": 14,
-        "discountPercent": 10.0
-      },
-
-      // Extra discount for buying in bulk. Each tier's discount applies once the
-      // purchase quantity reaches minQuantity; only the highest tier a purchase
-      // qualifies for is applied. Leave the array empty to disable bulk discounts
-      // without touching the other rules above.
-      "bulkTiers": [
-        { "minQuantity": 16, "discountPercent": 5.0 },
-        { "minQuantity": 64, "discountPercent": 10.0 }
-      ]
-    }
   },
 
   /* ----------------------------------------------------------------
