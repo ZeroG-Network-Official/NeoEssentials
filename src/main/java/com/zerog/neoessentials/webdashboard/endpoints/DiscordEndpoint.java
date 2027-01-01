@@ -185,7 +185,7 @@ public class DiscordEndpoint implements HttpHandler {
         String message = extractJsonString(body, "message", "Test message from NeoEssentials Dashboard");
 
         if (channel.isBlank()) {
-            sendJson(exchange, 400, "{\"success\":false,\"error\":\"Missing channel — this must be the target Discord channel's numeric ID, not a name (right-click the channel in Discord with Developer Mode on, then 'Copy Channel ID').\"}");
+            sendJson(exchange, 400, "{\"success\":false,\"error\":\"Missing channel. This must be the target Discord channel's numeric ID, not a name (right-click the channel in Discord with Developer Mode on, then 'Copy Channel ID').\"}");
             return;
         }
         if (!DISCORD_SNOWFLAKE.matcher(channel).matches()) {
@@ -204,7 +204,7 @@ public class DiscordEndpoint implements HttpHandler {
         if (sent) {
             sendJson(exchange, 200, "{\"success\":true,\"message\":\"Message sent to channel " + escape(channel) + ".\"}");
         } else {
-            sendJson(exchange, 502, "{\"success\":false,\"error\":\"Could not deliver the message — the bot may not be in that channel/server, or the channel ID is wrong.\"}");
+            sendJson(exchange, 502, "{\"success\":false,\"error\":\"Could not deliver the message. The bot may not be in that channel/server, or the channel ID is wrong.\"}");
         }
     }
 

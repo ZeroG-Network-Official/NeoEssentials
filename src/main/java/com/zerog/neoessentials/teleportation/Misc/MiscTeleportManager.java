@@ -95,7 +95,7 @@ public class MiscTeleportManager {
                 NeoLog.debug(LOGGER, LogCategory.TELEPORTATION,
                     "Failed to read back cooldown from config, using default", e);
             }
-        NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[MiscTeleportManager] Config loaded — warmup={}s, cooldown={}s, deathBack={}, teleportBack={}, backSafety={}",
+        NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[MiscTeleportManager] Config loaded, warmup={}s, cooldown={}s, deathBack={}, teleportBack={}, backSafety={}",
             teleportDelay, backCooldownSeconds, enableDeathBack, enableTeleportBack, enableBackSafety);
         } catch (Exception e) {
             LOGGER.warn("Failed to load MiscTeleportManager config, using defaults: {}", e.getMessage());
@@ -319,7 +319,7 @@ public class MiscTeleportManager {
     @SubscribeEvent(receiveCanceled = true)
     public static void onPlayerDeathEvent(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[MiscTeleportManager] Death event fired for {} at ({}, {}, {}) in {} — cancelled={}",
+        NeoLog.info(LOGGER, LogCategory.TELEPORTATION, "[MiscTeleportManager] Death event fired for {} at ({}, {}, {}) in {}, cancelled={}",
             player.getName().getString(),
             String.format("%.2f", player.getX()),
             String.format("%.2f", player.getY()),

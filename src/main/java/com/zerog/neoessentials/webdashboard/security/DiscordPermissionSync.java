@@ -74,9 +74,9 @@ public class DiscordPermissionSync {
             // here instead with a message that actually explains what to do.
             if (permManager == null) {
                 NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD,
-                    "Discord permission sync skipped for {} — an external permission adapter is active; manage group membership there instead.",
+                    "Discord permission sync skipped for {}, an external permission adapter is active; manage group membership there instead.",
                     player.getName().getString());
-                return new SyncResult(false, "External permissions plugin (LuckPerms/FTB Ranks) is active — manage this player's group there instead.", 0);
+                return new SyncResult(false, "External permissions plugin (LuckPerms/FTB Ranks) is active. Manage this player's group there instead.", 0);
             }
 
             // Resolve a single deterministic "winning" Discord role before touching the

@@ -59,7 +59,7 @@ public class VaultManager {
     /** Called once during server startup (after permission system is ready). */
     public static void initialize() {
         if (initialised) {
-            LOGGER.warn("[VaultAPI] VaultManager.initialize() called more than once — skipping");
+            LOGGER.warn("[VaultAPI] VaultManager.initialize() called more than once, skipping");
             return;
         }
 
@@ -117,7 +117,7 @@ public class VaultManager {
         try {
             ShopEconomyRegistry.getInstance().register(
                 new VaultShopEconomyAdapter(new NeoEssentialsShopEconomy()));
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "[VaultAPI] VaultShopEconomyAdapter registered — shop now uses VaultServiceRegistry.");
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "[VaultAPI] VaultShopEconomyAdapter registered, shop now uses VaultServiceRegistry.");
         } catch (Exception e) {
             LOGGER.error("[VaultAPI] Failed to register VaultShopEconomyAdapter: {}", e.getMessage(), e);
         }

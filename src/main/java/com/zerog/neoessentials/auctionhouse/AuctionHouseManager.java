@@ -239,7 +239,7 @@ public final class AuctionHouseManager {
             boolean paid = com.zerog.neoessentials.api.EconomyAPI.deposit(sellerUuid, price);
             if (!paid) {
                 NeoLog.error(LOGGER, LogCategory.AUCTION_HOUSE,
-                        "buyItem: normal deposit rejected for seller {} ({}) on listing {} — forcing settlement to avoid losing the buyer's payment",
+                        "buyItem: normal deposit rejected for seller {} ({}) on listing {}, forcing settlement to avoid losing the buyer's payment",
                         item.getOwner(), item.getUuid(), item.getId());
                 em.setBalance(sellerUuid, em.getBalance(sellerUuid).add(price));
             }
