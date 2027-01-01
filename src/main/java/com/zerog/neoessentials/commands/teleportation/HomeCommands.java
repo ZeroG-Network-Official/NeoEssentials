@@ -150,7 +150,7 @@ public class HomeCommands {
         if (!hasConflictingHomeMod() && !isCommandRegistered(dispatcher, "h")) {
             registerHomeCommandWithName(dispatcher, "h");
         } else if (hasConflictingHomeMod()) {
-            NeoLog.info(LOGGER, LogCategory.COMMANDS, "Skipping /h alias for /home — conflicting mod detected");
+            NeoLog.info(LOGGER, LogCategory.COMMANDS, "Skipping /h alias for /home, conflicting mod detected");
         }
     }
     

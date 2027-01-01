@@ -33,7 +33,7 @@ public final class LevelCompat {
         } catch (NoSuchMethodError e) {
             if (!loggedFallback) {
                 loggedFallback = true;
-                LOGGER.warn("ServerPlayer#serverLevel() is unavailable on this Minecraft version — " +
+                LOGGER.warn("ServerPlayer#serverLevel() is unavailable on this Minecraft version, " +
                     "falling back to Entity#level(). ({})", e.getMessage());
             }
             return (ServerLevel) player.level();

@@ -147,7 +147,7 @@ public class InventoryViewCommands {
             if (entry.getValue().equals(viewerId)) {
                 String targetName = resolveNameFromServer(entry.getKey());
                 InventoryAuditLogger.log(viewerName, InventoryAuditLogger.INV_EDIT_CLOSED,
-                    targetName, "Viewer disconnected — edit lock released");
+                    targetName, "Viewer disconnected, edit lock released");
                 NeoLog.info(LOGGER, LogCategory.GENERAL, "Inventory edit lock released: {} was editing {}'s inventory", viewerName, targetName);
                 return true;
             }
@@ -158,7 +158,7 @@ public class InventoryViewCommands {
             if (entry.getValue().equals(viewerId)) {
                 String targetName = resolveNameFromServer(entry.getKey());
                 InventoryAuditLogger.log(viewerName, InventoryAuditLogger.EC_EDIT_CLOSED,
-                    targetName, "Viewer disconnected — ender chest edit lock released");
+                    targetName, "Viewer disconnected, ender chest edit lock released");
                 NeoLog.info(LOGGER, LogCategory.GENERAL, "Ender chest edit lock released: {} was editing {}'s ender chest", viewerName, targetName);
                 return true;
             }
@@ -197,7 +197,7 @@ public class InventoryViewCommands {
         try {
             return ConfigManager.getInstance().isCommandEnabled(command);
         } catch (Exception e) {
-            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to check isCommandEnabled for '{}' — defaulting to enabled", command, e);
+            NeoLog.debug(LOGGER, LogCategory.GENERAL, "Failed to check isCommandEnabled for '{}', defaulting to enabled", command, e);
             return true;
         }
     }
@@ -240,7 +240,7 @@ public class InventoryViewCommands {
                     viewer.getName().getString(), InventoryAuditLogger.EDIT_BLOCKED,
                     target.getName().getString(),
                     "Already being edited by " + editorName);
-                LOGGER.warn("{} was blocked from editing {}'s inventory — already being edited by {}",
+                LOGGER.warn("{} was blocked from editing {}'s inventory, already being edited by {}",
                     viewer.getName().getString(), target.getName().getString(), editorName);
                 return 0;
             }
@@ -289,7 +289,7 @@ public class InventoryViewCommands {
                     viewer.getName().getString(), InventoryAuditLogger.EDIT_BLOCKED,
                     target.getName().getString(),
                     "Ender chest already being edited by " + editorName);
-                LOGGER.warn("{} was blocked from editing {}'s ender chest — already being edited by {}",
+                LOGGER.warn("{} was blocked from editing {}'s ender chest, already being edited by {}",
                     viewer.getName().getString(), target.getName().getString(), editorName);
                 return 0;
             }

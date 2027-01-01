@@ -101,7 +101,7 @@ public class ApiKeyEndpoint implements HttpHandler {
                 role = User.Role.valueOf(data.get("role").getAsString().toUpperCase());
             } catch (IllegalArgumentException e) {
                 NeoLog.debug(LOGGER, LogCategory.WEB_DASHBOARD, "Rejected API key creation: invalid role '{}'", data.get("role").getAsString());
-                sendJson(exchange, 400, "{\"success\":false,\"error\":\"Invalid role — expected ADMIN, OPERATOR, MODERATOR, or VIEWER\"}");
+                sendJson(exchange, 400, "{\"success\":false,\"error\":\"Invalid role. Expected ADMIN, OPERATOR, MODERATOR, or VIEWER\"}");
                 return;
             }
         }
@@ -113,7 +113,7 @@ public class ApiKeyEndpoint implements HttpHandler {
         JsonObject response = new JsonObject();
         response.addProperty("success", true);
         response.addProperty("token", token);
-        response.addProperty("message", "Store this token now — it will not be shown again.");
+        response.addProperty("message", "Store this token now. It will not be shown again.");
         sendJson(exchange, 201, response.toString());
     }
 

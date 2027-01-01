@@ -61,7 +61,7 @@ public class PermissionValidator {
                 // another mod. We cannot know its permission tree, so we accept it
                 // silently instead of flagging it as unknown.
                 if (!effectiveNode.startsWith("neoessentials.")) {
-                    NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "  ✓ Group '{}': External permission '{}' — accepted (not NeoEssentials)",
+                    NeoLog.debug(LOGGER, LogCategory.PERMISSIONS, "  ✓ Group '{}': External permission '{}', accepted (not NeoEssentials)",
                             group.getName(), permission);
                     externalSkipped++;
                     continue;

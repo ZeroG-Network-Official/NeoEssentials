@@ -47,7 +47,7 @@ public final class ClickEventCompat {
             if (viaFactory != null) {
                 if (!loggedReflectionSuccess) {
                     loggedReflectionSuccess = true;
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "ClickEvent(Action, String) is unavailable on this Minecraft version — " +
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "ClickEvent(Action, String) is unavailable on this Minecraft version, " +
                         "using the modern static factory method instead. Click actions remain functional.");
                 }
                 return viaFactory;
@@ -55,7 +55,7 @@ public final class ClickEventCompat {
             if (!loggedFallback) {
                 loggedFallback = true;
                 LOGGER.warn("ClickEvent(Action, String) is unavailable on this Minecraft version, and no " +
-                    "matching static factory method could be found either — falling back to plain text " +
+                    "matching static factory method could be found either, falling back to plain text " +
                     "(no click action) for affected messages. ({})", e.getMessage());
             }
             return null;

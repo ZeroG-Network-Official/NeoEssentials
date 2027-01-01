@@ -44,7 +44,7 @@ public final class HoverEventCompat {
             if (viaFactory != null) {
                 if (!loggedReflectionSuccess) {
                     loggedReflectionSuccess = true;
-                    NeoLog.info(LOGGER, LogCategory.GENERAL, "HoverEvent(Action, Object) is unavailable on this Minecraft version — " +
+                    NeoLog.info(LOGGER, LogCategory.GENERAL, "HoverEvent(Action, Object) is unavailable on this Minecraft version, " +
                         "using the modern static factory method instead. Hover tooltips remain functional.");
                 }
                 return viaFactory;
@@ -52,7 +52,7 @@ public final class HoverEventCompat {
             if (!loggedFallback) {
                 loggedFallback = true;
                 LOGGER.warn("HoverEvent(Action, Object) is unavailable on this Minecraft version, and no " +
-                    "matching static factory method could be found either — falling back to plain text " +
+                    "matching static factory method could be found either, falling back to plain text " +
                     "(no hover event) for affected messages. ({})", e.getMessage());
             }
             return null;

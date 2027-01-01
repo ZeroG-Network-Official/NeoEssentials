@@ -45,7 +45,7 @@ public final class AdapterCompatibilityChecker {
      */
     public static void generateReport(ExternalPermissionAdapter activeAdapter) {
         NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"╔══════════════════════════════════════════════════════════════════════╗");
-        NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"║        NeoEssentials — External Permissions Compatibility Report      ║");
+        NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"║        NeoEssentials - External Permissions Compatibility Report      ║");
         NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"╠══════════════════════════════════════════════════════════════════════╣");
 
         if (activeAdapter == null) {
@@ -55,7 +55,7 @@ public final class AdapterCompatibilityChecker {
                     activeAdapter.getName(), activeAdapter.getVersion());
             NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"║  Active adapter  : {}  ║", padRight(adapterLine, 54));
             NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"║  Health status   : {}  ║",
-                    padRight(activeAdapter.isHealthy() ? "✓ HEALTHY" : "✗ UNHEALTHY — fallback active", 54));
+                    padRight(activeAdapter.isHealthy() ? "✓ HEALTHY" : "✗ UNHEALTHY, fallback active", 54));
         }
 
         NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"╠══════════════════════════════════════════════════════════════════════╣");
@@ -87,7 +87,7 @@ public final class AdapterCompatibilityChecker {
         if (anyWarn) {
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"╠══════════════════════════════════════════════════════════════════════╣");
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  ⚠  One or more permission mods are newer than last-tested versions.  ║");
-            NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║     Permissions should still work — NeoEssentials probes APIs via     ║");
+            NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║     Permissions should still work - NeoEssentials probes APIs via     ║");
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║     reflection and will fall back to the internal system if needed.    ║");
             NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║     If you see issues, please open a GitHub issue with your mod list.  ║");
         }

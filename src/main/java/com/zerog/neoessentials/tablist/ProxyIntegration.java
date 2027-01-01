@@ -106,7 +106,7 @@ public class ProxyIntegration {
                 }
             }
 
-            NeoLog.info(LOGGER, LogCategory.GENERAL, "ProxyIntegration loaded — proxyEnabled={}, serverLabel='{}', knownServers={}",
+            NeoLog.info(LOGGER, LogCategory.GENERAL, "ProxyIntegration loaded, proxyEnabled={}, serverLabel='{}', knownServers={}",
                 proxyEnabled, serverLabel, knownServers);
 
         } catch (Exception e) {
@@ -158,7 +158,7 @@ public class ProxyIntegration {
                     knownServers.clear();
                     Collections.addAll(knownServers, servers);
                     proxyDetected.set(true);
-                    NeoLog.debug(LOGGER, LogCategory.GENERAL, "ProxyIntegration: discovered servers — {}", Arrays.toString(servers));
+                    NeoLog.debug(LOGGER, LogCategory.GENERAL, "ProxyIntegration: discovered servers, {}", Arrays.toString(servers));
                     // Now poll each server's player count
                     if (cachedServer != null) {
                         for (String srv : knownServers) {
@@ -221,7 +221,7 @@ public class ProxyIntegration {
      * this method.
      */
     private void sendBungeeMessage(@SuppressWarnings("unused") ServerPlayer ignoredPlayer, String... parts) {
-        NeoLog.debug(LOGGER, LogCategory.GENERAL, "ProxyIntegration: sendBungeeMessage stub called (channel=bungeecord:main, parts={}) — " +
+        NeoLog.debug(LOGGER, LogCategory.GENERAL, "ProxyIntegration: sendBungeeMessage stub called (channel=bungeecord:main, parts={}), " +
             "outbound BungeeCord messaging pending StreamCodec registration in a future build.", parts.length);
     }
 

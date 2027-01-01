@@ -120,7 +120,7 @@ public class LeaderboardCache {
 
                 cachedTop = Collections.unmodifiableList(entries);
                 cacheAge = System.currentTimeMillis();
-                NeoLog.debug(LOGGER, LogCategory.GENERAL, "LeaderboardCache[{}]: rebuilt — {} entries", definition.id(), entries.size());
+                NeoLog.debug(LOGGER, LogCategory.GENERAL, "LeaderboardCache[{}]: rebuilt, {} entries", definition.id(), entries.size());
             } finally {
                 building.set(false);
             }

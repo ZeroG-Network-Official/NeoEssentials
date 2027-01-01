@@ -73,7 +73,7 @@ public class VoteRewardManager {
                 VotePartyManager.getInstance().onVote(server);
             } else {
                 queuePending(vote);
-                NeoLog.info(LOGGER, LogCategory.VOTIFIER, "{} voted while offline — reward queued for next login", vote.username());
+                NeoLog.info(LOGGER, LogCategory.VOTIFIER, "{} voted while offline, reward queued for next login", vote.username());
                 VotePartyManager.getInstance().onVote(server);
             }
         });

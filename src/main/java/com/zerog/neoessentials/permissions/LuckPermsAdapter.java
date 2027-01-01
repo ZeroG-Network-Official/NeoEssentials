@@ -51,7 +51,7 @@ public class LuckPermsAdapter implements ExternalPermissionAdapter {
                 .orElse("unknown");
 
         if (luckPermsLoaded) {
-            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"LuckPerms detected — version: {}", detectedVersion);
+            NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"LuckPerms detected, version: {}", detectedVersion);
             try {
                 this.luckPermsApi = LuckPermsProvider.get();
                 NeoLog.info(LOGGER, LogCategory.PERMISSIONS,"LuckPerms API loaded successfully");
@@ -78,7 +78,7 @@ public class LuckPermsAdapter implements ExternalPermissionAdapter {
         // A specific user's cached data was recalculated (e.g. added to a new group)
         userDataSubscription = luckPermsApi.getEventBus().subscribe(UserDataRecalculateEvent.class, event -> {
             UUID uuid = event.getUser().getUniqueId();
-            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"LuckPerms UserDataRecalculate for {} — refreshing command tree", uuid);
+            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"LuckPerms UserDataRecalculate for {}, refreshing command tree", uuid);
             resendCommandsToPlayer(uuid);
         });
 
@@ -86,7 +86,7 @@ public class LuckPermsAdapter implements ExternalPermissionAdapter {
         // All online members of that group need their command tree refreshed.
         groupDataSubscription = luckPermsApi.getEventBus().subscribe(GroupDataRecalculateEvent.class, event -> {
             String groupName = event.getGroup().getName();
-            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"LuckPerms GroupDataRecalculate for group '{}' — refreshing command trees", groupName);
+            NeoLog.debug(LOGGER, LogCategory.PERMISSIONS,"LuckPerms GroupDataRecalculate for group '{}', refreshing command trees", groupName);
             resendCommandsToGroupMembers(groupName);
         });
     }
@@ -181,7 +181,7 @@ public class LuckPermsAdapter implements ExternalPermissionAdapter {
             NeoLog.error(LOGGER, LogCategory.PERMISSIONS,"Error querying LuckPerms tristate for '{}' / {}: {}", permission, uuid, e.getMessage(), e);
             if (failures == MAX_FAILURES) {
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"╔══════════════════════════════════════════════════════════════╗");
-                NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  LUCKPERMS ADAPTER UNHEALTHY — {} consecutive failures    ║", MAX_FAILURES);
+                NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  LUCKPERMS ADAPTER UNHEALTHY - {} consecutive failures    ║", MAX_FAILURES);
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  Version     : {}                                   ║", padRight(detectedVersion, 21));
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  NeoEssentials will fall back to internal permissions.       ║");
                 NeoLog.warn(LOGGER, LogCategory.PERMISSIONS,"║  Resolve the LuckPerms API issue and run /neoe reload.       ║");

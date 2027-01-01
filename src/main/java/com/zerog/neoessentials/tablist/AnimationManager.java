@@ -94,7 +94,7 @@ public class AnimationManager {
             JsonObject root = ConfigManager.getInstance()
                 .getConfig(ConfigManager.ANIMATIONS_CONFIG);
             if (root == null || !root.has("animations")) {
-                NeoLog.debug(LOGGER, LogCategory.GENERAL, "AnimationManager: no 'animations' array in animations.json — using empty set.");
+                NeoLog.debug(LOGGER, LogCategory.GENERAL, "AnimationManager: no 'animations' array in animations.json, using empty set.");
                 animations.clear();
                 return;
             }
@@ -114,7 +114,7 @@ public class AnimationManager {
                     }
                 }
                 if (frames.isEmpty()) {
-                    LOGGER.warn("AnimationManager: animation '{}' has no frames — skipping.", name);
+                    LOGGER.warn("AnimationManager: animation '{}' has no frames, skipping.", name);
                     continue;
                 }
                 long duration = obj.has("frameDuration") ? obj.get("frameDuration").getAsLong() : 500L;
@@ -207,7 +207,7 @@ public class AnimationManager {
         if (animations.isEmpty()) return List.of("&7No animations loaded.");
         List<String> lines = new ArrayList<>();
         for (AnimationState anim : animations.values()) {
-            lines.add(String.format("&e%s &8— &7%d frame(s), &a%dms &7per frame",
+            lines.add(String.format("&e%s &8- &7%d frame(s), &a%dms &7per frame",
                 anim.name, anim.frames.size(), anim.frameDurationMs));
         }
         return lines;

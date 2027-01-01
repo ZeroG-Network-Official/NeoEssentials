@@ -42,7 +42,7 @@ public class TeleportUtil {
             if (!loggedSoundFallback) {
                 loggedSoundFallback = true;
                 LOGGER.warn("ServerLevel#playSound(Player, double, double, double, SoundEvent, SoundSource, float, float) " +
-                    "is unavailable on this Minecraft version — skipping teleport sound effects. ({})", e.getMessage());
+                    "is unavailable on this Minecraft version, skipping teleport sound effects. ({})", e.getMessage());
             }
         }
     }
@@ -157,7 +157,7 @@ public class TeleportUtil {
         ServerLevel targetLevel = location.getLevel();
         if (targetLevel == null) {
             String worldName = location.getWorldName();
-            LOGGER.warn("Teleport failed — world '{}' is not loaded or does not exist", worldName);
+            LOGGER.warn("Teleport failed, world '{}' is not loaded or does not exist", worldName);
             future.complete(TeleportResult.failure(MessageUtil.localize(
                 "commands.neoessentials.teleport.util.world_not_loaded", worldName)));
             return future;
@@ -192,7 +192,7 @@ public class TeleportUtil {
             if (finalLocation == null) {
                 String worldName = location.getWorldName();
                 int bx = (int) Math.floor(location.getX()), by = (int) Math.floor(location.getY()), bz = (int) Math.floor(location.getZ());
-                LOGGER.warn("No safe teleport location found at ({},{},{}) in '{}' — area may be solid, flooded, or over the void",
+                LOGGER.warn("No safe teleport location found at ({},{},{}) in '{}', area may be solid, flooded, or over the void",
                     bx, by, bz, worldName);
                 future.complete(TeleportResult.failure(MessageUtil.localize(
                     "commands.neoessentials.teleport.util.no_safe_landing", bx, by, bz, worldName)));
@@ -467,7 +467,7 @@ public class TeleportUtil {
                 } catch (NoSuchMethodError e) {
                     if (!loggedTicketFallback) {
                         loggedTicketFallback = true;
-                        LOGGER.warn("ServerChunkCache#addRegionTicket is unavailable on this Minecraft version — " +
+                        LOGGER.warn("ServerChunkCache#addRegionTicket is unavailable on this Minecraft version, " +
                             "skipping chunk keep-alive ticket (chunks will still be force-loaded). ({})", e.getMessage());
                     }
                 }

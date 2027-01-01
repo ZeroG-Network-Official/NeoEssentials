@@ -85,7 +85,7 @@ public class KitManager {
             // safe.
             loadPlayerData();
             initialized = true;
-            NeoLog.info(LOGGER, LogCategory.KITS, "Kit Manager initialized (kit items load after server start — see reloadKitItemsAfterServerStart)");
+            NeoLog.info(LOGGER, LogCategory.KITS, "Kit Manager initialized (kit items load after server start, see reloadKitItemsAfterServerStart)");
         } catch (Throwable e) {
             LOGGER.error("Failed to initialize Kit Manager: {}", e.getMessage(), e);
         }

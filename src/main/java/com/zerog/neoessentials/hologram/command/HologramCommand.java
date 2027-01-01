@@ -874,7 +874,7 @@ public class HologramCommand {
             }
             return true; // console
         } catch (Exception e) {
-            NeoLog.warn(LOGGER, LogCategory.GENERAL, "Hologram permission check failed — defaulting to allowed: {}", e.getMessage());
+            NeoLog.warn(LOGGER, LogCategory.GENERAL, "Hologram permission check failed, defaulting to allowed: {}", e.getMessage());
             return true;
         }
     }

@@ -62,7 +62,7 @@ public class ApiKeyCommand {
         try {
             return User.Role.valueOf(raw.toUpperCase());
         } catch (IllegalArgumentException e) {
-            ctx.getSource().sendFailure(Component.literal("§cUnknown role '" + raw + "' — expected ADMIN, OPERATOR, MODERATOR, or VIEWER. Defaulting to ADMIN."));
+            ctx.getSource().sendFailure(Component.literal("§cUnknown role '" + raw + "'. Expected ADMIN, OPERATOR, MODERATOR, or VIEWER. Defaulting to ADMIN."));
             return User.Role.ADMIN;
         }
     }
@@ -74,7 +74,7 @@ public class ApiKeyCommand {
         String token = ApiKeyManager.getInstance().createKey(label, role);
 
         source.sendSuccess(() -> Component.literal("§8[§bNE§8] §r§aAPI key '" + label + "' created (role: " + role + ")."), false);
-        source.sendSuccess(() -> Component.literal("§7Token (copy this now — it will §cnever be shown again§7):"), false);
+        source.sendSuccess(() -> Component.literal("§7Token (copy this now, it will §cnever be shown again§7):"), false);
         source.sendSuccess(() -> ChatComponentUtil.createCopyableSecret("API key '" + label + "'", token), false);
         source.sendSuccess(() -> Component.literal("§7Give this to the external dashboard's server config, never to a browser/frontend."), false);
         return 1;
@@ -93,7 +93,7 @@ public class ApiKeyCommand {
         source.sendSuccess(() -> Component.literal("§8[§bNE§8] §r§f" + keys.size() + " API key(s):"), false);
         for (var k : keys) {
             String lastUsed = k.lastUsedAt == 0 ? "never" : TIME_FORMAT.format(Instant.ofEpochMilli(k.lastUsedAt));
-            source.sendSuccess(() -> Component.literal(String.format("§7  [%s] §f%s §7— role: %s, %s, last used: %s",
+            source.sendSuccess(() -> Component.literal(String.format("§7  [%s] §f%s §7- role: %s, %s, last used: %s",
                 k.id, k.label, k.role, k.enabled ? "§aenabled" : "§cdisabled", lastUsed)), false);
         }
         return 1;
