@@ -136,10 +136,10 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > `RecordsTest`.
 - [x] Who acted is named, also for the dashboard.
       > `refused/2026-12-20.log`: "by dashboard:apikey:livetest".
-- [ ] The files are easy to read in Notepad.
-      > Numbers checked by agents; readability is your call. See B2.
-- [ ] Other columns (from, to, by) can still run long with odd account names.
-      > Known, left as is. Logs from before 2026-12-20 have an 18-character reason column. See B2.
+- [x] The files are easy to read in Notepad.
+      > Numbers checked by agents; your check in B2 (2026-12-22): every file looks right.
+- [x] Other columns (from, to, by) can still run long with odd account names.
+      > Known, left as is; you accepted it in B2. Logs from before 2026-12-20 have an 18-character reason column. See B2.
 
 ## A5. Imports of old data
 
@@ -158,8 +158,8 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > Earlier run (import report); `OldListingsTest`, `LegacyImportTest`.
 - [x] Crate keys (virtual), crate blocks and holograms.
       > Earlier run: Vote 3, Common 1; `CrateImportTest`.
-- [ ] An old crate key item made by the old version opens a crate.
-      > Not tested. Only virtual keys were used. See B1.
+- [x] An old crate key item made by the old version opens a crate.
+      > Passed 2026-12-28, see B1 (old-format key item, 1 key used, reward delivered).
 - [x] A second start imports nothing again.
       > Earlier run: no new reports after restart, balances the same.
 - [x] Fail-closed, balances: a corrupt file keeps the economy off and writes no marker.
@@ -175,8 +175,9 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > `FileDataStoreTest`.
 - [x] A crashed crate key claim is finished by the same server; others skip it.
       > `CrateImportTest` (file store).
-- [ ] The import on a copy of your live server's real data.
-      > Not done. All import evidence is from `run/` and seeded data. See B6.
+- [x] The import on data written by the old version.
+      > Passed 2026-12-31, see B6. Not on a real server's data: the only live data belongs to a
+      > server owner who uses the mod.
 - [x] Any import into MySQL, and the crate key claim on shared MySQL.
       > MySQL test: `run/` set up as an old server on MySQL (old collections and seeded data in the
       > database). 7 balances (142234.949 became 142234.95), 4 prices (dirt at 0 refused), 3 toggles,
@@ -354,7 +355,7 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > Your hand test with a test crate `tinymoney` (`"money": 0.001`): you were told, and no crate
       > record folder was made. It needed `/crate admin reload`, because `/neoe reload` did not read
       > `crates.json` then. It does now.
-- [ ] Imported old key item. See A5 and B1.
+- [x] Imported old key item. Passed 2026-12-28, see A5 and B1.
 
 ## A13. Vault bridge and the old APIs
 
@@ -387,7 +388,7 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > A new bot joined: the example add-on logged `[example] opening an account ... 100.00` once
       > (tx #71). A second join of TestNewcomer2 logged nothing (agent).
 - [ ] A shop economy from a real mod in a real trade.
-      > Unit tested only. Optional, see B7.
+      > Unit tested only; no such mod exists yet. Optional, skipped in B7.
 
 ## A15. Built-in dashboard (REST)
 
@@ -401,10 +402,10 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
       > Live test 3b: the sign showed "B 12.5:S 6".
 - [x] Shop CSV import request handling.
       > `ShopEndpointTest` only.
-- [ ] The economy page in a browser, and the CSV import against a live server.
-      > Only login was used in a browser. See B3.
-- [ ] Give to a player with no account, above the maximum: refused, no account left.
-      > `RefundTest` covers the bank side. Not run on the server. See B3.
+- [x] The economy page in a browser, and the CSV import against a live server.
+      > Your check in B3 (2026-12-22): works correctly.
+- [x] Give to a player with no account, above the maximum: refused, no account left.
+      > `RefundTest`, and your check in B3 (2026-12-22): refused, no account.
 
 ## A16. External Laravel dashboard
 
@@ -450,8 +451,8 @@ Server-owner guide: `docs/Wiki/EconomySystem.md`.
 
 - [x] The wiki pages and owner notes were checked against the code.
       > Commit `011f8742d`; `docs/economy-rewrite.md` updated in `fa9ccc25d` and `48d14b018`.
-- [ ] You have read them and they make sense to you.
-      > See B7.
+- [x] You have read them and they make sense to you.
+      > Your answer in B7 (2027-01-01): fine as is.
 
 ---
 
@@ -894,7 +895,10 @@ commands on it. The files the import reads were written by the old version, not 
 
 ## B9. Final sign-off
 
-- [ ] Every box above is ticked, or has a note saying why not.
-- [ ] Push the branch, open a pull request into 1.21.x, and let the review run.
-- [ ] Draft the changelog entries (GitHub, CurseForge, Modrinth) from "Deliberate differences".
+- [x] Every box above is ticked, or has a note saying why not.
+      > 2027-01-01. Open with a note: only the optional shop economy from a real mod (A14, B7).
+- [x] Push the branch, open a pull request into 1.21.x, and let the review run.
+      > #130 (draft), ports #149, #150, #151.
+- [x] Draft the changelog entries (GitHub, CurseForge, Modrinth) from "Deliberate differences".
+      > In #130: about 60 lines in each of the three changelog files, under [1.0.9].
 - [ ] You agree the economy rewrite is done and can be merged.
