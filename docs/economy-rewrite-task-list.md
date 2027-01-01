@@ -913,9 +913,16 @@ commands on it. The files the import reads were written by the old version, not 
       >   the control barrel; TNT beside the four shops left every block and sign standing and
       >   blew up the control chest. No errors in the server logs. Test areas, shop records and
       >   mods folders put back afterwards; evidence in `build/storage-test-26/` of each port.
-      > - Left, needs the owner with a real client (with Sophisticated installed): making a shop by
-      >   placing a sign on a Sophisticated block, buying and selling there, a stranger opening it,
-      >   and upgrading its tier with the sign kept; plus the usual real-client feel.
+      > - Real client, 2027-01-01, your hand test on 26.1.x with Sophisticated Storage (you as
+      >   owner, WhiteyHyena as a normal player in a second client): signs made shops on a
+      >   Sophisticated barrel, Limited Barrel I and chest; a Basic to Iron tier upgrade of the limited
+      >   barrel knocked its sign off and the shop put it back by itself (change log: "a storage tier
+      >   upgrade"); WhiteyHyena then bought and sold at all three, 6 trades, 4 of them at the
+      >   upgraded barrel; the owner window opened. A stranger opening shop storage was not repeated:
+      >   it passed in your earlier test. Found: the owner window's link row named the barrel
+      >   "%s%sIron Barrel" (Sophisticated fills its name's blanks only on the item); fixed in
+      >   `BlockNames` on all four branches, not yet seen in game. 26.2.x and 26.3.x were not hand
+      >   tested with a client (same code; the RCON run above passed on both).
 
 ## B9. Final sign-off
 
