@@ -49,7 +49,7 @@
 | `vanillaOpFallback` | `true` | OPs (level 2+) are granted access as a **last resort after** all permission systems have been consulted, prevents lockouts when configs are corrupted or external mods crash |
 | `cachePermissions` | `true` | Cache permission lookups for performance |
 | `permissionCacheExpiryMinutes` | `30` in the shipped `config.json`, `5` if the key is missing | How long cached results are valid (minutes) |
-| `opsBypassEconomyModifierPermissions` | `false` | Whether the two OP-bypass settings above also apply to the graded economy nodes (`neoessentials.economy.sellmultiplier.*`, `.taxexempt`, `.nopaycooldown`, `.maxbalance.*`, `.paylimit.*`). Off means OPs keep normal command access but do not get these bonuses automatically. |
+| `opsBypassEconomyModifierPermissions` | `false` | Whether the two OP-bypass settings above also apply to the graded economy nodes (`neoessentials.economy.sellmultiplier.*`, `.taxexempt`, `.maxbalance.*`, `.paylimit.*`). Off means OPs keep normal command access but do not get these bonuses automatically. |
 | `wildcardsGrantEconomyModifierPermissions` | `false` | Whether a wildcard such as `neoessentials.*` can satisfy those same graded economy nodes. Off means they must be listed explicitly. |
 | `auditLogging` | `true` (shipped) | Log all permission grant and revoke actions |
 
@@ -533,7 +533,7 @@ otherwise the base `neoessentials.teleport.warp` permission grants every warp.
 
 ### Per-crate nodes
 Pattern: `neoessentials.crate.open.<crateId>`, grants access to open that specific crate.  
-Only enforced when `crateSettings.permission-based-crate-open` is enabled (default: off), a
+Only enforced when `settings.permissionBasedOpen` in `crates.json` is enabled (default: off), a
 crate key alone is normally enough to open any crate; this lets an admin additionally require
 the permission for specific crates (e.g. a "legendary" crate) even if a player holds a key.
 
@@ -603,14 +603,16 @@ Only enforced when `items.permission-based-effect-type` is enabled (default: off
 | `neoessentials.economy.pay.toggle` | ✅ default | Toggle receiving payments | `/paytoggle` |
 | `neoessentials.economy.baltop` | ✅ default | View balance leaderboard | `/baltop [page]` |
 | `neoessentials.economy.baltop.exempt` |  op-only | Exclude self from baltop ranking | |
-| `neoessentials.economy.eco` |  op-only | Run eco admin subcommands: give, take, set, reset (the only economy node `/eco` checks) | `/eco give\|take\|set\|reset` |
-
-> `neoessentials.economy.admin`, `.admin.give`, `.admin.take`, and `.admin.set` are registered but not enforced anywhere, so granting them has no effect on `/eco`. `neoessentials.economy.admin.reset` is not registered at all. Use `neoessentials.economy.eco` to control `/eco`.
+| `neoessentials.economy.eco` |  op-only | Run eco admin subcommands: give, take, set, reset, history (the only economy node `/eco` checks) | `/eco give\|take\|set\|reset` |
+| `neoessentials.economy.bank.lookup` |  op-only | Look up bank transactions and statements | `/bank tx`, `/bank statement` |
+| `neoessentials.economy.bank.undo` |  op-only | Undo a bank transaction (also needs `bank.lookup`) | `/bank undo` |
 | `neoessentials.worth` | ✅ default | Check sell value of item | `/worth [item] [amount]` |
 | `neoessentials.sell` | ✅ default | Use the sell command | `/sell` |
 | `neoessentials.sell.hand` | ✅ default | Sell item in hand | `/sell hand [amount]` |
 | `neoessentials.sell.bulk` | ✅ default | Sell entire inventory | `/sell inventory\|all` |
 | `neoessentials.setworth` |  op-only | Set item sell prices | `/setworth <item\|hand> <price\|remove>` |
+
+> There are no `neoessentials.economy.admin` nodes. Older versions registered `neoessentials.economy.admin`, `.admin.give`, `.admin.take` and `.admin.set`, but nothing ever checked them, so they were removed. A group that still lists them loses nothing (the permission check at startup warns that they are not registered, and you can delete them). Use `neoessentials.economy.eco` to control `/eco`, and `neoessentials.economy.bank.lookup` and `neoessentials.economy.bank.undo` for `/bank`.
 
 ---
 
@@ -714,7 +716,7 @@ Only enforced when `items.permission-based-effect-type` is enabled (default: off
 | `neoessentials.crate.open` |  op-only | Open a crate with a key | `/crate open <id>` |
 | `neoessentials.crate.preview` |  op-only | Preview a crate's possible rewards | `/crate preview <id>` |
 | `neoessentials.crate.admin` |  op-only | Crate administration (create/edit/give keys/reload) | `/crate admin ...` |
-| `neoessentials.crate.open.<crateId>` | n/a | **Dynamic**, per-crate open permission, only checked when `crateSettings.permission-based-crate-open` is enabled | |
+| `neoessentials.crate.open.<crateId>` | n/a | **Dynamic**, per-crate open permission, only checked when `settings.permissionBasedOpen` in `crates.json` is enabled | |
 
 ---
 

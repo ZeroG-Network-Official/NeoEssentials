@@ -48,7 +48,7 @@ Welcome to the official documentation hub for **NeoEssentials v1.0.8**, a compre
    - `chat.json`: chat formatting, channels, anti-spam
    - `teleportation.json`: homes, warps, spawn, TPA
    - `moderation.json`: ban, jail, freeze, kick
-   - `items.json`: item rules and shop settings
+   - `items.json`: item rules (shop settings are in `shops.json`)
    - `afk.json`: AFK detection and behaviour
    - `tablist.json`: tablist header/footer/formatting
    - `scoreboard.json`: sidebar scoreboard boards

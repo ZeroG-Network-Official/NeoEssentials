@@ -32,7 +32,7 @@ Note: `/kit`, `/kits`/`/listkits`, and `/showkit` are three distinct commands wi
 - **Arguments:** `displayName` needs quotes if it has spaces, e.g. `/createkit starter "Starter Kit" 86400 Given to new players`. `cooldownSeconds` is in **seconds** (`0` = no cooldown). `description` is the rest of the line, so don't put quotes around it (they would be saved as part of the text).
 - **Permission:** the kit's permission is set to `neoessentials.kits.<name>` when it's created.
 - **Overwriting a kit:** running `/createkit` with an existing name replaces the kit. The new kit is unlimited (`maxUses` is reset to `-1`), it's enabled, and any `commands` on the old record are removed. Re-add those by editing the storage record directly if you need them.
-- **Cost:** if `commandCosts.createkit` is above `0`, the cost is taken when the command runs, before the name and inventory checks.
+- **Cost:** if `commandCosts.createkit` is above `0`, the cost is taken only after the name and inventory checks pass. A bad name or an empty inventory costs nothing. If the kit then can't be saved, the cost is paid back. The cost is optional and `0` by default.
 - **Pastebin mode:** when `kits.pastebinCreatekit` is `true`, `/createkit` does **not** save the kit. It only returns a simulated link (it is a placeholder, see the Config section below).
 
 There is no `/kit` command to run server commands. Kits can run console commands on claim only through the `commands` field in the kit record (see Kit Data Format below).
@@ -124,7 +124,7 @@ via `/createkit`/`/delkit` rather than hand-editing storage files):
 | `newPlayerKit.kitName` | string | `""` (none) | Kit name to auto-give on first join when `newPlayerKit.enabled` is `true` (nested under `kits.newPlayerKit`, not a flat key) |
 | `logKitUsage` | boolean | `true` | Log kit claims to console |
 | `pastebinCreatekit` | boolean | `false` | When `true`, `/createkit` returns a simulated pastebin link instead of saving the kit. This is a placeholder: no real upload happens and the kit is not stored. Leave it `false` for normal use. |
-| `commandCosts.<command>` | number | `0` | Economy cost to run a given kit command. Valid keys: `kit`, `createkit`, `delkit`, `listkits`. `/kit <name> <player>` charges the sender. If the claim fails after payment, the sender is refunded. |
+| `commandCosts.<command>` | number | `0` | Economy cost to run a given kit command. Valid keys: `kit`, `createkit`, `delkit`, `listkits`. `/kit <name> <player>` charges the sender. If the claim fails after payment, the sender is refunded. `/listkits` charges only when it shows a page: a page number that does not exist, or an empty list, costs nothing. |
 
 `/showkit` has no dedicated config toggle. It's always available to anyone with `neoessentials.showkit`.
 
