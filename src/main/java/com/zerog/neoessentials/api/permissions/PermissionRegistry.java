@@ -251,11 +251,11 @@ public class PermissionRegistry {
         register("neoessentials.economy.pay.toggle", "Toggle payment acceptance", PermissionCategory.ECONOMY, true);
         register("neoessentials.economy.baltop", "View balance leaderboard", PermissionCategory.ECONOMY, true);
         register("neoessentials.economy.baltop.exempt", "Exclude self from baltop ranking", PermissionCategory.ECONOMY, false);
-        register("neoessentials.economy.admin", "Economy administration", PermissionCategory.ECONOMY, false);
-        register("neoessentials.economy.admin.give", "Give money to players", PermissionCategory.ECONOMY, false);
-        register("neoessentials.economy.admin.take", "Take money from players", PermissionCategory.ECONOMY, false);
-        register("neoessentials.economy.eco", "Run /eco admin commands (give/take/set/reset)", PermissionCategory.ECONOMY, false);
-        register("neoessentials.economy.admin.set", "Set player balance", PermissionCategory.ECONOMY, false);
+        // /eco checks only economy.eco. The economy.admin, .admin.give, .admin.take and .admin.set nodes
+        // were registered for years but never checked by anything, so they are gone (#140).
+        register("neoessentials.economy.eco", "Run /eco admin commands (give/take/set/reset/history)", PermissionCategory.ECONOMY, false);
+        register("neoessentials.economy.bank.lookup", "Look up bank transactions and statements (/bank tx, /bank statement)", PermissionCategory.ECONOMY, false);
+        register("neoessentials.economy.bank.undo", "Undo a bank transaction (/bank undo)", PermissionCategory.ECONOMY, false);
         // Worth / Sell
         register("neoessentials.worth", "Check the sell value of an item (/worth)", PermissionCategory.ECONOMY, true);
         register("neoessentials.sell", "Use the /sell command", PermissionCategory.ECONOMY, true);
@@ -325,8 +325,8 @@ public class PermissionRegistry {
         register("neoessentials.spawnmob", "Spawn entities at a player", PermissionCategory.ADMIN, false);
         register("neoessentials.spawnmob.others", "Spawn entities at another player", PermissionCategory.ADMIN, false);
         register("neoessentials.spawnmob.spawn", "Spawn mobs when permission-based-mob-spawn is enabled", PermissionCategory.ADMIN, false);
-        register("neoessentials.crate.open", "Open a crate with a key", PermissionCategory.MISC, false);
-        register("neoessentials.crate.preview", "Preview a crate's possible rewards", PermissionCategory.MISC, false);
+        register("neoessentials.crate.open", "Open a crate with a key", PermissionCategory.MISC, true);
+        register("neoessentials.crate.preview", "Preview a crate's possible rewards and their drop rates", PermissionCategory.MISC, true);
         register("neoessentials.crate.admin", "Crate administration (create/edit/give keys/reload)", PermissionCategory.MISC, false);
         register("neoessentials.unlimited", "Toggle unlimited item use", PermissionCategory.ADMIN, false);
         register("neoessentials.unlimited.others", "Toggle unlimited items for another player", PermissionCategory.ADMIN, false);
@@ -468,6 +468,7 @@ public class PermissionRegistry {
         register("neoessentials.teleport.jump", "Teleport through walls", PermissionCategory.TELEPORT, true);
         register("neoessentials.teleport.jumpto", "Teleport to looking at", PermissionCategory.TELEPORT, true);
         register("neoessentials.teleport.tpr", "Random teleportation", PermissionCategory.TELEPORT, true);
+        register("neoessentials.teleport.tpr.menu.others", "Open the random teleport menu for another player (/rtp menu <player>)", PermissionCategory.TELEPORT, false);
 
         // Global teleport bypass permissions (admin-level)
         register("neoessentials.teleport.bypass.cooldown", "Bypass ALL teleport cooldowns", PermissionCategory.TELEPORT, false);
